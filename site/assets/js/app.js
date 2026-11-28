@@ -138,7 +138,7 @@
   async function start() {
     [config,catalog]=await Promise.all([loadConfig(),window.WolfCatalog.load()]);
     language=config.languages.includes(read('wolf.language'))?read('wolf.language'):config.defaultLanguage;
-    await loadWords();window.WolfCart.init({config,catalog,language,t,el,localImage});render();
+    await loadWords();window.WolfCart.init({config,catalog,language,t,el,localImage});if(page==='success')window.WolfCart.clear();render();
   }
   start().catch(async error=>{console.error(error);try {await window.WolfI18n.load('pl',config || {languages:['pl'],shipping:{deliveryMaxDays:14}});} catch { /* Keep failure output safe if translations are unavailable. */ }main.replaceChildren(el('p','wrap section',t('loadError')));window.WolfCookies?.mount({t,language:'pl'});});
 })();
