@@ -1,0 +1,234 @@
+{
+  "skip": "Przejdź do treści",
+  "home": "Strona główna",
+  "menu": "Kategorie",
+  "search": "Szukaj produktów",
+  "searchPlaceholder": "Czego szukasz?",
+  "cart": "Koszyk",
+  "close": "Zamknij",
+  "language": "Język",
+  "shop": "Sklep",
+  "all": "Wszystkie produkty",
+  "allTypes": "Wszystkie typy",
+  "allSizes": "Wszystkie rozmiary",
+  "free": "Darmowa dostawa na wszystkie produkty",
+  "freeShort": "Darmowa dostawa",
+  "giftBanner": "Gratis do każdej pary: plecak lub skarpety",
+  "giftTrust": "Gratis do każdej pary",
+  "delivery": "Dostawa do {{delivery_weeks}} tyg.",
+  "returns": "Zwrot w ciągu 14 dni",
+  "payments": "Płatności przez Stripe",
+  "paymentPending": "[Metody płatności do potwierdzenia]",
+  "inpost": "Dostawa InPost",
+  "eyebrow": "TWÓJ RYTM. TWOJE BOISKO.",
+  "heroTitle": "GRA ZACZYNA SIĘ\nOD CIEBIE.",
+  "heroBody": "Wybierz nawierzchnię i rozmiar. Znajdź swoją następną parę.",
+  "type": "Gdzie grasz?",
+  "size": "Twój rozmiar",
+  "find": "Znajdź swoją parę",
+  "explore": "Odkryj kolekcję",
+  "scroll": "Więcej możliwości. Jedna gra.",
+  "pitchLabel": "Wolf Store — wybierz swoje boisko",
+  "collection": "KOLEKCJA WOLF STORE",
+  "new": "Nowości",
+  "viewAll": "Zobacz wszystko",
+  "previous": "Poprzednie produkty",
+  "next": "Następne produkty",
+  "preview": "[Podgląd — katalog w przygotowaniu]",
+  "photo": "[Zdjęcie produktu]",
+  "productName": "[Nazwa produktu]",
+  "price": "[Cena do uzupełnienia]",
+  "empty": "Brak opublikowanych produktów dla wybranych filtrów.",
+  "count": "Wyniki: {count}",
+  "reset": "Wyczyść filtry",
+  "sizePending": "[cm do potwierdzenia]",
+  "mindKicker": "POZA BOISKIEM",
+  "mindTitle": "Mind",
+  "mindBody": "[Opis kolekcji Mind do uzupełnienia]",
+  "mindLink": "Odkryj Mind",
+  "faq": "Warto wiedzieć",
+  "faqDeliveryQ": "Ile kosztuje dostawa i jak długo trwa?",
+  "faqDeliveryA": "Maksymalny czas dostawy: {{delivery_weeks}} tyg.",
+  "faqGiftQ": "Jaki gratis mogę wybrać?",
+  "faqGiftA": "Przy produktach objętych ofertą wybierasz plecak lub skarpety ProSox. Model i kolor zależą od typu produktu — nie są wybierane osobno.",
+  "faqSizeQ": "Jak wybrać rozmiar?",
+  "faqSizeA": "Sprawdź długość wkładki w tabeli rozmiarów przypisanej do kategorii produktu.",
+  "faqReturnsQ": "Czy mogę zwrócić zamówienie?",
+  "faqReturnsA": "Zwrot w ciągu 14 dni. [Szczegóły i formularz zwrotu do uzupełnienia].",
+  "help": "Pomoc i informacje",
+  "terms": "Regulamin",
+  "privacy": "Polityka prywatności",
+  "returnsLink": "Zwroty i reklamacje",
+  "contact": "Kontakt",
+  "seller": "Sprzedawca",
+  "nip": "NIP: nie podano",
+  "copyright": "Wolf Store. Wszystkie prawa zastrzeżone.",
+  "legalPending": "[Treść dokumentu do uzupełnienia przed uruchomieniem sprzedaży]",
+  "productDetails": "Szczegóły produktu",
+  "description": "[Opis produktu do uzupełnienia]",
+  "chooseSize": "Wybierz rozmiar",
+  "giftTitle": "Wybierz swój gratis",
+  "giftSubtitle": "Gratis, do wyboru",
+  "giftPhoto": "[Zdjęcie gratisu]",
+  "giftNote": "Model i kolor dobieramy do typu produktu.",
+  "giftRequired": "Wybór gratisu wymagany przed dodaniem do koszyka.",
+  "plecak": "Plecak",
+  "skarpety": "Skarpety ProSox",
+  "add": "Dodaj do koszyka",
+  "previewNote": "[Podgląd produktu — sprzedaż jeszcze niedostępna]",
+  "salesUnavailable": "Sklep jest w trybie podglądu. Sprzedaż nie jest jeszcze dostępna.",
+  "sizeGuide": "Tabela rozmiarów",
+  "eu": "EU",
+  "cm": "Długość wkładki (cm)",
+  "cartEmpty": "Twój koszyk jest pusty.",
+  "cartPending": "[Obsługa koszyka i zamówień w przygotowaniu]",
+  "successTitle": "Dziękujemy za wizytę.",
+  "successBody": "Status płatności wymaga potwierdzenia przez operatora. Ta strona nie potwierdza opłacenia zamówienia.",
+  "cancelTitle": "Płatność przerwana.",
+  "cancelBody": "Możesz wrócić do sklepu i kontynuować przeglądanie.",
+  "back": "Wróć do sklepu",
+  "loadError": "Nie udało się wczytać sklepu. Odśwież stronę.",
+  "korki": "Korki",
+  "halowki": "Halówki",
+  "turfy": "Turfy",
+  "mind": "Mind",
+  "football": "Buty piłkarskie",
+  "natural": "Korki — trawa naturalna",
+  "indoor": "Halówki — hala",
+  "turf": "Turfy — sztuczna nawierzchnia",
+  "fit": "NA TWOICH ZASADACH",
+  "noProduct": "[Produkt nie został opublikowany]",
+  "checkout": "Płatność",
+  "checkoutPending": "[Checkout zostanie uruchomiony po konfiguracji płatności]",
+  "faqLabel": "FAQ",
+  "cmUnit": "cm",
+  "nipValue": "NIP: {value}",
+  "supportHoursLabel": "Godziny obsługi",
+  "supportHoursPending": "[Godziny obsługi do uzupełnienia]",
+  "instagramPending": "[Link do Instagrama do uzupełnienia]",
+  "category": "Kategoria",
+  "brandFilter": "Marka",
+  "minPrice": "Cena od",
+  "maxPrice": "Cena do",
+  "any": "Wszystkie",
+  "notFound": "Nie znaleziono produktu.",
+  "exampleNotice": "[Produkt i cena przykładowe — nie na sprzedaż]",
+  "galleryPhoto": "Zdjęcie {{number}}",
+  "subtotal": "Suma częściowa",
+  "quantity": "Ilość",
+  "remove": "Usuń",
+  "giftPrefix": "Gratis",
+  "chooseGift": "Wybierz gratis",
+  "selectSizeError": "Wybierz rozmiar.",
+  "selectGiftError": "Wybierz jeden aktywny gratis.",
+  "cartLimitError": "Maksymalnie 5 sztuk w jednej pozycji i 20 sztuk w całym koszyku.",
+  "checkoutLoading": "Przekierowanie do płatności…",
+  "checkoutError": "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+  "checkoutTimeout": "Przekroczono czas oczekiwania na płatność. Spróbuj ponownie.",
+  "checkoutConfigError": "Płatność nie jest jeszcze skonfigurowana."
+  ,"cookiesTitle": "Pliki cookies i prywatność"
+  ,"deliveryPaymentTitle": "Dostawa i płatność"
+  ,"withdrawalTitle": "Odstąpienie od umowy"
+  ,"legalDraftLabel": "RASCUNEK — do weryfikacji przed publikacją"
+  ,"legalSeller": "Dane sprzedawcy"
+  ,"legalReviewLabel": "Punkt do weryfikacji przed publikacją"
+  ,"legalLoadError": "Nie udało się wczytać dokumentu. Spróbuj ponownie."
+  ,"cookieSettings": "Ustawienia cookies"
+  ,"cookieTitle": "Ustawienia prywatności"
+  ,"cookieSettingsTitle": "Wybierz kategorie cookies"
+  ,"cookieDescription": "Niezbędne przechowywanie działa dla podstawowych funkcji. Analityka i marketing są opcjonalne i pozostają wyłączone, dopóki ich nie zaakceptujesz."
+  ,"cookieRequired": "Zawsze aktywne"
+  ,"cookieAccept": "Akceptuj wszystkie"
+  ,"cookieReject": "Tylko niezbędne"
+  ,"cookieSave": "Zapisz wybór"
+  ,"cookieCategory": {
+    "necessary": "Niezbędne — zapamiętanie wyboru i podstawowe działanie strony",
+    "analytics": "Analityczne — pomiar korzystania ze strony",
+    "marketing": "Marketingowe — Meta Pixel i pomiar reklam"
+  }
+  ,"withdrawalForm": {
+    "name": "Imię i nazwisko",
+    "address": "Adres pocztowy",
+    "email": "Adres e-mail użyty przy zamówieniu",
+    "orderNumber": "Numer zamówienia",
+    "productName": "Nazwa produktu, którego dotyczy odstąpienie",
+    "receivedDate": "Data otrzymania produktu (opcjonalnie)",
+    "declarationDate": "Data złożenia oświadczenia",
+    "confirm": "Oświadczam, że odstępuję od umowy sprzedaży wskazanego produktu.",
+    "prepare": "Przygotuj wiadomość e-mail",
+    "note": "Przycisk otworzy program pocztowy z uzupełnioną wiadomością. Oświadczenie zostanie wysłane dopiero po wysłaniu e-maila. Możesz też wysłać jednoznaczne oświadczenie samodzielnie na adres sprzedawcy."
+  }
+  ,"legalPages": {
+    "regulamin": {
+      "title": "Regulamin sklepu internetowego",
+      "intro": "Niniejszy projekt regulaminu opisuje podstawowe zasady korzystania ze sklepu Wolf Store. Przed uruchomieniem sprzedaży wymaga uzupełnienia danych oznaczonych nawiasami i sprawdzenia przez prawnika.",
+      "sections": [
+        {"heading":"1. Sprzedawca i zakres regulaminu","paragraphs":["Sprzedawcą jest {{seller}}, adres: {{address}}, e-mail: {{email}}. {{nip}}. Brakujące dane identyfikacyjne, forma prawna i dane rejestrowe: [DO UZUPEŁNIENIA PRZED PUBLIKACJĄ].","Regulamin dotyczy zamówień składanych za pośrednictwem sklepu internetowego Wolf Store. Informacje o produktach, ich dostępności i cenach są prezentowane na kartach produktów."]},
+        {"heading":"2. Składanie i realizacja zamówień","paragraphs":["Zamówienie składa się przez wybór produktu, dostępnego rozmiaru, liczby sztuk i — jeżeli produkt obejmuje gratis — jednej z aktywnych opcji gratisu, a następnie przejście do płatności.","Umowa zostaje zawarta po złożeniu zamówienia i jego przyjęciu do realizacji przez sprzedawcę. Szczegóły potwierdzenia zamówienia: [DO OPISANIA PO URUCHOMIENIU SYSTEMU]."]},
+        {"heading":"3. Ceny i płatności","paragraphs":["Ceny są wyświetlane w PLN. Ostateczna kwota jest pokazana przed potwierdzeniem płatności. Płatność online jest obsługiwana przez Stripe metodami dostępnymi w danym momencie w kasie.","Sklep nie przyjmuje płatności za pobraniem. Dostępność konkretnych metod płatności zależy od konfiguracji operatora i może być pokazana w kasie."]},
+        {"heading":"4. Dostawa","paragraphs":["Dostawa wszystkich produktów jest bezpłatna. Maksymalny deklarowany czas dostawy wynosi do {{delivery_weeks}} tygodni ({{delivery_days}} dni), liczony od [MOMENT ROZPOCZĘCIA TERMINU — POTWIERDZIĆ]. Dostawa jest obecnie konfigurowana dla Polski."]},
+        {"heading":"5. Gratis do produktu","paragraphs":["Do każdego kwalifikującego się produktu przypada jeden gratis na sztukę: plecak albo skarpety ProSox. Klient wybiera opcję przed płatnością. Model i kolor gratisu są określane na podstawie typu produktu i nie są wybierane oddzielnie przez klienta.","Wybór gratisu nie zmienia ceny produktu. Szczegóły dostępności opcji są pokazywane w sklepie."] ,"review":"Ustalić i opisać, co dzieje się z gratisem, gdy klient odstępuje od umowy lub zwraca produkt. Ustalić, czy i na jakich warunkach można zaproponować drugą opcję gratisu, jeśli wybrana opcja jest niedostępna; nie podmieniać jej bez uzgodnienia z klientem."},
+        {"heading":"6. Odstąpienie od umowy i reklamacje","paragraphs":["Konsument może odstąpić od umowy zawartej na odległość w terminie 14 dni, na zasadach opisanych na stronie Odstąpienie od umowy. Informacje o reklamacjach znajdują się na stronie Zwroty i reklamacje.","Regulamin nie ogranicza praw konsumenta wynikających z bezwzględnie obowiązujących przepisów prawa."]},
+        {"heading":"7. Postanowienia końcowe","paragraphs":["Prawo właściwe, właściwy tryb rozpatrywania sporów i pozostałe informacje wymagane prawem: [DO WERYFIKACJI PRZEZ PRAWNIKA].","Data wejścia w życie i wersja regulaminu: [DO UZUPEŁNIENIA]."]}
+      ]
+    },
+    "polityka-prywatnosci": {
+      "title":"Polityka prywatności",
+      "intro":"Informacja o przetwarzaniu danych w sklepie Wolf Store. Elementy oznaczone nawiasami wymagają uzupełnienia po ustaleniu procesów i dostawców.",
+      "sections":[
+        {"heading":"1. Administrator i kontakt","paragraphs":["Administratorem danych jest sprzedawca: {{seller}}, {{address}}, e-mail {{email}}. {{nip}}. Dane kontaktowe inspektora ochrony danych, jeżeli zostanie wyznaczony: [DO UZUPEŁNIENIA]."]},
+        {"heading":"2. Dane i cele przetwarzania","paragraphs":["W związku z zamówieniem mogą być przetwarzane dane podane przez klienta, w szczególności imię i nazwisko, adres dostawy, e-mail, numer telefonu, numer i zawartość zamówienia oraz wybrany gratis.","Dane są używane do obsługi zamówień, płatności, dostawy, kontaktu, rozpatrywania reklamacji i realizacji obowiązków prawnych. Szczegółowe podstawy prawne i okresy przechowywania należy uzupełnić dla faktycznych procesów: [DO WERYFIKACJI]."]},
+        {"heading":"3. Odbiorcy danych","paragraphs":["Dane niezbędne do płatności są przekazywane operatorowi Stripe. Dane mogą być udostępniane dostawcy hostingu/infrastruktury [NAZWA I KRAJ DO UZUPEŁNIENIA], przewoźnikowi realizującemu dostawę [NAZWA DO UZUPEŁNIENIA] oraz dostawcom poczty i obsługi sklepu, w zakresie potrzebnym do realizacji celu.","Informacje o ewentualnym przekazywaniu danych poza Europejski Obszar Gospodarczy i zastosowanych zabezpieczeniach: [DO UZUPEŁNIENIA PO WERYFIKACJI DOSTAWCÓW]."]},
+        {"heading":"4. Okres przechowywania i prawa","paragraphs":["Okres przechowywania zależy od celu i obowiązków prawnych. Konkretne okresy lub kryteria ich ustalania: [DO UZUPEŁNIENIA].","Osoba, której dane dotyczą, może korzystać z praw przewidzianych przez RODO, w tym żądać dostępu do danych, ich sprostowania lub usunięcia, ograniczenia przetwarzania, przenoszenia danych, wnieść sprzeciw oraz skargę do właściwego organu nadzorczego — jeżeli przesłanki danego prawa są spełnione."]},
+        {"heading":"5. Cookies i technologie marketingowe","paragraphs":["Niezbędne ustawienie wyboru zgody jest przechowywane lokalnie w przeglądarce. Analityka i marketing są opcjonalne i domyślnie wyłączone. Skrypty z tych kategorii nie są uruchamiane przed wyrażeniem zgody.","Po zgodzie na kategorię marketingową strona może uruchomić Meta Pixel (Meta Platforms), identyfikator 2337779186512631, do pomiaru reklam i zdarzeń strony. Możesz zmienić wybór przez link Ustawienia cookies w stopce. Szczegóły znajdują się w Polityce cookies.","Aktualne pliki i okresy działania technologii ustawianych przez Meta: [ZWERYFIKOWAĆ PO WDROŻENIU]."]},
+        {"heading":"6. Dobrowolność podania danych","paragraphs":["Dane niezbędne do zamówienia są potrzebne do jego obsługi. Podanie danych do marketingu i zgoda na opcjonalne technologie nie są warunkiem złożenia zamówienia.","Data aktualizacji: [DO UZUPEŁNIENIA]."]}
+      ]
+    },
+    "cookies": {
+      "title":"Polityka cookies",
+      "intro":"Ta strona wyjaśnia, jakie kategorie pamięci przeglądarki i skryptów opcjonalnych wykorzystuje Wolf Store.",
+      "sections":[
+        {"heading":"1. Niezbędne","paragraphs":["Niezbędna pamięć przechowuje wybór kategorii zgody w localStorage pod kluczem wolf.cookieConsent.v1 oraz wspiera podstawowe działanie strony. Ta kategoria jest zawsze aktywna."]},
+        {"heading":"2. Analityczne","paragraphs":["Kategoria analityczna jest opcjonalna. W tej wersji nie skonfigurowano dostawcy analityki, dlatego żaden skrypt analityczny nie jest ładowany. Jej wybór nie uruchamia skryptu bez skonfigurowanej integracji."]},
+        {"heading":"3. Marketingowe","paragraphs":["Meta Pixel (Meta Platforms, identyfikator 2337779186512631) może być załadowany wyłącznie po zgodzie na kategorię marketingową. Przed zgodą strona nie wstawia skryptu Meta Pixel ani nie wysyła zdarzenia PageView.","Meta może po uruchomieniu zapisywać własne identyfikatory w przeglądarce. Nazwy, okresy działania i informacje o odbiorcach należy potwierdzić w aktualnej dokumentacji dostawcy przed publikacją: [DO WERYFIKACJI]."]},
+        {"heading":"4. Zmiana zgody","paragraphs":["Możesz w dowolnym momencie otworzyć Ustawienia cookies w stopce i zmienić wybór kategorii. Wycofanie zgody zatrzymuje dalsze inicjowanie opcjonalnego trackingu przez stronę; nie usuwa automatycznie danych zapisanych wcześniej przez dostawcę.","Baner pozwala zaakceptować wszystkie kategorie, zapisać wybrane kategorie albo pozostać przy niezbędnych."]}
+      ]
+    },
+    "zwroty-i-reklamacje": {
+      "title":"Zwroty i reklamacje",
+      "intro":"Poniższe informacje opisują projekt procesu zwrotu i reklamacji. Przed publikacją należy uzupełnić adres zwrotu i sprawdzić procedurę.",
+      "sections":[
+        {"heading":"1. Odstąpienie w ciągu 14 dni","paragraphs":["Konsument może odstąpić od umowy zawartej na odległość bez podawania przyczyny w terminie 14 dni od otrzymania produktu. Przy jednym zamówieniu obejmującym towary dostarczane osobno termin co do zasady biegnie od otrzymania ostatniego towaru. Do zachowania terminu wystarczy wysłanie jednoznacznego oświadczenia przed jego upływem.","Oświadczenie możesz przesłać na {{email}} albo skorzystać z formularza na stronie Odstąpienie od umowy. Formularz przygotowuje wiadomość e-mail i wymaga jej wysłania przez klienta."]},
+        {"heading":"2. Odesłanie i zwrot płatności","paragraphs":["Po złożeniu oświadczenia produkt należy odesłać niezwłocznie, nie później niż w ciągu 14 dni. Adres i sposób odesłania należy uzgodnić ze sprzedawcą pod adresem {{email}}; adres do zwrotów do potwierdzenia przed publikacją: [ADRES ZWROTÓW].","Sprzedawca zwraca płatności niezwłocznie, nie później niż w ciągu 14 dni od otrzymania oświadczenia; może wstrzymać zwrot do otrzymania produktu lub dowodu jego odesłania, zależnie od tego, co nastąpi wcześniej. Pierwotna dostawa kosztowała 0 zł. Konsument pokrywa bezpośredni koszt odesłania, chyba że sprzedawca zgodził się go ponieść albo nie poinformował o tym obowiązku. Potwierdzić te informacje dla faktycznej metody zwrotu: [DO WERYFIKACJI]."]},
+        {"heading":"3. Reklamacje","paragraphs":["Reklamację można zgłosić na {{email}}, podając dane kontaktowe, numer zamówienia i opis problemu oraz oczekiwany sposób rozwiązania. Sprzedawca rozpatrzy zgłoszenie zgodnie z prawami konsumenta i przepisami mającymi zastosowanie do danej umowy.","Szczegółowy adres do reklamacji, wymagane informacje oraz termin odpowiedzi: [DO POTWIERDZENIA PRZED PUBLIKACJĄ]."]},
+        {"heading":"4. Gratis przy zwrocie","paragraphs":["Do kwalifikującego się produktu przypada gratis wybrany przed płatnością: plecak albo skarpety ProSox. Model i kolor są zależne od typu produktu."] ,"review":"Ustalić zasady dotyczące gratisu w przypadku odstąpienia od umowy, zwrotu produktu lub części zamówienia. Ustalić, czy niedostępny wybrany gratis może zostać zastąpiony drugą opcją i uzyskać akceptację klienta przed wysyłką."},
+        {"heading":"5. Formularze","paragraphs":["Skorzystaj z formularza odstąpienia na stronie Odstąpienie od umowy albo wyślij własne jednoznaczne oświadczenie na {{email}}. Formularz reklamacyjny online: [DO UZUPEŁNIENIA, JEŚLI BĘDZIE DOSTĘPNY]."]}
+      ]
+    },
+    "dostawa-i-platnosc": {
+      "title":"Dostawa i płatność",
+      "intro":"Zasady dostawy i płatności obowiązujące w sklepie Wolf Store.",
+      "sections":[
+        {"heading":"Dostawa","paragraphs":["Dostawa jest bezpłatna dla wszystkich produktów; nie obowiązuje minimalna wartość zamówienia. Maksymalny deklarowany czas dostawy wynosi do {{delivery_weeks}} tygodni ({{delivery_days}} dni). Termin liczy się od [MOMENT ROZPOCZĘCIA TERMINU — POTWIERDZIĆ].","Dostawa jest obecnie skonfigurowana do Polski. Dostępne metody i przewoźnik zostaną wskazane przy finalizacji zamówienia, jeśli będą dostępne."]},
+        {"heading":"Płatność","paragraphs":["Płatność za zamówienie odbywa się online przez Stripe. Dostępne metody są wyświetlane na stronie płatności i zależą od konfiguracji operatora.","Sklep nie oferuje płatności za pobraniem. Walutą cen sklepu jest PLN."]},
+        {"heading":"Gratis do produktu","paragraphs":["Do każdego kwalifikującego się produktu przypada jeden gratis na sztukę — plecak albo skarpety ProSox — wybierany przez klienta przed płatnością. Typ produktu określa model i kolor gratisu."]}
+      ]
+    },
+    "kontakt": {
+      "title":"Kontakt",
+      "intro":"Dane kontaktowe sprzedawcy Wolf Store.",
+      "sections":[
+        {"heading":"Kontakt w sprawie zamówień","paragraphs":["W sprawie zamówień, reklamacji i odstąpienia od umowy napisz na adres {{email}}. W wiadomości podaj numer zamówienia, jeśli został już nadany.","Godziny obsługi: [DO UZUPEŁNIENIA].","Adres do korespondencji: {{address}}."]},
+        {"heading":"Odstąpienie i zwroty","paragraphs":["Oświadczenie o odstąpieniu możesz wysłać na {{email}}. Przed odesłaniem produktu skontaktuj się ze sprzedawcą, aby potwierdzić właściwy adres zwrotu: [ADRES ZWROTÓW DO UZUPEŁNIENIA]."]}
+      ]
+    },
+    "odstapienie-od-umowy": {
+      "title":"Odstąpienie od umowy",
+      "intro":"Konsument może odstąpić od umowy zawartej na odległość w terminie 14 dni od otrzymania produktu, bez podawania przyczyny, z zastrzeżeniem wyjątków przewidzianych prawem.",
+      "sections":[
+        {"heading":"Jak złożyć oświadczenie","paragraphs":["Wyślij jednoznaczne oświadczenie na adres {{email}} przed upływem 14-dniowego terminu. Możesz skorzystać z poniższego formularza, który przygotuje wiadomość w programie pocztowym; oświadczenie zostanie wysłane po zatwierdzeniu i wysłaniu wiadomości przez Ciebie."]},
+        {"heading":"Odesłanie produktu","paragraphs":["Po złożeniu oświadczenia odeślij produkt niezwłocznie, nie później niż w ciągu 14 dni. Przed wysyłką skontaktuj się ze sprzedawcą pod adresem {{email}}, aby potwierdzić adres zwrotu: [ADRES DO UZUPEŁNIENIA]. Zasady kosztu odesłania i zwrotu płatności opisano na stronie Zwroty i reklamacje."]}
+      ]
+    }
+  }
+}

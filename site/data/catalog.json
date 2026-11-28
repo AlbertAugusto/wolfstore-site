@@ -1,0 +1,257 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "korki",
+      "label": {
+        "pl": "Korki",
+        "en": "Football footwear"
+      },
+      "sizeTable": "eu-shoes",
+      "gift": true,
+      "attributes": [
+        {
+          "id": "type",
+          "label": {
+            "pl": "Nawierzchnia",
+            "en": "Surface"
+          },
+          "csvColumn": "tipo",
+          "required": true,
+          "values": [
+            {
+              "id": "campo",
+              "label": {
+                "pl": "Korki",
+                "en": "Football boots"
+              }
+            },
+            {
+              "id": "salao",
+              "label": {
+                "pl": "Halówki",
+                "en": "Indoor shoes"
+              }
+            },
+            {
+              "id": "society",
+              "label": {
+                "pl": "Turfy",
+                "en": "Turf shoes"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "label": {
+        "pl": "Mind",
+        "en": "Mind"
+      },
+      "sizeTable": "eu-shoes",
+      "gift": false,
+      "attributes": []
+    }
+  ],
+  "products": [
+    {
+      "id": "example-01",
+      "slug": "example-01",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 01]",
+        "en": "[Example 01]"
+      },
+      "category": "korki",
+      "attributes": {
+        "type": "campo"
+      },
+      "price": 199,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-01-1.webp"
+      ],
+      "gift": true,
+      "active": true,
+      "example": true
+    },
+    {
+      "id": "example-02",
+      "slug": "example-02",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 02]",
+        "en": "[Example 02]"
+      },
+      "category": "korki",
+      "attributes": {
+        "type": "campo"
+      },
+      "price": 249,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-02-1.webp"
+      ],
+      "gift": true,
+      "active": true,
+      "example": true
+    },
+    {
+      "id": "example-03",
+      "slug": "example-03",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 03]",
+        "en": "[Example 03]"
+      },
+      "category": "korki",
+      "attributes": {
+        "type": "salao"
+      },
+      "price": 179,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-03-1.webp"
+      ],
+      "gift": true,
+      "active": true,
+      "example": true
+    },
+    {
+      "id": "example-04",
+      "slug": "example-04",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 04]",
+        "en": "[Example 04]"
+      },
+      "category": "korki",
+      "attributes": {
+        "type": "salao"
+      },
+      "price": 229,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-04-1.webp"
+      ],
+      "gift": true,
+      "active": true,
+      "example": true
+    },
+    {
+      "id": "example-05",
+      "slug": "example-05",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 05]",
+        "en": "[Example 05]"
+      },
+      "category": "korki",
+      "attributes": {
+        "type": "society"
+      },
+      "price": 189,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-05-1.webp"
+      ],
+      "gift": true,
+      "active": true,
+      "example": true
+    },
+    {
+      "id": "example-06",
+      "slug": "example-06",
+      "brand": "Wolf Store",
+      "name": {
+        "pl": "[Przykład 06]",
+        "en": "[Example 06]"
+      },
+      "category": "mind",
+      "attributes": {},
+      "price": 299,
+      "currency": "PLN",
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "images": [
+        "assets/img/example-06-1.webp"
+      ],
+      "gift": false,
+      "active": true,
+      "example": true
+    }
+  ],
+  "featuredCategoryId": "mind"
+}

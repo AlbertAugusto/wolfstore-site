@@ -1,0 +1,144 @@
+'use strict';
+
+// Content is inserted as text, never parsed as HTML. Catalog images are local or https (the CSP decides which hosts load).
+(() => {
+  let config, catalog, shopCatalog, language = 'pl';
+  const main = document.querySelector('main');
+  const page = document.body.dataset.page;
+  const query = new URLSearchParams(location.search);
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage may be disabled. */ } };
+  const t = (key, values = {}) => window.WolfI18n.t(key, values);
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const link = (key, href, cls = '') => {
+    const node = el('a', cls, t(key)); node.href = href; return node;
+  };
+  const button = (label, action, cls = '') => {
+    const node = el('button', cls, label); node.type = 'button'; node.addEventListener('click', action); return node;
+  };
+  function img(src, alt, cls = '') {
+    const node = el('img', cls); node.src = src; node.alt = alt; return node;
+  }
+  function localImage(src) {
+    if (typeof src !== 'string') return null;
+    if (/^assets\/img\/[a-zA-Z0-9_./-]+$/.test(src) && !src.includes('..')) return src;
+    try {
+      const url = new URL(src);
+      if (url.protocol !== 'https:') return null;
+      // Google Drive share links are not images; use the direct googleusercontent equivalent.
+      const id = url.hostname === 'drive.google.com' ? (url.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1] || url.searchParams.get('id')) : null;
+      if (id && /^[\w-]+$/.test(id)) return `https://lh3.googleusercontent.com/d/${id}=w1200`;
+      return url.href;
+    } catch { return null; }
+  }
+  const feature = (node, name) => { node.dataset.feature = name; return node; };
+  function applyFeatures() {
+    const enabled = {gift: config.gifts.enabled, inpost: config.shipping.inpost.enabled,
+      'free-shipping': config.shipping.freeShippingAll, delivery: config.shipping.showDeliveryPromise};
+    document.querySelectorAll('[data-feature]').forEach(node => {
+      if (enabled[node.dataset.feature] === false) node.remove();
+    });
+    if (!document.getElementById('announcement').children.length) document.getElementById('announcement').hidden = true;
+    else document.getElementById('announcement').hidden = false;
+  }
+  function sizesFor(category) {
+    return config.sizeTables[category.sizeTable]?.rows || category.sizes || [];
+  }
+  // Support exact measurements and ranges without discarding either endpoint.
+  function formatCentimeters(cm) {
+    const format = value => new Intl.NumberFormat(language, {minimumFractionDigits: 1, maximumFractionDigits: 2}).format(value);
+    if (typeof cm === 'number' && Number.isFinite(cm)) return format(cm);
+    if (cm && Number.isFinite(cm.min) && Number.isFinite(cm.max)) return `${format(cm.min)} – ${format(cm.max)}`;
+    return t('sizePending');
+  }
+  function logo() { const a = link('home','index.html','brand'); a.replaceChildren(img('assets/img/logo.png','Wolf Store')); return a; }
+  function chrome() {
+    document.documentElement.lang = language;
+    document.title = `${t(({home:'home',shop:'shop',product:'productDetails',success:'successTitle',cancel:'cancelTitle',legal:'help',cart:'cart',checkout:'checkout'})[page])} — Wolf Store`;
+    document.querySelector('[data-i18n="skip"]').textContent = t('skip');
+    const announcement = document.getElementById('announcement');
+    announcement.replaceChildren(feature(el('span','',t('free')),'free-shipping'),feature(el('span','announcement-gift',t('giftBanner')),'gift'));
+    const header = document.getElementById('header'); header.replaceChildren();
+    const row = el('div','header-row wrap'); row.append(logo());
+    const nav = el('nav','category-nav'); nav.setAttribute('aria-label',t('menu')); nav.id='category-menu';
+    shopCatalog.navigation().forEach(entry=>{const a=el('a','',entry.label);a.href=entry.href;nav.append(a);});
+    const menu = button('☰',()=>{const open=menu.getAttribute('aria-expanded')!=='true'; menu.setAttribute('aria-expanded',String(open)); nav.classList.toggle('open',open);},'menu-toggle');
+    menu.setAttribute('aria-label',t('menu')); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-controls',nav.id);
+    row.append(nav);
+    const actions=el('div','header-actions');
+    const lang=el('div','languages'); lang.setAttribute('role','group'); lang.setAttribute('aria-label',t('language'));
+    config.languages.forEach(code=>{const b=button(code.toUpperCase(),async()=>{language=code; save('wolf.language',code); await loadWords(); render(); document.querySelector(`[data-lang="${code}"]`)?.focus();}); b.dataset.lang=code; b.setAttribute('aria-pressed',String(language===code)); lang.append(b);});
+    const cart=link('cart','koszyk.html','cart-link'); const cartIcon=el('span','basket-icon');cartIcon.setAttribute('aria-hidden','true');cart.prepend(cartIcon);cart.append(el('span','cart-count','0'));window.WolfCart.attachHeader(cart);
+    actions.append(lang,cart,menu); row.append(actions);
+    const search=el('form','search-form'); search.action='sklep.html'; search.setAttribute('role','search');
+    const input=el('input'); input.type='search'; input.name='q'; input.placeholder=t('searchPlaceholder'); input.setAttribute('aria-label',t('search')); input.value=query.get('q') || '';
+    const submit=el('button','', '↗'); submit.type='submit'; submit.setAttribute('aria-label',t('search')); search.append(input,submit);
+    const searchRow=el('div','search-row wrap'); searchRow.append(search,feature(el('span','header-note',t('freeShort')),'free-shipping'));
+    header.append(row,searchRow);
+    const footer=document.getElementById('footer'); footer.replaceChildren();
+    const grid=el('div','footer-grid wrap');
+    const identity=el('div'); identity.append(logo(),feature(el('p','muted',t('free')),'free-shipping'));
+    const help=el('nav'); help.setAttribute('aria-label',t('help')); help.append(el('h2','small-title',t('help')));
+    [
+      ['terms','prawo/regulamin.html'], ['privacy','prawo/polityka-prywatnosci.html'],
+      ['cookiesTitle','prawo/cookies.html'], ['returnsLink','prawo/zwroty-i-reklamacje.html'],
+      ['deliveryPaymentTitle','prawo/dostawa-i-platnosc.html'], ['contact','prawo/kontakt.html'],
+      ['withdrawalTitle','prawo/odstapienie-od-umowy.html']
+    ].forEach(([key,href])=>help.append(link(key,href)));
+    const cookieSettings=button(t('cookieSettings'),()=>{},'text-link');
+    cookieSettings.dataset.cookieSettings='true';help.append(cookieSettings);
+    const store=el('div'); store.append(el('h2','small-title',t('seller')),el('p','',config.brand.seller),el('p','',config.brand.address));
+    const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; store.append(mail,el('p','muted',config.brand.nip ? t('nipValue',{value:config.brand.nip}) : t('nip')));
+    store.append(el('p','muted',t('supportHoursLabel')+': '+(config.brand.supportHours.startsWith('[')?t('supportHoursPending'):config.brand.supportHours)));
+    const instagram=config.brand.instagramUrl;
+    if(instagram && !instagram.includes('[') && /^https:\/\/(www\.)?instagram\.com\//.test(instagram)){const social=el('a','','Instagram');social.href=instagram;store.append(social);}else store.append(el('p','muted',t('instagramPending')));
+    grid.append(identity,help,store); footer.append(grid,el('p','copyright wrap',t('copyright')));
+  }
+  function trust() {
+    const strip=el('div','trust wrap');
+    [['↗','freeShort','free-shipping'],['＋','giftTrust','gift'],['◷','delivery','delivery'],['↶','returns'],['◇','payments'],['↗','inpost','inpost']].forEach(([icon,key,flag])=>{
+      const item=el('div','trust-item'); item.append(el('span','trust-icon',icon),el('span','',t(key,{days:config.shipping.deliveryMaxDays})));
+      if (key==='payments' && !config.payments.enabled) item.lastChild.textContent=t('paymentPending');
+      if(flag) feature(item,flag); strip.append(item);
+    }); return strip;
+  }
+  function home() {
+    const hero=el('section','hero wrap'); const copy=el('div','hero-copy');
+    copy.append(el('p','eyebrow accent',t('eyebrow')),el('h1','',t('heroTitle')),el('p','hero-body',t('heroBody')),link('explore','sklep.html','text-link'));
+    const art=el('div','pitch-art'); art.setAttribute('role','img');art.setAttribute('aria-label',t('pitchLabel'));const field=el('div','pitch-lines');field.append(el('div','pitch-circle'));art.append(field,img('assets/img/symbol.png','','hero-symbol'),el('span','art-caption',t('fit')));
+    hero.append(copy,art,shopCatalog.filters(true));main.append(hero,trust());
+    const section=el('section','section wrap');const heading=el('div','section-heading'); const headingText=el('div');headingText.append(el('p','eyebrow muted',t('collection')),el('h2','',t('new')));
+    const controls=el('div','carousel-controls');const track=el('div','product-track');track.id='arrivals';track.setAttribute('tabindex','0');track.setAttribute('aria-label',t('new'));
+    const previous=button('←',()=>track.scrollBy({left:-track.clientWidth,behavior:'smooth'}),'round');previous.setAttribute('aria-label',t('previous'));
+    const next=button('→',()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'}),'round');next.setAttribute('aria-label',t('next')); controls.append(link('viewAll','sklep.html','text-link'),previous,next);heading.append(headingText,controls);
+    shopCatalog.activeProducts().slice(0,12).forEach(product=>track.append(shopCatalog.card(product)));
+    section.append(heading,track);main.append(section);
+    const featured=catalog.categories.find(category=>category.id===catalog.featuredCategoryId);
+    if(featured){const mind=el('section','mind-section wrap'); const art=el('div','mind-art');art.append(img('assets/img/symbol.png','','mind-symbol'),el('span','',t('photo')));const copy=el('div','mind-copy');copy.append(el('p','eyebrow accent',t('mindKicker')),el('h2','',shopCatalog.label(featured.label)),el('p','muted',t('mindBody')),link('mindLink',`sklep.html?cat=${encodeURIComponent(featured.id)}`,'primary'));mind.append(art,copy);main.append(mind);}
+    const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
+    ['Delivery','Gift','Size','Returns'].forEach(name=>{const details=el('details');details.append(el('summary','',t(`faq${name}Q`)),el('p','muted',t(`faq${name}A`,{days:config.shipping.deliveryMaxDays})));if(name==='Gift')feature(details,'gift');if(name==='Delivery'){feature(details,'delivery');details.append(feature(el('p','muted',t('free')),'free-shipping'));}questions.append(details);});faq.append(title,questions);main.append(faq);
+  }
+  function simplePage() {
+    const section=el('section','section wrap message-page');
+    if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
+    else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));else section.append(el('p','muted',t('legalPending')));}
+    else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
+    section.append(link('back','sklep.html','primary'));main.append(section);
+  }
+  function render() {window.WolfCart.setLanguage(language,t);shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
+  async function getJSON(path) {const response=await fetch(path);if(!response.ok)throw new Error(`Could not load ${path}`);return response.json();}
+  // API config is the source of truth; the local file is only a safe fallback (salesEnabled=false).
+  async function loadConfig() {try {return await getJSON(`${API_BASE}/api/config`);} catch (error) {console.warn('API config unavailable, using local fallback', error);return getJSON('config/site.config.json');}}
+  async function loadWords() {await window.WolfI18n.load(language, config);}
+  async function start() {
+    [config,catalog]=await Promise.all([loadConfig(),window.WolfCatalog.load()]);
+    language=config.languages.includes(read('wolf.language'))?read('wolf.language'):config.defaultLanguage;
+    await loadWords();window.WolfCart.init({config,catalog,language,t,el,localImage});render();
+  }
+  start().catch(async error=>{console.error(error);try {await window.WolfI18n.load('pl',config || {languages:['pl'],shipping:{deliveryMaxDays:14}});} catch { /* Keep failure output safe if translations are unavailable. */ }main.replaceChildren(el('p','wrap section',t('loadError')));window.WolfCookies?.mount({t,language:'pl'});});
+})();

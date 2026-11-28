@@ -1,0 +1,105 @@
+{
+  "defaultLanguage": "pl",
+  "languages": [
+    "pl",
+    "en"
+  ],
+  "shipping": {
+    "deliveryMaxDays": 14,
+    "inpost": {
+      "enabled": false,
+      "paczkomatPrice": 0,
+      "courierPrice": 0
+    },
+    "freeShippingAll": true,
+    "showDeliveryPromise": true
+  },
+  "gifts": {
+    "enabled": true,
+    "default": "plecak",
+    "options": [
+      {
+        "id": "plecak",
+        "labelKey": "plecak",
+        "image": null,
+        "active": true
+      },
+      {
+        "id": "skarpety",
+        "labelKey": "skarpety",
+        "image": null,
+        "active": true
+      }
+    ],
+    "perProduct": true,
+    "required": true
+  },
+  "payments": {
+    "enabled": false,
+    "methods": []
+  },
+  "salesEnabled": false,
+  "brand": {
+    "name": "Wolf Store",
+    "seller": "Kevson Revoredo",
+    "address": "Radowska 27, 69-110 Kowalów",
+    "email": "digitalpay.eu@gmail.com",
+    "nip": null,
+    "supportHours": "[SUPPORT_HOURS]",
+    "instagramUrl": "https://www.instagram.com/[SEU-INSTAGRAM]"
+  },
+  "api": {
+    "checkoutUrl": "https://[SEU-N8N]/webhook/wolf-checkout"
+  },
+  "currency": "PLN",
+  "sizeTables": {
+    "eu-shoes": {
+      "labelKey": "sizeGuide",
+      "rows": [
+        {
+          "eu": "36",
+          "cm": {
+            "min": 22.5,
+            "max": 23.0
+          }
+        },
+        {
+          "eu": "37",
+          "cm": 23.5
+        },
+        {
+          "eu": "38",
+          "cm": 24.0
+        },
+        {
+          "eu": "39",
+          "cm": 24.5
+        },
+        {
+          "eu": "40",
+          "cm": 25.0
+        },
+        {
+          "eu": "41",
+          "cm": 26.0
+        },
+        {
+          "eu": "42",
+          "cm": 26.5
+        },
+        {
+          "eu": "43",
+          "cm": 27.5
+        },
+        {
+          "eu": "44",
+          "cm": 28.0
+        },
+        {
+          "eu": "45",
+          "cm": 29.0
+        }
+      ]
+    }
+  }
+}
