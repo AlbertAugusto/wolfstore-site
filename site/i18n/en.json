@@ -42,10 +42,6 @@
   "count": "Results: {count}",
   "reset": "Clear filters",
   "sizePending": "[cm to be confirmed]",
-  "mindKicker": "BEYOND THE PITCH",
-  "mindTitle": "Mind",
-  "mindBody": "[Mind collection description to be added]",
-  "mindLink": "Explore Mind",
   "faq": "Good to know",
   "faqDeliveryQ": "How much is shipping and how long does it take?",
   "faqDeliveryA": "Maximum delivery time: {{delivery_weeks}} week(s).",
@@ -91,7 +87,6 @@
   "korki": "Football boots",
   "halowki": "Indoor shoes",
   "turfy": "Turf shoes",
-  "mind": "Mind",
   "football": "Football footwear",
   "natural": "Football boots — natural grass",
   "indoor": "Indoor shoes — indoor court",
@@ -163,72 +158,243 @@
       "title": "Online store terms and conditions",
       "intro": "This draft describes the basic rules for using the Wolf Store. Complete bracketed details and have the terms reviewed by a lawyer before sales begin.",
       "sections": [
-        {"heading":"1. Seller and scope","paragraphs":["The seller is {{seller}}, address: {{address}}, email: {{email}}. {{nip}}. Missing identification, legal form and registration details: [TO BE COMPLETED BEFORE PUBLICATION].","These terms apply to orders placed through the Wolf Store online shop. Product pages show product information, availability and prices."]},
-        {"heading":"2. Orders","paragraphs":["Place an order by choosing a product, an available size, quantity and, where a product includes a gift, one active gift option, then proceeding to payment.","The sales contract is concluded after the order is placed and accepted for processing by the seller. Order confirmation details: [TO BE DESCRIBED AFTER THE SYSTEM IS LAUNCHED]."]},
-        {"heading":"3. Prices and payment","paragraphs":["Prices are shown in PLN. The total is displayed before payment is confirmed. Online payments are handled by Stripe using methods available at checkout at that time.","Cash on delivery is not available. Specific payment methods depend on the payment provider’s configuration and may be displayed at checkout."]},
-        {"heading":"4. Delivery","paragraphs":["Delivery is free for all products. The maximum stated delivery time is up to {{delivery_weeks}} weeks ({{delivery_days}} days), counted from [STARTING EVENT — CONFIRM]. Delivery is currently configured for Poland."]},
-        {"heading":"5. Product gift","paragraphs":["Each eligible product includes one gift per unit: a backpack or ProSox socks. The customer chooses the option before payment. The product type determines the gift model and colour; the customer cannot choose those separately.","Choosing a gift does not change the product price. Available options are shown in the shop."] ,"review":"Decide and describe what happens to the gift if a customer withdraws or returns a product. Decide whether the other gift option may be offered if the selected option is unavailable; do not substitute it without the customer’s agreement."},
-        {"heading":"6. Withdrawal and complaints","paragraphs":["Consumers may withdraw from a distance contract within 14 days under the rules on the Withdrawal from a contract page. Complaint information is on the Returns and complaints page.","These terms do not limit consumer rights under mandatory law."]},
-        {"heading":"7. Final provisions","paragraphs":["Applicable law, dispute resolution and other legally required information: [REVIEW WITH A LAWYER].","Effective date and version: [TO BE COMPLETED]."]}
+        {
+          "heading": "1. Seller and scope",
+          "paragraphs": [
+            "The seller is {{seller}}, address: {{address}}, email: {{email}}. {{nip}}. Missing identification, legal form and registration details: [TO BE COMPLETED BEFORE PUBLICATION].",
+            "These terms apply to orders placed through the Wolf Store online shop. Product pages show product information, availability and prices."
+          ]
+        },
+        {
+          "heading": "2. Orders",
+          "paragraphs": [
+            "Place an order by choosing a product, an available size, quantity and, where a product includes a gift, one active gift option, then proceeding to payment.",
+            "The sales contract is concluded after the order is placed and accepted for processing by the seller. Order confirmation details: [TO BE DESCRIBED AFTER THE SYSTEM IS LAUNCHED]."
+          ]
+        },
+        {
+          "heading": "3. Prices and payment",
+          "paragraphs": [
+            "Prices are shown in PLN. The total is displayed before payment is confirmed. Online payments are handled by Stripe using methods available at checkout at that time.",
+            "Cash on delivery is not available. Specific payment methods depend on the payment provider’s configuration and may be displayed at checkout."
+          ]
+        },
+        {
+          "heading": "4. Delivery",
+          "paragraphs": [
+            "Delivery is free for all products. The maximum stated delivery time is up to {{delivery_weeks}} weeks ({{delivery_days}} days), counted from [STARTING EVENT — CONFIRM]. Delivery is currently configured for Poland."
+          ]
+        },
+        {
+          "heading": "5. Product gift",
+          "paragraphs": [
+            "Each eligible product includes one gift per unit: a backpack or ProSox socks. The customer chooses the option before payment. The product type determines the gift model and colour; the customer cannot choose those separately.",
+            "Choosing a gift does not change the product price. Available options are shown in the shop."
+          ],
+          "review": "Decide and describe what happens to the gift if a customer withdraws or returns a product. Decide whether the other gift option may be offered if the selected option is unavailable; do not substitute it without the customer’s agreement."
+        },
+        {
+          "heading": "6. Withdrawal and complaints",
+          "paragraphs": [
+            "Consumers may withdraw from a distance contract within 14 days under the rules on the Withdrawal from a contract page. Complaint information is on the Returns and complaints page.",
+            "These terms do not limit consumer rights under mandatory law."
+          ]
+        },
+        {
+          "heading": "7. Final provisions",
+          "paragraphs": [
+            "Applicable law, dispute resolution and other legally required information: [REVIEW WITH A LAWYER].",
+            "Effective date and version: [TO BE COMPLETED]."
+          ]
+        }
       ]
     },
     "polityka-prywatnosci": {
-      "title":"Privacy policy",
-      "intro":"Information about data processing in the Wolf Store. Bracketed details must be completed after the actual processes and suppliers are confirmed.",
-      "sections":[
-        {"heading":"1. Controller and contact","paragraphs":["The data controller is the seller: {{seller}}, {{address}}, email {{email}}. {{nip}}. Data protection officer contact, if one is appointed: [TO BE COMPLETED]."]},
-        {"heading":"2. Data and purposes","paragraphs":["For an order, the store may process details supplied by the customer, including name, delivery address, email, phone number, order number and contents, and selected gift.","Data is used to handle orders, payments, delivery, customer contact, complaints and legal obligations. The exact legal bases and retention periods must be completed for the actual processes: [REVIEW REQUIRED]."]},
-        {"heading":"3. Recipients","paragraphs":["Data needed for payment is sent to Stripe. Data may be shared with the hosting/infrastructure provider [NAME AND COUNTRY TO BE COMPLETED], the delivery carrier [NAME TO BE COMPLETED], and email and store service providers to the extent needed for the relevant purpose.","Any transfers outside the European Economic Area and the safeguards used: [COMPLETE AFTER SUPPLIERS ARE REVIEWED]."]},
-        {"heading":"4. Retention and rights","paragraphs":["Retention depends on the purpose and legal obligations. Specific periods or criteria for setting them: [TO BE COMPLETED].","Individuals may exercise rights under the GDPR, including access, rectification or erasure, restriction, portability, objection, and the right to complain to the competent supervisory authority, where the conditions for the relevant right are met."]},
-        {"heading":"5. Cookies and marketing technology","paragraphs":["The browser locally stores the consent choice. Analytics and marketing are optional and off by default. Scripts in those categories do not run before consent.","After consent to the marketing category, the site may run Meta Pixel (Meta Platforms), ID 2337779186512631, to measure advertising and site events. You can change your choice using Cookie settings in the footer. See the Cookie policy for details.","Current files and lifetimes set by Meta: [VERIFY AFTER IMPLEMENTATION]."]},
-        {"heading":"6. Providing data","paragraphs":["Details needed to place an order are required to process it. Marketing data and consent to optional technologies are not conditions of placing an order.","Last updated: [TO BE COMPLETED]."]}
+      "title": "Privacy policy",
+      "intro": "Information about data processing in the Wolf Store. Bracketed details must be completed after the actual processes and suppliers are confirmed.",
+      "sections": [
+        {
+          "heading": "1. Controller and contact",
+          "paragraphs": [
+            "The data controller is the seller: {{seller}}, {{address}}, email {{email}}. {{nip}}. Data protection officer contact, if one is appointed: [TO BE COMPLETED]."
+          ]
+        },
+        {
+          "heading": "2. Data and purposes",
+          "paragraphs": [
+            "For an order, the store may process details supplied by the customer, including name, delivery address, email, phone number, order number and contents, and selected gift.",
+            "Data is used to handle orders, payments, delivery, customer contact, complaints and legal obligations. The exact legal bases and retention periods must be completed for the actual processes: [REVIEW REQUIRED]."
+          ]
+        },
+        {
+          "heading": "3. Recipients",
+          "paragraphs": [
+            "Data needed for payment is sent to Stripe. Data may be shared with the hosting/infrastructure provider [NAME AND COUNTRY TO BE COMPLETED], the delivery carrier [NAME TO BE COMPLETED], and email and store service providers to the extent needed for the relevant purpose.",
+            "Any transfers outside the European Economic Area and the safeguards used: [COMPLETE AFTER SUPPLIERS ARE REVIEWED]."
+          ]
+        },
+        {
+          "heading": "4. Retention and rights",
+          "paragraphs": [
+            "Retention depends on the purpose and legal obligations. Specific periods or criteria for setting them: [TO BE COMPLETED].",
+            "Individuals may exercise rights under the GDPR, including access, rectification or erasure, restriction, portability, objection, and the right to complain to the competent supervisory authority, where the conditions for the relevant right are met."
+          ]
+        },
+        {
+          "heading": "5. Cookies and marketing technology",
+          "paragraphs": [
+            "The browser locally stores the consent choice. Analytics and marketing are optional and off by default. Scripts in those categories do not run before consent.",
+            "After consent to the marketing category, the site may run Meta Pixel (Meta Platforms), ID 2337779186512631, to measure advertising and site events. You can change your choice using Cookie settings in the footer. See the Cookie policy for details.",
+            "Current files and lifetimes set by Meta: [VERIFY AFTER IMPLEMENTATION]."
+          ]
+        },
+        {
+          "heading": "6. Providing data",
+          "paragraphs": [
+            "Details needed to place an order are required to process it. Marketing data and consent to optional technologies are not conditions of placing an order.",
+            "Last updated: [TO BE COMPLETED]."
+          ]
+        }
       ]
     },
     "cookies": {
-      "title":"Cookie policy",
-      "intro":"This page explains the browser storage categories and optional scripts used by Wolf Store.",
-      "sections":[
-        {"heading":"1. Necessary","paragraphs":["Necessary browser storage remembers the consent choice in localStorage under wolf.cookieConsent.v1 and supports basic site functions. This category is always active."]},
-        {"heading":"2. Analytics","paragraphs":["Analytics is optional. No analytics provider is configured in this version, so no analytics script is loaded. Selecting the category does not run a script when no integration is configured."]},
-        {"heading":"3. Marketing","paragraphs":["Meta Pixel (Meta Platforms, ID 2337779186512631) may load only after consent to the marketing category. Before consent, the page does not insert Meta Pixel or send a PageView event.","After it runs, Meta may store its own browser identifiers. Names, lifetimes and recipient details must be verified with current provider documentation before publication: [VERIFY]."]},
-        {"heading":"4. Change your choice","paragraphs":["You can open Cookie settings in the footer at any time to change category choices. Withdrawing consent stops the site from initiating further optional tracking; it does not automatically remove data already stored by the provider.","The banner lets you accept all categories, save selected categories, or keep necessary storage only."]}
+      "title": "Cookie policy",
+      "intro": "This page explains the browser storage categories and optional scripts used by Wolf Store.",
+      "sections": [
+        {
+          "heading": "1. Necessary",
+          "paragraphs": [
+            "Necessary browser storage remembers the consent choice in localStorage under wolf.cookieConsent.v1 and supports basic site functions. This category is always active."
+          ]
+        },
+        {
+          "heading": "2. Analytics",
+          "paragraphs": [
+            "Analytics is optional. No analytics provider is configured in this version, so no analytics script is loaded. Selecting the category does not run a script when no integration is configured."
+          ]
+        },
+        {
+          "heading": "3. Marketing",
+          "paragraphs": [
+            "Meta Pixel (Meta Platforms, ID 2337779186512631) may load only after consent to the marketing category. Before consent, the page does not insert Meta Pixel or send a PageView event.",
+            "After it runs, Meta may store its own browser identifiers. Names, lifetimes and recipient details must be verified with current provider documentation before publication: [VERIFY]."
+          ]
+        },
+        {
+          "heading": "4. Change your choice",
+          "paragraphs": [
+            "You can open Cookie settings in the footer at any time to change category choices. Withdrawing consent stops the site from initiating further optional tracking; it does not automatically remove data already stored by the provider.",
+            "The banner lets you accept all categories, save selected categories, or keep necessary storage only."
+          ]
+        }
       ]
     },
     "zwroty-i-reklamacje": {
-      "title":"Returns and complaints",
-      "intro":"The following is a draft returns and complaints process. Complete the return address and verify the procedure before publication.",
-      "sections":[
-        {"heading":"1. Withdrawal within 14 days","paragraphs":["A consumer may withdraw from a distance contract without giving a reason within 14 days of receiving the product. For one order delivered in separate items, the period generally begins when the last item is received. It is sufficient to send a clear statement before the period expires.","Send a statement to {{email}} or use the form on the Withdrawal from a contract page. The form prepares an email that the customer must send."]},
-        {"heading":"2. Return shipment and refund","paragraphs":["After making the statement, return the product without undue delay and no later than 14 days. Contact the seller at {{email}} to agree the return address and method; return address to confirm before publication: [RETURN ADDRESS].","The seller refunds payments without undue delay and no later than 14 days after receiving the withdrawal statement. The seller may withhold the refund until receiving the product or evidence it was sent back, whichever occurs first. Original delivery cost PLN 0. The consumer bears direct return costs unless the seller agreed to pay them or failed to provide that information. Confirm these details for the actual return method: [REVIEW REQUIRED]."]},
-        {"heading":"3. Complaints","paragraphs":["Submit a complaint to {{email}} with contact details, order number, a description of the issue and the requested resolution. The seller will consider it under consumer rights and the rules that apply to the contract.","Complaint address, required details and response deadline: [CONFIRM BEFORE PUBLICATION]."]},
-        {"heading":"4. Gift with a return","paragraphs":["Each eligible product includes a gift selected before payment: a backpack or ProSox socks. The product type determines the gift model and colour."] ,"review":"Set the rules for the gift when a customer withdraws, returns a product or returns part of an order. Decide whether an unavailable chosen gift may be replaced with the other option, and obtain the customer’s agreement before dispatch."},
-        {"heading":"5. Forms","paragraphs":["Use the withdrawal form on the Withdrawal from a contract page or send a clear statement to {{email}}. Online complaint form: [TO BE ADDED IF AVAILABLE]."]}
+      "title": "Returns and complaints",
+      "intro": "The following is a draft returns and complaints process. Complete the return address and verify the procedure before publication.",
+      "sections": [
+        {
+          "heading": "1. Withdrawal within 14 days",
+          "paragraphs": [
+            "A consumer may withdraw from a distance contract without giving a reason within 14 days of receiving the product. For one order delivered in separate items, the period generally begins when the last item is received. It is sufficient to send a clear statement before the period expires.",
+            "Send a statement to {{email}} or use the form on the Withdrawal from a contract page. The form prepares an email that the customer must send."
+          ]
+        },
+        {
+          "heading": "2. Return shipment and refund",
+          "paragraphs": [
+            "After making the statement, return the product without undue delay and no later than 14 days. Contact the seller at {{email}} to agree the return address and method; return address to confirm before publication: [RETURN ADDRESS].",
+            "The seller refunds payments without undue delay and no later than 14 days after receiving the withdrawal statement. The seller may withhold the refund until receiving the product or evidence it was sent back, whichever occurs first. Original delivery cost PLN 0. The consumer bears direct return costs unless the seller agreed to pay them or failed to provide that information. Confirm these details for the actual return method: [REVIEW REQUIRED]."
+          ]
+        },
+        {
+          "heading": "3. Complaints",
+          "paragraphs": [
+            "Submit a complaint to {{email}} with contact details, order number, a description of the issue and the requested resolution. The seller will consider it under consumer rights and the rules that apply to the contract.",
+            "Complaint address, required details and response deadline: [CONFIRM BEFORE PUBLICATION]."
+          ]
+        },
+        {
+          "heading": "4. Gift with a return",
+          "paragraphs": [
+            "Each eligible product includes a gift selected before payment: a backpack or ProSox socks. The product type determines the gift model and colour."
+          ],
+          "review": "Set the rules for the gift when a customer withdraws, returns a product or returns part of an order. Decide whether an unavailable chosen gift may be replaced with the other option, and obtain the customer’s agreement before dispatch."
+        },
+        {
+          "heading": "5. Forms",
+          "paragraphs": [
+            "Use the withdrawal form on the Withdrawal from a contract page or send a clear statement to {{email}}. Online complaint form: [TO BE ADDED IF AVAILABLE]."
+          ]
+        }
       ]
     },
     "dostawa-i-platnosc": {
-      "title":"Delivery and payment",
-      "intro":"Delivery and payment rules for the Wolf Store.",
-      "sections":[
-        {"heading":"Delivery","paragraphs":["Delivery is free for all products, with no minimum order amount. The maximum stated delivery time is up to {{delivery_weeks}} weeks ({{delivery_days}} days). The period is counted from [STARTING EVENT — CONFIRM].","Delivery is currently configured for Poland. Available methods and the carrier will be shown at checkout if available."]},
-        {"heading":"Payment","paragraphs":["Payment is made online through Stripe. Available methods appear on the payment page and depend on the provider’s configuration.","Cash on delivery is not offered. Shop prices are in PLN."]},
-        {"heading":"Product gift","paragraphs":["Each eligible product includes one gift per unit — a backpack or ProSox socks — selected by the customer before payment. Product type determines the gift model and colour."]}
+      "title": "Delivery and payment",
+      "intro": "Delivery and payment rules for the Wolf Store.",
+      "sections": [
+        {
+          "heading": "Delivery",
+          "paragraphs": [
+            "Delivery is free for all products, with no minimum order amount. The maximum stated delivery time is up to {{delivery_weeks}} weeks ({{delivery_days}} days). The period is counted from [STARTING EVENT — CONFIRM].",
+            "Delivery is currently configured for Poland. Available methods and the carrier will be shown at checkout if available."
+          ]
+        },
+        {
+          "heading": "Payment",
+          "paragraphs": [
+            "Payment is made online through Stripe. Available methods appear on the payment page and depend on the provider’s configuration.",
+            "Cash on delivery is not offered. Shop prices are in PLN."
+          ]
+        },
+        {
+          "heading": "Product gift",
+          "paragraphs": [
+            "Each eligible product includes one gift per unit — a backpack or ProSox socks — selected by the customer before payment. Product type determines the gift model and colour."
+          ]
+        }
       ]
     },
     "kontakt": {
-      "title":"Contact",
-      "intro":"Contact details for the Wolf Store seller.",
-      "sections":[
-        {"heading":"Orders and customer service","paragraphs":["For orders, complaints and contract withdrawals, email {{email}}. Include your order number if one has been assigned.","Support hours: [TO BE COMPLETED].","Postal address: {{address}}."]},
-        {"heading":"Withdrawal and returns","paragraphs":["Send a withdrawal statement to {{email}}. Before returning a product, contact the seller to confirm the correct return address: [RETURN ADDRESS TO BE COMPLETED]."]}
+      "title": "Contact",
+      "intro": "Contact details for the Wolf Store seller.",
+      "sections": [
+        {
+          "heading": "Orders and customer service",
+          "paragraphs": [
+            "For orders, complaints and contract withdrawals, email {{email}}. Include your order number if one has been assigned.",
+            "Support hours: [TO BE COMPLETED].",
+            "Postal address: {{address}}."
+          ]
+        },
+        {
+          "heading": "Withdrawal and returns",
+          "paragraphs": [
+            "Send a withdrawal statement to {{email}}. Before returning a product, contact the seller to confirm the correct return address: [RETURN ADDRESS TO BE COMPLETED]."
+          ]
+        }
       ]
     },
     "odstapienie-od-umowy": {
-      "title":"Withdrawal from a contract",
-      "intro":"A consumer may withdraw from a distance contract within 14 days of receiving the product, without giving a reason, subject to statutory exceptions.",
-      "sections":[
-        {"heading":"How to make a statement","paragraphs":["Send a clear statement to {{email}} before the 14-day period ends. You may use the form below to prepare a message in your email application; the statement is sent only after you approve and send that message."]},
-        {"heading":"Returning the product","paragraphs":["After making the statement, return the product without undue delay and no later than 14 days. Contact {{email}} before shipping to confirm the return address: [ADDRESS TO BE COMPLETED]. See Returns and complaints for the rules on return costs and refunds."]}
+      "title": "Withdrawal from a contract",
+      "intro": "A consumer may withdraw from a distance contract within 14 days of receiving the product, without giving a reason, subject to statutory exceptions.",
+      "sections": [
+        {
+          "heading": "How to make a statement",
+          "paragraphs": [
+            "Send a clear statement to {{email}} before the 14-day period ends. You may use the form below to prepare a message in your email application; the statement is sent only after you approve and send that message."
+          ]
+        },
+        {
+          "heading": "Returning the product",
+          "paragraphs": [
+            "After making the statement, return the product without undue delay and no later than 14 days. Contact {{email}} before shipping to confirm the return address: [ADDRESS TO BE COMPLETED]. See Returns and complaints for the rules on return costs and refunds."
+          ]
+        }
       ]
     }
-  }
+  },
+  "hotKicker": "HOT RIGHT NOW",
+  "hotTitle": "Top 10 hype",
+  "hotSubtitle": "The 10 pairs everyone is grabbing this week."
 }

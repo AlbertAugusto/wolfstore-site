@@ -103,9 +103,31 @@
     const strip=el('div','trust wrap');
     [['↗','freeShort','free-shipping'],['＋','giftTrust','gift'],['◷','delivery','delivery'],['↶','returns'],['◇','payments'],['↗','inpost','inpost']].forEach(([icon,key,flag])=>{
       const item=el('div','trust-item'); item.append(el('span','trust-icon',icon),el('span','',t(key,{days:config.shipping.deliveryMaxDays})));
-      if (key==='payments' && !config.payments.enabled) item.lastChild.textContent=t('paymentPending');
+      if (key==='payments') { item.classList.add('pay-item'); item.replaceChildren(payLogos()); }
       if(flag) feature(item,flag); strip.append(item);
     }); return strip;
+  }
+  // TOP 10 "em alta": posição vem da coluna DESTAQUE da planilha (1 = primeiro). Sem nenhum produto marcado, a seção não aparece.
+  function hot() {
+    const rank=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
+    const items=shopCatalog.activeProducts().filter(product=>Number.isInteger(rank(product))&&rank(product)>0).sort((x,y)=>rank(x)-rank(y)).slice(0,10);
+    if(!items.length) return null;
+    const section=el('section','hot-section section wrap'); section.setAttribute('aria-label',t('hotTitle'));
+    const heading=el('div','section-heading'),text=el('div');
+    const fire=el('span','hot-fire','🔥'); fire.setAttribute('aria-hidden','true');
+    const title=el('h2','hot-title'); title.append(fire,document.createTextNode(' '+t('hotTitle')));
+    text.append(el('p','eyebrow accent',t('hotKicker')),title,el('p','muted',t('hotSubtitle')));
+    const controls=el('div','carousel-controls'),track=el('div','product-track hot-track'); track.setAttribute('tabindex','0'); track.setAttribute('aria-label',t('hotTitle'));
+    const previous=button('←',()=>track.scrollBy({left:-track.clientWidth,behavior:'smooth'}),'round'); previous.setAttribute('aria-label',t('previous'));
+    const next=button('→',()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'}),'round'); next.setAttribute('aria-label',t('next'));
+    controls.append(previous,next); heading.append(text,controls);
+    items.forEach((product,index)=>{const item=el('div','hot-item'),number=el('span','hot-rank',String(index+1)); number.setAttribute('aria-hidden','true'); item.append(number,shopCatalog.card(product)); track.append(item);});
+    section.append(heading,track); return section;
+  }
+  function payLogos() {
+    const list=el('ul','pay-logos'); list.setAttribute('aria-label',t('payments'));
+    [['blik','BLIK'],['visa','Visa'],['mastercard','Mastercard'],['p24','Przelewy24'],['applepay','Apple Pay'],['link','Link']].forEach(([file,name])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.svg`,name,'pay-logo')); list.append(li);});
+    return list;
   }
   function home() {
     const hero=el('section','hero wrap'); const copy=el('div','hero-copy');
@@ -118,8 +140,7 @@
     const next=button('→',()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'}),'round');next.setAttribute('aria-label',t('next')); controls.append(link('viewAll','sklep.html','text-link'),previous,next);heading.append(headingText,controls);
     shopCatalog.activeProducts().slice(0,12).forEach(product=>track.append(shopCatalog.card(product)));
     section.append(heading,track);main.append(section);
-    const featured=catalog.categories.find(category=>category.id===catalog.featuredCategoryId);
-    if(featured){const mind=el('section','mind-section wrap'); const art=el('div','mind-art');art.append(img('assets/img/symbol.png','','mind-symbol'),el('span','',t('photo')));const copy=el('div','mind-copy');copy.append(el('p','eyebrow accent',t('mindKicker')),el('h2','',shopCatalog.label(featured.label)),el('p','muted',t('mindBody')),link('mindLink',`sklep.html?cat=${encodeURIComponent(featured.id)}`,'primary'));mind.append(art,copy);main.append(mind);}
+    const hotSection=hot(); if(hotSection)main.append(hotSection);
     const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
     ['Delivery','Gift','Size','Returns'].forEach(name=>{const details=el('details');details.append(el('summary','',t(`faq${name}Q`)),el('p','muted',t(`faq${name}A`,{days:config.shipping.deliveryMaxDays})));if(name==='Gift')feature(details,'gift');if(name==='Delivery'){feature(details,'delivery');details.append(feature(el('p','muted',t('free')),'free-shipping'));}questions.append(details);});faq.append(title,questions);main.append(faq);
   }

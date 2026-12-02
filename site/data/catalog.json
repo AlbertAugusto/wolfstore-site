@@ -43,16 +43,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "mind",
-      "label": {
-        "pl": "Mind",
-        "en": "Mind"
-      },
-      "sizeTable": "eu-shoes",
-      "gift": false,
-      "attributes": []
     }
   ],
   "products": [
@@ -220,38 +210,6 @@
       "gift": true,
       "active": true,
       "example": true
-    },
-    {
-      "id": "example-06",
-      "slug": "example-06",
-      "brand": "Wolf Store",
-      "name": {
-        "pl": "[Przykład 06]",
-        "en": "[Example 06]"
-      },
-      "category": "mind",
-      "attributes": {},
-      "price": 299,
-      "currency": "PLN",
-      "sizes": [
-        "36",
-        "37",
-        "38",
-        "39",
-        "40",
-        "41",
-        "42",
-        "43",
-        "44",
-        "45"
-      ],
-      "images": [
-        "assets/img/example-06-1.webp"
-      ],
-      "gift": false,
-      "active": true,
-      "example": true
     }
-  ],
-  "featuredCategoryId": "mind"
+  ]
 }
