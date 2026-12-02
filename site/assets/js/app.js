@@ -129,6 +129,7 @@
     [['blik','BLIK'],['visa','Visa'],['mastercard','Mastercard'],['p24','Przelewy24'],['applepay','Apple Pay'],['link','Link']].forEach(([file,name])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.svg`,name,'pay-logo')); list.append(li);});
     return list;
   }
+  const NEW_ARRIVALS_LIMIT = 20; // máximo de produtos em "Novidades" (a API já manda os mais recentes primeiro)
   function home() {
     const hero=el('section','hero wrap'); const copy=el('div','hero-copy');
     copy.append(el('p','eyebrow accent',t('eyebrow')),el('h1','',t('heroTitle')),el('p','hero-body',t('heroBody')),link('explore','sklep.html','text-link'));
@@ -138,7 +139,7 @@
     const controls=el('div','carousel-controls');const track=el('div','product-track');track.id='arrivals';track.setAttribute('tabindex','0');track.setAttribute('aria-label',t('new'));
     const previous=button('←',()=>track.scrollBy({left:-track.clientWidth,behavior:'smooth'}),'round');previous.setAttribute('aria-label',t('previous'));
     const next=button('→',()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'}),'round');next.setAttribute('aria-label',t('next')); controls.append(link('viewAll','sklep.html','text-link'),previous,next);heading.append(headingText,controls);
-    shopCatalog.activeProducts().slice(0,12).forEach(product=>track.append(shopCatalog.card(product)));
+    shopCatalog.activeProducts().slice(0,NEW_ARRIVALS_LIMIT).forEach(product=>track.append(shopCatalog.card(product)));
     section.append(heading,track);main.append(section);
     const hotSection=hot(); if(hotSection)main.append(hotSection);
     const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
