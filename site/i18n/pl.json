@@ -398,5 +398,17 @@
   "hotTitle": "Top 10 hitów",
   "hotSubtitle": "10 par, które teraz schodzą najszybciej.",
   "prevPhoto": "Poprzednie zdjęcie",
-  "nextPhoto": "Następne zdjęcie"
+  "nextPhoto": "Następne zdjęcie",
+  "secureStripe": "Bezpieczna płatność przez Stripe",
+  "reviewsKicker": "OPINIE",
+  "reviewsTitle": "Co mówią nasi klienci",
+  "reviewsPreview": "Podgląd z PRZYKŁADOWYMI opiniami – klienci tego nie widzą.",
+  "exampleBadge": "PRZYKŁAD",
+  "starsLabel": "{{stars}} na 5 gwiazdek",
+  "brandsKicker": "KUP WEDŁUG MARKI",
+  "brandsTitle": "Nasze marki",
+  "brandProducts_one": "{{count}} produkt",
+  "brandProducts_few": "{{count}} produkty",
+  "brandProducts_many": "{{count}} produktów",
+  "brandProducts_other": "{{count}} produktu"
 }

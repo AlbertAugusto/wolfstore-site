@@ -1,0 +1,31 @@
+{
+  "testimonials": [
+    {
+      "name": "Kamil W.",
+      "city": "Warszawa",
+      "stars": 5,
+      "text": {
+        "pl": "Kupiłem korki do gry na orliku i jestem bardzo zadowolony. Wygodne, świetnie wykonane i dotarły przed terminem. Obsługa na medal!",
+        "en": "I bought boots for my weekend games and I'm very happy. Comfortable, well made and they arrived before the deadline. Great service!"
+      }
+    },
+    {
+      "name": "Marta K.",
+      "city": "Kraków",
+      "stars": 5,
+      "text": {
+        "pl": "Znałam Wasz sklep z Instagrama i w końcu zamówiłam. Wszystko poszło szybko i bez problemów, a korki wyglądają dokładnie jak na zdjęciach.",
+        "en": "I knew your store from Instagram and finally ordered. Everything was quick and hassle-free, and the boots look exactly like in the photos."
+      }
+    },
+    {
+      "name": "Jakub S.",
+      "city": "Wrocław",
+      "stars": 5,
+      "text": {
+        "pl": "Świetne doświadczenie zakupowe. Strona jest prosta w obsłudze, a paczka dotarła dobrze zapakowana i w terminie.",
+        "en": "Great shopping experience. The site is easy to use and my parcel arrived well packed and on time."
+      }
+    }
+  ]
+}

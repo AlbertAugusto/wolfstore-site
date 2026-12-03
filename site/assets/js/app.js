@@ -101,8 +101,9 @@
   }
   function trust() {
     const strip=el('div','trust wrap');
-    [['↗','freeShort','free-shipping'],['＋','giftTrust','gift'],['◷','delivery','delivery'],['↶','returns'],['◇','payments'],['↗','inpost','inpost']].forEach(([icon,key,flag])=>{
+    [['↗','freeShort','free-shipping'],['＋','giftTrust','gift'],['◷','delivery','delivery'],['↶','returns'],['🔒','secureStripe'],['◇','payments'],['↗','inpost','inpost']].forEach(([icon,key,flag])=>{
       const item=el('div','trust-item'); item.append(el('span','trust-icon',icon),el('span','',t(key,{days:config.shipping.deliveryMaxDays})));
+      if (key==='secureStripe') { item.firstChild.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'; }
       if (key==='payments') { item.classList.add('pay-item'); item.replaceChildren(payLogos()); }
       if(flag) feature(item,flag); strip.append(item);
     }); return strip;
@@ -121,8 +122,56 @@
     const previous=button('←',()=>track.scrollBy({left:-track.clientWidth,behavior:'smooth'}),'round'); previous.setAttribute('aria-label',t('previous'));
     const next=button('→',()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'}),'round'); next.setAttribute('aria-label',t('next'));
     controls.append(previous,next); heading.append(text,controls);
-    items.forEach((product,index)=>{const item=el('div','hot-item'),number=el('span','hot-rank',String(index+1)); number.setAttribute('aria-hidden','true'); item.append(number,shopCatalog.card(product)); track.append(item);});
+    items.forEach((product,index)=>{const item=el('div',index>=9?'hot-item hot-item-wide':'hot-item'),number=el('span','hot-rank',String(index+1)); number.setAttribute('aria-hidden','true'); item.append(number,shopCatalog.card(product)); track.append(item);});
     section.append(heading,track); return section;
+  }
+  // ---------- Depoimentos ----------
+  // Dados em data/testimonials.json (só os reais). Sem depoimentos reais a seção não aparece.
+  // Para ver o layout com textos de exemplo: abrir o site com ?preview=reviews (os cartões ficam marcados como EXEMPLO).
+  let reviewsCache=null;
+  async function loadReviews() {
+    if(reviewsCache) return reviewsCache;
+    let real=[]; try {real=(await getJSON('data/testimonials.json')).testimonials||[];} catch(error) {console.warn('Depoimentos indisponíveis', error);}
+    let preview=false;
+    if(!real.length&&query.get('preview')==='reviews') {try {real=(await getJSON('data/testimonials.example.json')).testimonials||[];preview=true;} catch(error) {console.warn(error);}}
+    return reviewsCache={items:real.slice(0,6),preview};
+  }
+  function reviews() {
+    const section=el('section','reviews section wrap'); section.hidden=true; section.setAttribute('aria-label',t('reviewsTitle'));
+    loadReviews().then(({items,preview})=>{
+      if(!items.length) return;
+      const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('reviewsKicker')),el('h2','',t('reviewsTitle')));
+      if(preview) text.append(el('p','review-preview-note',t('reviewsPreview')));
+      heading.append(text);
+      const grid=el('div','review-grid');
+      items.forEach(item=>{
+        const stars=Math.max(1,Math.min(5,Math.round(Number(item.stars)||5))),card=el('figure','review-card');
+        const rating=el('div','review-stars','★'.repeat(stars)+'☆'.repeat(5-stars)); rating.setAttribute('role','img'); rating.setAttribute('aria-label',t('starsLabel',{stars}));
+        const quote=el('blockquote','review-text',`“${(item.text&&(item.text[language]||item.text.pl||item.text.en))||''}”`);
+        const who=el('figcaption','review-author',[item.name,item.city].filter(Boolean).join(' – '));
+        card.append(rating,quote,who); if(preview) card.append(el('span','review-badge',t('exampleBadge'))); grid.append(card);
+      });
+      section.append(heading,grid); section.hidden=false;
+    });
+    return section;
+  }
+  // ---------- Nossas marcas ----------
+  // Marcas vêm do catálogo (coluna BRAND). Logos opcionais em data/brands.json: {"Nike":"assets/img/brands/nike.svg"}
+  function brands() {
+    const section=el('section','brands section wrap'); section.setAttribute('aria-label',t('brandsTitle'));
+    const counts=new Map(); shopCatalog.activeProducts().forEach(product=>{const name=String(product.brand||'').trim();if(name&&!/^(n[aã]o informado|not specified|nieokre)/i.test(name))counts.set(name,(counts.get(name)||0)+1);});
+    const names=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
+    if(!names.length) return section;
+    const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('brandsKicker')),el('h2','',t('brandsTitle'))); heading.append(text);
+    const grid=el('div','brand-grid'); section.append(heading,grid);
+    const plural=new Intl.PluralRules(language),productsLabel=count=>{const form=plural.select(count);return t(`brandProducts_${form}`,{count})||t('brandProducts_other',{count});};
+    const tiles=new Map();
+    names.forEach(name=>{
+      const tile=el('a','brand-tile'); tile.href=`sklep.html?brand=${encodeURIComponent(name)}`; tile.setAttribute('aria-label',`${name} – ${productsLabel(counts.get(name))}`);
+      const mark=el('span','brand-mark',name); tile.append(mark,el('span','brand-count',productsLabel(counts.get(name)))); tiles.set(name,mark); grid.append(tile);
+    });
+    getJSON('data/brands.json').then(logos=>{Object.entries(logos||{}).forEach(([name,path])=>{const mark=tiles.get(name);const src=localImage(path);if(mark&&src){const logo=img(src,name,'brand-logo');mark.replaceChildren(logo);}});}).catch(()=>{});
+    return section;
   }
   function payLogos() {
     const list=el('ul','pay-logos'); list.setAttribute('aria-label',t('payments'));
@@ -142,6 +191,7 @@
     shopCatalog.activeProducts().slice(0,NEW_ARRIVALS_LIMIT).forEach(product=>track.append(shopCatalog.card(product)));
     section.append(heading,track);main.append(section);
     const hotSection=hot(); if(hotSection)main.append(hotSection);
+    main.append(reviews(),brands());
     const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
     ['Delivery','Gift','Size','Returns'].forEach(name=>{const details=el('details');details.append(el('summary','',t(`faq${name}Q`)),el('p','muted',t(`faq${name}A`,{days:config.shipping.deliveryMaxDays})));if(name==='Gift')feature(details,'gift');if(name==='Delivery'){feature(details,'delivery');details.append(feature(el('p','muted',t('free')),'free-shipping'));}questions.append(details);});faq.append(title,questions);main.append(faq);
   }

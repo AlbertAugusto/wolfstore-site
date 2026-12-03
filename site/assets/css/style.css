@@ -26,11 +26,11 @@
 .hot-fire{display:inline-block;animation:hot-flicker 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,1,65,.7))}
 @keyframes hot-flicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.hot-fire{animation:none}}
-.hot-track .hot-item{position:relative;flex:0 0 74%;scroll-snap-align:start}
-.hot-rank{position:absolute;left:14px;top:30px;z-index:3;font-size:4.6rem;font-weight:900;line-height:.8;letter-spacing:-.08em;color:#000;-webkit-text-stroke:2px var(--accent);text-shadow:0 0 18px rgba(255,1,65,.55);pointer-events:none}
-.hot-track .hot-item .product-card{flex:none;width:100%}
-@media(min-width:700px){.hot-track .hot-item{flex-basis:44%}}
-@media(min-width:1000px){.hot-track .hot-item{flex-basis:calc((100% - 54px)/4)}.hot-rank{font-size:7.5rem}}
+
+
+
+@media(min-width:700px){}
+@media(min-width:1000px){}
 /* Logos de pagamento */
 .trust-item.pay-item{grid-column:1/-1;justify-content:center}
 .pay-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
@@ -48,3 +48,41 @@
 .gallery-thumb{flex:0 0 70px;scroll-snap-align:center;transition:border-color .2s,box-shadow .2s}
 .gallery-thumb.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px rgba(255,1,65,.45)}
 @media(max-width:700px){.gallery-arrow{width:38px;height:38px;font-size:1.5rem}}
+
+/* Top 10 estilo vitrine: número gigante vazado atrás do card */
+.hot-track{gap:0}
+.hot-track .hot-item{position:relative;flex:0 0 76%;scroll-snap-align:start;padding-left:clamp(78px,24vw,118px)}
+.hot-track .hot-item-wide{padding-left:clamp(120px,36vw,176px)}
+.hot-rank{position:absolute;left:0;bottom:-6px;z-index:0;font-size:clamp(8.5rem,34vw,12.5rem);font-weight:900;line-height:.78;letter-spacing:-.09em;color:#000;-webkit-text-stroke:3px #6b6b73;text-shadow:0 0 28px rgba(255,1,65,.35);pointer-events:none;user-select:none;transition:-webkit-text-stroke-color .25s,text-shadow .25s}
+.hot-item:hover .hot-rank,.hot-item:focus-within .hot-rank{-webkit-text-stroke-color:var(--accent);text-shadow:0 0 34px rgba(255,1,65,.6)}
+.hot-track .hot-item .product-card{position:relative;z-index:1;flex:none;width:100%}
+.hot-item .card-image>img{aspect-ratio:4/5;object-fit:cover}
+@media(min-width:700px){.hot-track .hot-item{flex-basis:46%}}
+@media(min-width:1000px){.hot-track .hot-item{flex-basis:calc(100%/3.4);padding-left:clamp(96px,9vw,128px)}.hot-track .hot-item-wide{padding-left:clamp(150px,13vw,190px)}.hot-rank{font-size:clamp(11rem,13vw,13rem)}}
+.hot-track .hot-item .product-card:hover,.hot-track .hot-item .product-card:focus-within{z-index:3}
+/* Selo de compra segura */
+.trust-item[data-feature]{}
+.trust-item .trust-icon svg{display:block}
+/* Depoimentos */
+.review-preview-note{margin:8px 0 0;font-size:.8rem;color:var(--accent-text)}
+.review-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.review-card{position:relative;margin:0;padding:26px 22px 22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;gap:14px;text-align:center}
+.review-stars{color:#ffc933;font-size:1.25rem;letter-spacing:3px;text-shadow:0 0 14px rgba(255,201,51,.35)}
+.review-text{margin:0;font-size:.95rem;line-height:1.65;color:#d6d6dc}
+.review-author{margin-top:auto;font-size:.8rem;font-weight:700;color:var(--muted)}
+.review-badge{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:999px;background:var(--accent);color:#000;font-size:.62rem;font-weight:800;letter-spacing:.08em}
+@media(min-width:800px){.review-grid{grid-template-columns:repeat(3,1fr)}}
+/* Nossas marcas */
+.brand-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:116px;padding:18px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-align:center;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.brand-tile:hover,.brand-tile:focus-visible{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 20px rgba(255,1,65,.4)}
+.brand-mark{font-size:1.35rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.brand-logo{display:block;max-width:120px;max-height:44px;width:auto;height:auto}
+.brand-count{font-size:.72rem;color:var(--muted)}
+@media(min-width:700px){.brand-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.brand-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media (prefers-reduced-motion:reduce){.brand-tile,.hot-rank{transition:none}.brand-tile:hover{transform:none}}
+/* Netflix: o card sobrepõe a metade do número */
+.hot-track .hot-item .product-card{margin-left:-24px;width:calc(100% + 24px)}
+.hot-rank{left:4px;font-size:clamp(9.5rem,38vw,13.5rem)}
+@media(min-width:1000px){.hot-rank{font-size:clamp(12rem,15vw,15.5rem)}.hot-track .hot-item{padding-left:clamp(110px,10vw,150px)}.hot-track .hot-item-wide{padding-left:clamp(170px,15vw,225px)}}

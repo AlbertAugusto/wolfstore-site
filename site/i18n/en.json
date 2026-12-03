@@ -398,5 +398,15 @@
   "hotTitle": "Top 10 hype",
   "hotSubtitle": "The 10 pairs everyone is grabbing this week.",
   "prevPhoto": "Previous photo",
-  "nextPhoto": "Next photo"
+  "nextPhoto": "Next photo",
+  "secureStripe": "Secure payment with Stripe",
+  "reviewsKicker": "REVIEWS",
+  "reviewsTitle": "What our customers say",
+  "reviewsPreview": "Preview with EXAMPLE reviews – not visible to customers.",
+  "exampleBadge": "EXAMPLE",
+  "starsLabel": "{{stars}} out of 5 stars",
+  "brandsKicker": "SHOP BY BRAND",
+  "brandsTitle": "Our brands",
+  "brandProducts_one": "{{count}} product",
+  "brandProducts_other": "{{count}} products"
 }
