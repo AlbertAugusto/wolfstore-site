@@ -396,5 +396,7 @@
   },
   "hotKicker": "HOT RIGHT NOW",
   "hotTitle": "Top 10 hype",
-  "hotSubtitle": "The 10 pairs everyone is grabbing this week."
+  "hotSubtitle": "The 10 pairs everyone is grabbing this week.",
+  "prevPhoto": "Previous photo",
+  "nextPhoto": "Next photo"
 }

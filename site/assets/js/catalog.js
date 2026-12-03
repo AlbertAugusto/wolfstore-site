@@ -80,8 +80,34 @@ window.WolfCatalog = (() => {
       const section=el('section','section wrap');section.append(link('shop','sklep.html','text-link'));main.append(section);
       if(!product){section.append(el('h1','page-title',t('notFound')));return;}
       const category=categoryFor(product),layout=el('div','product-layout'),gallery=el('div','product-gallery'),paths=imagePaths(product);
-      const picture=paths.length?img(paths[0],label(product.name),'detail-image'):placeholder();gallery.append(picture);
-      const thumbnails=el('div','gallery-thumbs');paths.forEach((src,index)=>{const choose=button('',()=>{picture.src=src;},'gallery-thumb');choose.setAttribute('aria-label',t('galleryPhoto',{number:index+1}));choose.append(img(src,''));thumbnails.append(choose);});gallery.append(thumbnails);
+      const stage=el('div','gallery-stage'),picture=paths.length?img(paths[0],label(product.name),'detail-image'):placeholder();stage.append(picture);gallery.append(stage);
+      const thumbnails=el('div','gallery-thumbs'),thumbButtons=[];let current=0;
+      // Troca a foto principal (dá a volta nas pontas) e destaca/rola até a miniatura correspondente.
+      const show=(index,scroll=true)=>{if(!paths.length)return;current=(index+paths.length)%paths.length;picture.src=paths[current];if(counter)counter.textContent=`${current+1} / ${paths.length}`;
+        thumbButtons.forEach((node,i)=>{node.classList.toggle('active',i===current);if(i===current)node.setAttribute('aria-current','true');else node.removeAttribute('aria-current');});
+        if(scroll)thumbButtons[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});};
+      let counter=null;
+      if(paths.length>1){
+        picture.draggable=false;counter=el('span','gallery-count',`1 / ${paths.length}`);
+        const prev=button('‹',()=>show(current-1),'gallery-arrow gallery-prev'),next=button('›',()=>show(current+1),'gallery-arrow gallery-next');
+        prev.setAttribute('aria-label',t('prevPhoto'));next.setAttribute('aria-label',t('nextPhoto'));
+        stage.append(prev,next,counter);stage.tabIndex=0;
+        stage.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}else if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}});
+        // Arrastar/deslizar a foto principal (dedo ou mouse)
+        let startX=null;
+        stage.addEventListener('pointerdown',event=>{if(event.target.closest('.gallery-arrow'))return;startX=event.clientX;});
+        stage.addEventListener('pointerup',event=>{if(startX===null)return;const dx=event.clientX-startX;startX=null;if(Math.abs(dx)>40)show(current+(dx<0?1:-1));});
+        stage.addEventListener('pointercancel',()=>{startX=null;});
+        // Miniaturas: arrastar com o mouse para rolar (no celular o dedo já rola sozinho)
+        let down=false,moved=false,originX=0,originLeft=0;
+        thumbnails.addEventListener('mousedown',event=>{down=true;moved=false;originX=event.clientX;originLeft=thumbnails.scrollLeft;});
+        window.addEventListener('mousemove',event=>{if(!down)return;const dx=event.clientX-originX;if(Math.abs(dx)>5)moved=true;thumbnails.scrollLeft=originLeft-dx;});
+        window.addEventListener('mouseup',()=>{down=false;});
+        thumbnails.addEventListener('click',event=>{if(moved){event.stopPropagation();event.preventDefault();moved=false;}},true);
+      }
+      paths.forEach((src,index)=>{const choose=button('',()=>show(index,false),'gallery-thumb');choose.setAttribute('aria-label',t('galleryPhoto',{number:index+1}));const thumb=img(src,'');thumb.draggable=false;choose.append(thumb);thumbButtons.push(choose);thumbnails.append(choose);});
+      if(thumbButtons.length)thumbButtons[0].classList.add('active');
+      gallery.append(thumbnails);
       const copy=el('div','product-info');copy.append(el('p','eyebrow accent',product.brand),el('h1','page-title',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
       if(product.example)copy.append(el('p','muted',t('exampleNotice')));
       const field=selectField(t('size'),'product-size',product.sizes.map(eu=>{const row=sizesFor(category).find(s=>s.eu===eu);return {id:eu,label:row?`${eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`:eu};}));field.select.options[0].textContent=t('chooseSize');copy.append(field.field);

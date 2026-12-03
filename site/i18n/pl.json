@@ -396,5 +396,7 @@
   },
   "hotKicker": "HIT TYGODNIA",
   "hotTitle": "Top 10 hitów",
-  "hotSubtitle": "10 par, które teraz schodzą najszybciej."
+  "hotSubtitle": "10 par, które teraz schodzą najszybciej.",
+  "prevPhoto": "Poprzednie zdjęcie",
+  "nextPhoto": "Następne zdjęcie"
 }
