@@ -402,13 +402,9 @@
   "secureStripe": "Bezpieczna płatność przez Stripe",
   "reviewsKicker": "OPINIE",
   "reviewsTitle": "Co mówią nasi klienci",
-  "reviewsPreview": "Podgląd z PRZYKŁADOWYMI opiniami – klienci tego nie widzą.",
+  "reviewsPreview": "Wersja testowa: przykładowe opinie, zostaną zastąpione prawdziwymi.",
   "exampleBadge": "PRZYKŁAD",
   "starsLabel": "{{stars}} na 5 gwiazdek",
   "brandsKicker": "KUP WEDŁUG MARKI",
-  "brandsTitle": "Nasze marki",
-  "brandProducts_one": "{{count}} produkt",
-  "brandProducts_few": "{{count}} produkty",
-  "brandProducts_many": "{{count}} produktów",
-  "brandProducts_other": "{{count}} produktu"
+  "brandsTitle": "Nasze marki"
 }

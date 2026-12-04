@@ -1,3 +1,4 @@
+@font-face{font-family:Anton;src:url('../fonts/anton.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url('../fonts/inter.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:Archivo;src:url('../fonts/archivo.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--bg:#000000;--surface:#111113;--surface-raised:#1a1a1e;--text:#ffffff;--muted:#aaaab4;--accent:#FF0141;--accent-text:#ff638a;--border:#303034;--radius:12px;--max:1280px;color-scheme:dark;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -49,17 +50,6 @@
 .gallery-thumb.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px rgba(255,1,65,.45)}
 @media(max-width:700px){.gallery-arrow{width:38px;height:38px;font-size:1.5rem}}
 
-/* Top 10 estilo vitrine: número gigante vazado atrás do card */
-.hot-track{gap:0}
-.hot-track .hot-item{position:relative;flex:0 0 76%;scroll-snap-align:start;padding-left:clamp(78px,24vw,118px)}
-.hot-track .hot-item-wide{padding-left:clamp(120px,36vw,176px)}
-.hot-rank{position:absolute;left:0;bottom:-6px;z-index:0;font-size:clamp(8.5rem,34vw,12.5rem);font-weight:900;line-height:.78;letter-spacing:-.09em;color:#000;-webkit-text-stroke:3px #6b6b73;text-shadow:0 0 28px rgba(255,1,65,.35);pointer-events:none;user-select:none;transition:-webkit-text-stroke-color .25s,text-shadow .25s}
-.hot-item:hover .hot-rank,.hot-item:focus-within .hot-rank{-webkit-text-stroke-color:var(--accent);text-shadow:0 0 34px rgba(255,1,65,.6)}
-.hot-track .hot-item .product-card{position:relative;z-index:1;flex:none;width:100%}
-.hot-item .card-image>img{aspect-ratio:4/5;object-fit:cover}
-@media(min-width:700px){.hot-track .hot-item{flex-basis:46%}}
-@media(min-width:1000px){.hot-track .hot-item{flex-basis:calc(100%/3.4);padding-left:clamp(96px,9vw,128px)}.hot-track .hot-item-wide{padding-left:clamp(150px,13vw,190px)}.hot-rank{font-size:clamp(11rem,13vw,13rem)}}
-.hot-track .hot-item .product-card:hover,.hot-track .hot-item .product-card:focus-within{z-index:3}
 /* Selo de compra segura */
 .trust-item[data-feature]{}
 .trust-item .trust-icon svg{display:block}
@@ -74,15 +64,22 @@
 @media(min-width:800px){.review-grid{grid-template-columns:repeat(3,1fr)}}
 /* Nossas marcas */
 .brand-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-.brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:116px;padding:18px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-align:center;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:18px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-align:center;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .brand-tile:hover,.brand-tile:focus-visible{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 20px rgba(255,1,65,.4)}
 .brand-mark{font-size:1.35rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 .brand-logo{display:block;max-width:120px;max-height:44px;width:auto;height:auto}
-.brand-count{font-size:.72rem;color:var(--muted)}
 @media(min-width:700px){.brand-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1000px){.brand-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @media (prefers-reduced-motion:reduce){.brand-tile,.hot-rank{transition:none}.brand-tile:hover{transform:none}}
-/* Netflix: o card sobrepõe a metade do número */
-.hot-track .hot-item .product-card{margin-left:-24px;width:calc(100% + 24px)}
-.hot-rank{left:4px;font-size:clamp(9.5rem,38vw,13.5rem)}
-@media(min-width:1000px){.hot-rank{font-size:clamp(12rem,15vw,15.5rem)}.hot-track .hot-item{padding-left:clamp(110px,10vw,150px)}.hot-track .hot-item-wide{padding-left:clamp(170px,15vw,225px)}}
+/* Top 10 estilo vitrine (Netflix): número gigante (Anton) atrás do card. Todos os cards têm a mesma largura. */
+.hot-track{gap:0;padding-top:22px}
+.hot-track .hot-item{position:relative;flex:0 0 var(--hot-card);width:var(--hot-card);margin-left:var(--hot-num);scroll-snap-align:start;--hot-card:clamp(200px,58vw,250px);--hot-num:clamp(86px,24vw,112px)}
+.hot-track .hot-item-wide{--hot-num:clamp(150px,42vw,196px)}
+.hot-track .hot-item{scroll-margin-left:calc(var(--hot-num) - 8px)}
+.hot-track .hot-item:first-child{margin-left:calc(var(--hot-num) - 6px)}
+.hot-rank{position:absolute;right:calc(100% - 26px);top:-8px;z-index:0;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(11rem,40vw,15rem);line-height:.9;letter-spacing:-.02em;color:#000;-webkit-text-stroke:3px #7a7a84;text-shadow:0 0 28px rgba(255,1,65,.35);pointer-events:none;user-select:none;white-space:nowrap;transition:-webkit-text-stroke-color .25s,text-shadow .25s}
+.hot-item:hover .hot-rank,.hot-item:focus-within .hot-rank{-webkit-text-stroke-color:var(--accent);text-shadow:0 0 34px rgba(255,1,65,.6)}
+.hot-track .hot-item .product-card{position:relative;z-index:1;flex:none;width:100%}
+.hot-track .hot-item .product-card:hover,.hot-track .hot-item .product-card:focus-within{z-index:3}
+.hot-item .card-image>img{aspect-ratio:4/5;object-fit:cover}
+@media(min-width:1000px){.hot-track .hot-item{--hot-card:252px;--hot-num:118px}.hot-track .hot-item-wide{--hot-num:200px}.hot-rank{font-size:15.5rem}}

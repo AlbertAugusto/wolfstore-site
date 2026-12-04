@@ -126,15 +126,15 @@
     section.append(heading,track); return section;
   }
   // ---------- Depoimentos ----------
-  // Dados em data/testimonials.json (só os reais). Sem depoimentos reais a seção não aparece.
-  // Para ver o layout com textos de exemplo: abrir o site com ?preview=reviews (os cartões ficam marcados como EXEMPLO).
+  // Dados em data/testimonials.json. Com depoimentos reais, só eles aparecem. Sem eles: "demo": true mostra exemplos marcados como EXEMPLO; "demo": false esconde a seção.
   let reviewsCache=null;
   async function loadReviews() {
     if(reviewsCache) return reviewsCache;
-    let real=[]; try {real=(await getJSON('data/testimonials.json')).testimonials||[];} catch(error) {console.warn('Depoimentos indisponíveis', error);}
-    let preview=false;
-    if(!real.length&&query.get('preview')==='reviews') {try {real=(await getJSON('data/testimonials.example.json')).testimonials||[];preview=true;} catch(error) {console.warn(error);}}
-    return reviewsCache={items:real.slice(0,6),preview};
+    let file={}; try {file=await getJSON('data/testimonials.json');} catch(error) {console.warn('Depoimentos indisponíveis', error);}
+    let items=file.testimonials||[],preview=false;
+    // Versão de teste: "demo": true mostra textos de exemplo (marcados como EXEMPLO) enquanto não houver depoimentos reais.
+    if(!items.length&&(file.demo===true||query.get('preview')==='reviews')) {try {items=(await getJSON('data/testimonials.example.json')).testimonials||[];preview=true;} catch(error) {console.warn(error);}}
+    return reviewsCache={items:items.slice(0,6),preview};
   }
   function reviews() {
     const section=el('section','reviews section wrap'); section.hidden=true; section.setAttribute('aria-label',t('reviewsTitle'));
@@ -156,21 +156,23 @@
     return section;
   }
   // ---------- Nossas marcas ----------
-  // Marcas vêm do catálogo (coluna BRAND). Logos opcionais em data/brands.json: {"Nike":"assets/img/brands/nike.svg"}
+  // data/brands.json: {"Nike":"assets/img/brands/nike.svg", ...}. Se tiver itens, mostra SÓ essas marcas (na ordem do arquivo) com o logo.
+  // Se estiver vazio, mostra todas as marcas do catálogo como texto. Não exibe quantidade de produtos.
   function brands() {
-    const section=el('section','brands section wrap'); section.setAttribute('aria-label',t('brandsTitle'));
-    const counts=new Map(); shopCatalog.activeProducts().forEach(product=>{const name=String(product.brand||'').trim();if(name&&!/^(n[aã]o informado|not specified|nieokre)/i.test(name))counts.set(name,(counts.get(name)||0)+1);});
-    const names=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b));
-    if(!names.length) return section;
-    const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('brandsKicker')),el('h2','',t('brandsTitle'))); heading.append(text);
-    const grid=el('div','brand-grid'); section.append(heading,grid);
-    const plural=new Intl.PluralRules(language),productsLabel=count=>{const form=plural.select(count);return t(`brandProducts_${form}`,{count})||t('brandProducts_other',{count});};
-    const tiles=new Map();
-    names.forEach(name=>{
-      const tile=el('a','brand-tile'); tile.href=`sklep.html?brand=${encodeURIComponent(name)}`; tile.setAttribute('aria-label',`${name} – ${productsLabel(counts.get(name))}`);
-      const mark=el('span','brand-mark',name); tile.append(mark,el('span','brand-count',productsLabel(counts.get(name)))); tiles.set(name,mark); grid.append(tile);
+    const section=el('section','brands section wrap'); section.hidden=true; section.setAttribute('aria-label',t('brandsTitle'));
+    const inCatalog=new Map(); shopCatalog.activeProducts().forEach(product=>{const name=String(product.brand||'').trim();if(name&&!/^(n[aã]o informado|not specified|nieokre)/i.test(name))inCatalog.set(name.toLowerCase(),name);});
+    getJSON('data/brands.json').catch(()=>({})).then(logos=>{
+      const configured=Object.entries(logos||{}).filter(([name])=>inCatalog.has(name.toLowerCase()));
+      const list=Object.keys(logos||{}).length?configured.map(([name,path])=>[inCatalog.get(name.toLowerCase()),path]):[...inCatalog.values()].sort((x,y)=>x.localeCompare(y)).map(name=>[name,'']);
+      if(!list.length) return;
+      const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('brandsKicker')),el('h2','',t('brandsTitle'))); heading.append(text);
+      const grid=el('div','brand-grid');
+      list.forEach(([name,path])=>{
+        const tile=el('a','brand-tile'); tile.href=`sklep.html?brand=${encodeURIComponent(name)}`; tile.setAttribute('aria-label',name);
+        const src=path?localImage(path):null; tile.append(src?img(src,name,'brand-logo'):el('span','brand-mark',name)); grid.append(tile);
+      });
+      section.append(heading,grid); section.hidden=false;
     });
-    getJSON('data/brands.json').then(logos=>{Object.entries(logos||{}).forEach(([name,path])=>{const mark=tiles.get(name);const src=localImage(path);if(mark&&src){const logo=img(src,name,'brand-logo');mark.replaceChildren(logo);}});}).catch(()=>{});
     return section;
   }
   function payLogos() {
