@@ -187,7 +187,7 @@
   }
   function payLogos() {
     const list=el('ul','pay-logos'); list.setAttribute('aria-label',t('payments'));
-    [['blik','BLIK'],['visa','Visa'],['mastercard','Mastercard'],['p24','Przelewy24'],['applepay','Apple Pay'],['link','Link']].forEach(([file,name])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.svg`,name,'pay-logo')); list.append(li);});
+    [['blik','BLIK','png'],['visa','Visa','svg'],['mastercard','Mastercard','svg'],['p24','Przelewy24','png'],['applepay','Apple Pay','png'],['link','Link','png']].forEach(([file,name,ext])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.${ext}`,name,'pay-logo')); list.append(li);});
     return list;
   }
   const NEW_ARRIVALS_LIMIT = 20; // máximo de produtos em "Novidades" (a API já manda os mais recentes primeiro)

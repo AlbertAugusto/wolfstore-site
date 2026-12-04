@@ -1,8 +1,8 @@
 {
-  "Nike": "",
+  "Nike": "assets/img/brands/nike.png",
   "Adidas": "assets/img/brands/adidas.png",
-  "Puma": "",
-  "Mizuno": "",
-  "New Balance": "",
+  "Puma": "assets/img/brands/puma.png",
+  "Mizuno": "assets/img/brands/mizuno.png",
+  "New Balance": "assets/img/brands/newbalance.png",
   "Joma": "assets/img/brands/joma.png"
 }
