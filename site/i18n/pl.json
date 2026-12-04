@@ -402,5 +402,15 @@
   "finderKicker": "ZNAJDŹ SWOJE KORKI",
   "finderTitle": "Nie wiesz, od czego zacząć?",
   "finderBody": "Wyszukaj model albo wybierz kategorię — resztą zajmiemy się my.",
-  "finderAll": "Zobacz wszystkie produkty"
+  "finderAll": "Zobacz wszystkie produkty",
+  "assureDelivery": "Darmowa dostawa — do {{days}} dni, często szybciej",
+  "assureReturns": "14 dni na zwrot",
+  "assureGift": "Gratis do każdego produktu",
+  "findSize": "Jaki rozmiar wybrać?",
+  "measureTitle": "Jak zmierzyć stopę",
+  "measureStep1": "Postaw stopę na kartce papieru przy ścianie, piętą do ściany.",
+  "measureStep2": "Zaznacz najdłuższy palec i zmierz odległość od ściany linijką (w cm).",
+  "measureStep3": "Porównaj wynik z tabelą poniżej. Jeśli jesteś pomiędzy rozmiarami, wybierz większy.",
+  "relatedTitle": "Zobacz także",
+  "instagramHelp": "Masz pytania? Napisz do nas na Instagramie"
 }

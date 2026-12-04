@@ -158,6 +158,15 @@
   // ---------- Nossas marcas ----------
   // data/brands.json: {"Nike":"assets/img/brands/nike.svg", ...}. Se tiver itens, mostra SÓ essas marcas (na ordem do arquivo) com o logo.
   // Se estiver vazio, mostra todas as marcas do catálogo como texto. Não exibe quantidade de produtos.
+  function instagramFloat() {
+    document.querySelector('.ig-float')?.remove();
+    const a=el('a','ig-float'); a.href=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl'; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',t('instagramHelp'));
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','2'); svg.setAttribute('aria-hidden','true');
+    const r=document.createElementNS(ns,'rect'); [['x','3'],['y','3'],['width','18'],['height','18'],['rx','5']].forEach(([k,v])=>r.setAttribute(k,v));
+    const c=document.createElementNS(ns,'circle'); [['cx','12'],['cy','12'],['r','4']].forEach(([k,v])=>c.setAttribute(k,v));
+    const d=document.createElementNS(ns,'circle'); [['cx','17.5'],['cy','6.5'],['r','1']].forEach(([k,v])=>d.setAttribute(k,v)); d.setAttribute('fill','currentColor');
+    svg.append(r,c,d); a.append(svg); document.body.append(a);
+  }
   function finder() {
     const box=el('section','finder-cta section wrap'); box.setAttribute('aria-label',t('finderTitle'));
     const panel=el('div','finder-panel'); panel.append(el('p','eyebrow accent',t('finderKicker')),el('h2','',t('finderTitle')),el('p','muted',t('finderBody')));
@@ -214,7 +223,7 @@
     else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep.html','primary'));main.append(section);
   }
-  function render() {window.WolfCart.setLanguage(language,t);shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
+  function render() {window.WolfCart.setLanguage(language,t);instagramFloat();shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
   async function getJSON(path) {const response=await fetch(path);if(!response.ok)throw new Error(`Could not load ${path}`);return response.json();}
   // API config is the source of truth; the local file is only a safe fallback (salesEnabled=false).
   async function loadConfig() {try {return await getJSON(`${API_BASE}/api/config`);} catch (error) {console.warn('API config unavailable, using local fallback', error);return getJSON('config/site.config.json');}}

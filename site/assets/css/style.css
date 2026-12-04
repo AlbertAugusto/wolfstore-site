@@ -91,3 +91,8 @@
 .finder-all{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;background:var(--accent,#c6ff3d);color:#000;font-weight:700;text-decoration:none}
 @media(min-width:900px){.finder-cta{display:none}}
 .finder-panel{grid-template-columns:minmax(0,1fr)}.finder-panel>*{min-width:0}.finder-search input{width:100%}
+
+.assurance{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.assurance li{position:relative;padding-left:26px;font-size:.92rem;color:#d8d8de}.assurance li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent,#ff0141);font-weight:800}
+.find-size{margin-top:8px;justify-self:start}.measure-how{margin:12px 0}.measure-how h3{margin:0 0 8px}.measure-how ol{padding-left:20px;margin:0 0 12px;color:#d8d8de;display:grid;gap:6px}.measure-img{max-width:100%;height:auto;border-radius:12px;display:block}
+.related{margin-top:48px}.related h2{margin:0 0 16px}
+.ig-float{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#f9a03a,#ff0141 55%,#9b2fe0);box-shadow:0 6px 20px #000a;color:#fff}.ig-float svg{width:26px;height:26px}.ig-float:hover{transform:scale(1.08)}

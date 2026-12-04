@@ -402,5 +402,15 @@
   "finderKicker": "FIND YOUR PAIR",
   "finderTitle": "Not sure where to start?",
   "finderBody": "Search for a model or pick a category — we'll take it from there.",
-  "finderAll": "See all products"
+  "finderAll": "See all products",
+  "assureDelivery": "Free delivery — up to {{days}} days, often sooner",
+  "assureReturns": "14-day returns",
+  "assureGift": "Free gift with every product",
+  "findSize": "Which size should I pick?",
+  "measureTitle": "How to measure your foot",
+  "measureStep1": "Stand on a sheet of paper with your heel against a wall.",
+  "measureStep2": "Mark your longest toe and measure the distance from the wall with a ruler (in cm).",
+  "measureStep3": "Compare with the table below. If you are between sizes, pick the larger one.",
+  "relatedTitle": "You may also like",
+  "instagramHelp": "Questions? Message us on Instagram"
 }
