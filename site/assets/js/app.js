@@ -93,10 +93,10 @@
     const cookieSettings=button(t('cookieSettings'),()=>{},'text-link');
     cookieSettings.dataset.cookieSettings='true';help.append(cookieSettings);
     const store=el('div'); store.append(el('h2','small-title',t('seller')),el('p','',config.brand.seller),el('p','',config.brand.address));
-    const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; store.append(mail,el('p','muted',config.brand.nip ? t('nipValue',{value:config.brand.nip}) : t('nip')));
-    store.append(el('p','muted',t('supportHoursLabel')+': '+(config.brand.supportHours.startsWith('[')?t('supportHoursPending'):config.brand.supportHours)));
-    const instagram=config.brand.instagramUrl;
-    if(instagram && !instagram.includes('[') && /^https:\/\/(www\.)?instagram\.com\//.test(instagram)){const social=el('a','','Instagram');social.href=instagram;store.append(social);}else store.append(el('p','muted',t('instagramPending')));
+    const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; store.append(mail);
+    store.append(el('p','muted',t('supportHoursLabel')+': '+t('supportHoursValue')));
+    const instagram=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl';
+    {const social=el('a','','Instagram @wolfstore.pl');social.href=instagram;social.target='_blank';social.rel='noopener';store.append(social);}
     grid.append(identity,help,store); footer.append(grid,el('p','copyright wrap',t('copyright')));
   }
   function trust() {
@@ -158,12 +158,22 @@
   // ---------- Nossas marcas ----------
   // data/brands.json: {"Nike":"assets/img/brands/nike.svg", ...}. Se tiver itens, mostra SÓ essas marcas (na ordem do arquivo) com o logo.
   // Se estiver vazio, mostra todas as marcas do catálogo como texto. Não exibe quantidade de produtos.
+  function finder() {
+    const box=el('section','finder-cta section wrap'); box.setAttribute('aria-label',t('finderTitle'));
+    const panel=el('div','finder-panel'); panel.append(el('p','eyebrow accent',t('finderKicker')),el('h2','',t('finderTitle')),el('p','muted',t('finderBody')));
+    const form=el('form','finder-search'); form.action='sklep.html'; form.setAttribute('role','search');
+    const input=el('input'); input.type='search'; input.name='q'; input.placeholder=t('searchPlaceholder'); input.setAttribute('aria-label',t('search'));
+    const go=el('button','','→'); go.type='submit'; go.setAttribute('aria-label',t('search')); form.append(input,go);
+    const chips=el('div','finder-chips'); shopCatalog.navigation().forEach(entry=>{const a=el('a','finder-chip',entry.label); a.href=entry.href; chips.append(a);});
+    const all=link('finderAll','sklep.html','button finder-all');
+    panel.append(form,chips,all); box.append(panel); return box;
+  }
   function brands() {
     const section=el('section','brands section wrap'); section.hidden=true; section.setAttribute('aria-label',t('brandsTitle'));
     const inCatalog=new Map(); shopCatalog.activeProducts().forEach(product=>{const name=String(product.brand||'').trim();if(name&&!/^(n[aã]o informado|not specified|nieokre)/i.test(name))inCatalog.set(name.toLowerCase(),name);});
     getJSON('data/brands.json').catch(()=>({})).then(logos=>{
-      const configured=Object.entries(logos||{}).filter(([name])=>inCatalog.has(name.toLowerCase()));
-      const list=Object.keys(logos||{}).length?configured.map(([name,path])=>[inCatalog.get(name.toLowerCase()),path]):[...inCatalog.values()].sort((x,y)=>x.localeCompare(y)).map(name=>[name,'']);
+      const configured=Object.entries(logos||{});
+      const list=configured.length?configured.map(([name,path])=>[inCatalog.get(name.toLowerCase())||name,path]):[...inCatalog.values()].sort((x,y)=>x.localeCompare(y)).map(name=>[name,'']);
       if(!list.length) return;
       const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('brandsKicker')),el('h2','',t('brandsTitle'))); heading.append(text);
       const grid=el('div','brand-grid');
@@ -193,14 +203,14 @@
     shopCatalog.activeProducts().slice(0,NEW_ARRIVALS_LIMIT).forEach(product=>track.append(shopCatalog.card(product)));
     section.append(heading,track);main.append(section);
     const hotSection=hot(); if(hotSection)main.append(hotSection);
-    main.append(reviews(),brands());
+    main.append(reviews(),finder(),brands());
     const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
     ['Delivery','Gift','Size','Returns'].forEach(name=>{const details=el('details');details.append(el('summary','',t(`faq${name}Q`)),el('p','muted',t(`faq${name}A`,{days:config.shipping.deliveryMaxDays})));if(name==='Gift')feature(details,'gift');if(name==='Delivery'){feature(details,'delivery');details.append(feature(el('p','muted',t('free')),'free-shipping'));}questions.append(details);});faq.append(title,questions);main.append(faq);
   }
   function simplePage() {
     const section=el('section','section wrap message-page');
     if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
-    else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));else section.append(el('p','muted',t('legalPending')));}
+    else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));}
     else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep.html','primary'));main.append(section);
   }

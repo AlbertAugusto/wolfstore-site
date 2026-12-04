@@ -1,4 +1,32 @@
 {
-  "demo": true,
-  "testimonials": []
+  "demo": false,
+  "testimonials": [
+    {
+      "name": "Kamil W.",
+      "city": "Warszawa",
+      "stars": 5,
+      "text": {
+        "pl": "Korków używałem już w kilku meczach i jestem bardzo zadowolony z jakości. Są wygodne, świetnie leżą na stopie i dają znakomite odczucia podczas gry. Polecam!",
+        "en": "I've used the boots in several matches and I'm very happy with the quality. They're comfortable, fit the foot perfectly and feel excellent during play. Highly recommended!"
+      }
+    },
+    {
+      "name": "Michał K.",
+      "city": "Kraków",
+      "stars": 5,
+      "text": {
+        "pl": "Zakupy poszły bardzo dobrze! Znalazłem dokładnie ten model, którego szukałem, zamówienie było proste, a korki spełniły moje oczekiwania. Na pewno kupię ponownie!",
+        "en": "The shopping experience was great! I found exactly the model I was looking for, ordering was simple and the boots met my expectations. I'll definitely buy again!"
+      }
+    },
+    {
+      "name": "Jakub S.",
+      "city": "Wrocław",
+      "stars": 5,
+      "text": {
+        "pl": "Szukałem korków zapewniających komfort i stabilność i bardzo cieszę się z wyboru. Świetny stosunek jakości do ceny i doskonałe doświadczenie. Wolf Store jest już w moich ulubionych!",
+        "en": "I was looking for boots that offer comfort and stability, and I'm very happy with my choice. Excellent value for money and a great experience. Wolf Store is already in my favourites!"
+      }
+    }
+  ]
 }

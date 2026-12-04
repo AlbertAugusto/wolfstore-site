@@ -44,9 +44,8 @@
     "seller": "Kevson Revoredo",
     "address": "Radowska 27, 69-110 Kowalów",
     "email": "digitalpay.eu@gmail.com",
-    "nip": null,
-    "supportHours": "[SUPPORT_HOURS]",
-    "instagramUrl": "https://www.instagram.com/[SEU-INSTAGRAM]"
+    "supportHours": "9:00–20:00",
+    "instagramUrl": "https://www.instagram.com/wolfstore.pl"
   },
   "api": {
     "checkoutUrl": "https://[SEU-N8N]/webhook/wolf-checkout"

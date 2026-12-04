@@ -25,8 +25,7 @@
       const replacements = {
         delivery_weeks: new Intl.NumberFormat(language, {maximumFractionDigits:2,roundingMode:'ceil'}).format(days / 7),
         delivery_days: String(config.shipping.deliveryMaxDays), seller: config.brand.seller,
-        address: config.brand.address, email: config.brand.email,
-        nip: config.brand.nip || t('nip')
+        address: config.brand.address, email: config.brand.email
       };
       return Object.hasOwn(replacements, key) ? replacements[key] : `{{${key}}}`;
     });
@@ -43,11 +42,6 @@
       section.items.forEach(copy => list.append(node('li', copy)));
       article.append(list);
     }
-    if (section.review) {
-      const note = node('aside', undefined, 'legal-review');
-      note.append(node('strong', t('legalReviewLabel')), node('p', section.review));
-      article.append(note);
-    }
     return article;
   }
   function addSellerDetails(parent) {
@@ -55,7 +49,7 @@
     box.append(node('h2', t('legalSeller')));
     box.append(node('p', config.brand.seller), node('p', config.brand.address));
     const email = link(config.brand.email, `mailto:${config.brand.email}`);
-    box.append(email, node('p', config.brand.nip ? t('nipValue', {value: config.brand.nip}) : t('nip')));
+    box.append(email);
     parent.append(box);
   }
   function form() {
@@ -124,7 +118,7 @@
     });
     header.replaceChildren(brand,nav,languages);
     const main = document.querySelector('#legal-content'); main.replaceChildren();
-    main.append(node('p',t('legalDraftLabel'),'eyebrow accent'), node('h1',copy.title,'page-title'), node('p',copy.intro,'legal-lead'));
+    main.append(node('h1',copy.title,'page-title'), node('p',copy.intro,'legal-lead'));
     addSellerDetails(main);
     (copy.sections || []).forEach(section => main.append(sectionContent(section)));
     if (page === 'odstapienie-od-umowy') main.append(form());
@@ -138,7 +132,7 @@
     footerNav.append(node('h2',t('help'),'small-title'));
     links.forEach(([key,href])=>footerNav.append(link(t(key),href)));
     const details = node('div'); details.append(node('h2',t('seller'),'small-title'),node('p',config.brand.seller),node('p',config.brand.address));
-    details.append(link(config.brand.email,`mailto:${config.brand.email}`),node('p',config.brand.nip?t('nipValue',{value:config.brand.nip}):t('nip')));
+    details.append(link(config.brand.email,`mailto:${config.brand.email}`));
     footer.replaceChildren(footerNav,details,mountCookieOptions(),node('p',t('copyright'),'copyright wrap'));
     document.body.dataset.ready='true';
   }
