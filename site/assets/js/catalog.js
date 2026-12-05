@@ -14,7 +14,7 @@ window.WolfCatalog = (() => {
     function placeholder(key='photo') {const block=el('div','placeholder-photo');block.append(img('assets/img/symbol.png','','watermark'),el('span','',t(key)));return block;}
     function card(product){
       const card=el('article','product-card'),a=el('a','card-image');a.href=`produkt.html?p=${encodeURIComponent(product.slug)}`;
-      const src=imagePaths(product)[0];a.append(src?img(src,label(product.name)):placeholder());a.setAttribute('aria-label',label(product.name));
+      const src=imagePaths(product)[0]?.replace('=w1200','=w520');a.append(src?img(src,label(product.name)):placeholder());a.setAttribute('aria-label',label(product.name));
       const copy=el('div','card-copy');copy.append(el('p','eyebrow',label(categoryFor(product)?.label)),el('h3','',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
       if(product.example)copy.append(el('p','preview-label muted',t('exampleNotice')));card.append(a,copy);return card;
     }
@@ -119,6 +119,13 @@ window.WolfCatalog = (() => {
       copy.append(add,note,feature(el('p','',t('delivery')),'delivery'));
       const assure=el('ul','assurance');['assureDelivery','assureReturns','assureGift'].forEach(k=>assure.append(el('li','',t(k,{days:config.shipping.deliveryMaxDays}))));copy.append(assure);
       const guide=el('details','size-guide');guide.id='size-guide';guide.append(el('summary','',t('sizeGuide')));const how=el('div','measure-how');how.append(el('h3','',t('measureTitle')));const steps=el('ol');['measureStep1','measureStep2','measureStep3'].forEach(k=>steps.append(el('li','',t(k))));how.append(steps);const mImg=img('assets/img/size-measure.jpg',t('measureTitle'),'measure-img');mImg.addEventListener('error',()=>mImg.remove());how.append(mImg);guide.append(how);const table=el('table'),head=el('thead'),row=el('tr');['eu','cm'].forEach(key=>{const th=el('th','',t(key));th.scope='col';row.append(th);});head.append(row);const body=el('tbody');sizesFor(category).forEach(size=>{const row=el('tr');row.append(el('td','',size.eu),el('td','',formatCentimeters(size.cm)));body.append(row);});table.append(head,body);guide.append(table);if(sizesFor(category).length){copy.append(guide);const find=button(t('findSize'),()=>{guide.open=true;guide.scrollIntoView({behavior:'smooth',block:'center'});},'text-link find-size');field.field.append(find);}
+
+      const shareUrl=location.href,shareTitle=label(product.name);const shareRow=el('div','share-row');
+      const shareBtn=button(t('share'),async()=>{if(navigator.share){try{await navigator.share({title:shareTitle,url:shareUrl});}catch{}}else{try{await navigator.clipboard.writeText(shareUrl);shareBtn.textContent=t('linkCopied');setTimeout(()=>{shareBtn.textContent=t('share');},2000);}catch{}}},'text-link share-btn');
+      const wa=el('a','text-link share-btn',t('shareWhatsapp'));wa.href='https://wa.me/?text='+encodeURIComponent(shareTitle+' '+shareUrl);wa.target='_blank';wa.rel='noopener';
+      shareRow.append(shareBtn,wa);copy.append(shareRow);
+      try{document.title=shareTitle+' | Wolf Store';const setMeta=(attr,key,val)=>{let m=document.head.querySelector(`meta[${attr}="${key}"]`);if(!m){m=document.createElement('meta');m.setAttribute(attr,key);document.head.append(m);}m.content=val;};const desc=shareTitle+' — '+t('delivery');setMeta('name','description',desc);setMeta('property','og:title',shareTitle);setMeta('property','og:description',desc);setMeta('property','og:type','product');const first=imagePaths(product)[0];if(first)setMeta('property','og:image',first);
+      const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:shareTitle,brand:{'@type':'Brand',name:product.brand},image:imagePaths(product),offers:{'@type':'Offer',priceCurrency:'PLN',price:String(product.price),availability:'https://schema.org/InStock',url:shareUrl}});document.head.append(ld);}catch{}
       layout.append(gallery,copy);section.append(layout);
       const related=activeProducts().filter(p=>p.id!==product.id&&p.category===product.category).sort((a,b)=>(b.brand===product.brand)-(a.brand===product.brand)).slice(0,8);
       if(related.length){const rel=el('section','related');rel.append(el('h2','',t('relatedTitle')));const track=el('div','product-track');related.forEach(p=>track.append(card(p)));rel.append(track);section.append(rel);}

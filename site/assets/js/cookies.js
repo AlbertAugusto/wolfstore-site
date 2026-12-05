@@ -4,6 +4,8 @@
 (() => {
   const storageKey = 'wolf.cookieConsent.v1';
   const metaPixelId = '2337779186512631';
+  // Google Analytics 4: preencha o ID (ex.: 'G-XXXXXXXXXX') para ativar. So carrega apos consentimento de analiticos.
+  const ga4Id = '';
   let translator = key => `[${key}]`;
   let chosen = {necessary:true, analytics:false, marketing:false};
   let initialized = false;
@@ -30,7 +32,16 @@
     (document.head||document.documentElement).append(script);
     fbq('init',metaPixelId); fbq('track','PageView');
   }
+  function loadAnalytics() {
+    if (!ga4Id || document.querySelector('[data-ga4="wolf-store"]')) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    const script=document.createElement('script'); script.async=true; script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga4Id); script.dataset.ga4='wolf-store';
+    (document.head||document.documentElement).append(script);
+    window.gtag('js',new Date()); window.gtag('config',ga4Id,{anonymize_ip:true});
+  }
   function applyConsent() {
+    if (chosen.analytics) loadAnalytics();
     // No analytics provider has been configured; the category stays opt-in for future use.
     if (chosen.marketing) loadMetaPixel();
     else if (typeof window.fbq === 'function') window.fbq('consent','revoke');

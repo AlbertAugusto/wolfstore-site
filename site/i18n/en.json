@@ -412,5 +412,11 @@
   "measureStep2": "Mark your longest toe and measure the distance from the wall with a ruler (in cm).",
   "measureStep3": "Compare with the table below. If you are between sizes, pick the larger one.",
   "relatedTitle": "You may also like",
-  "instagramHelp": "Questions? Message us on Instagram"
+  "instagramHelp": "Questions? Message us on Instagram",
+  "sizeTilesKicker": "YOUR SIZE",
+  "sizeTilesTitle": "Pick your size",
+  "sizeTilesBody": "We will show only boots in your size.",
+  "share": "Share",
+  "linkCopied": "Link copied",
+  "shareWhatsapp": "Send on WhatsApp"
 }

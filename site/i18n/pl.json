@@ -412,5 +412,11 @@
   "measureStep2": "Zaznacz najdłuższy palec i zmierz odległość od ściany linijką (w cm).",
   "measureStep3": "Porównaj wynik z tabelą poniżej. Jeśli jesteś pomiędzy rozmiarami, wybierz większy.",
   "relatedTitle": "Zobacz także",
-  "instagramHelp": "Masz pytania? Napisz do nas na Instagramie"
+  "instagramHelp": "Masz pytania? Napisz do nas na Instagramie",
+  "sizeTilesKicker": "TWÓJ NUMER",
+  "sizeTilesTitle": "Wybierz swój rozmiar",
+  "sizeTilesBody": "Pokażemy tylko korki w Twoim numerze.",
+  "share": "Udostępnij",
+  "linkCopied": "Link skopiowany",
+  "shareWhatsapp": "Wyślij na WhatsApp"
 }
