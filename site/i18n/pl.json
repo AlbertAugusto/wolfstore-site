@@ -423,5 +423,18 @@
   "quickTitle": "Wszystkie korki w miniaturach",
   "hashSize": "#rozmiar{{size}}",
   "continueShopping": "Kontynuuj zakupy",
-  "cartKeepNote": "Zamknięcie koszyka nie usuwa produktów — zostają w nim, dopóki ich nie usuniesz."
+  "cartKeepNote": "Zamknięcie koszyka nie usuwa produktów — zostają w nim, dopóki ich nie usuniesz.",
+  "buyNow": "Kup teraz",
+  "today": "Dzisiaj",
+  "deliveryBoxTitle": "DOSTAWA",
+  "deliveryBoxFree": "Darmowa",
+  "deliveryOrdered": "Zamówienie",
+  "deliveryShipped": "Wysyłka od dostawcy",
+  "deliveryArrives": "Dostawa",
+  "deliveryUntil": "najpóźniej {{date}}",
+  "deliveryTracking": "Numer śledzenia i informacje o zamówieniu wyślemy e-mailem zaraz po zakupie. Często dostawa trwa krócej.",
+  "lastSize": "Ostatni rozmiar",
+  "lastSizeLine": "Ktoś może Cię ubiec.",
+  "fewSizes": "Zostały {{count}} rozmiary",
+  "fewSizesLine": "Zostało niewiele rozmiarów."
 }

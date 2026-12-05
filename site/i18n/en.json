@@ -423,5 +423,18 @@
   "quickTitle": "All boots at a glance",
   "hashSize": "#size{{size}}",
   "continueShopping": "Continue shopping",
-  "cartKeepNote": "Closing the cart does not remove your items — they stay until you remove them."
+  "cartKeepNote": "Closing the cart does not remove your items — they stay until you remove them.",
+  "buyNow": "Buy now",
+  "today": "Today",
+  "deliveryBoxTitle": "DELIVERY",
+  "deliveryBoxFree": "Free",
+  "deliveryOrdered": "Order",
+  "deliveryShipped": "Dispatch from supplier",
+  "deliveryArrives": "Delivery",
+  "deliveryUntil": "by {{date}} at the latest",
+  "deliveryTracking": "We email the tracking number and order information right after purchase. Delivery is often faster.",
+  "lastSize": "Last size",
+  "lastSizeLine": "Someone may buy it before you.",
+  "fewSizes": "Only {{count}} sizes left",
+  "fewSizesLine": "Only a few sizes left."
 }

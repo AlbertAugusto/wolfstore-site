@@ -1,13 +1,24 @@
 'use strict';
 window.WolfCatalog = (() => {
   async function load() {const response=await fetch(API_BASE+'/api/catalog');if(!response.ok)throw new Error('Could not load catalog');return response.json();}
-  function create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd}) {
+  function create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd,onBuy}) {
     const label=value=>typeof value==='string'?value:(value?.[language]||value?.pl||'');
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
     const price=product=>new Intl.NumberFormat(language,{style:'currency',currency:product.currency}).format(product.price);
     // Modo admin (so para o dono): abra qualquer pagina com ?admin=1 para ver o ID da planilha em cada produto; ?admin=0 desliga.
     const adminMode=(()=>{try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('wolf.admin','1');if(q==='0')localStorage.removeItem('wolf.admin');return localStorage.getItem('wolf.admin')==='1';}catch{return false;}})();
     const adminTag=product=>{const tag=el('button','admin-id',`${product.id} · ${product.images.length} foto(s)`);tag.type='button';tag.title='Copiar ID';tag.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();try{await navigator.clipboard.writeText(product.id);tag.textContent='ID copiado ✓';}catch{}});return tag;};
+
+    const deliveryBox=()=>{
+      const box=el('div','delivery-box');const locale=language==='en'?'en-GB':'pl-PL';
+      const fmt=date=>date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
+      const today=new Date();const ship=new Date(today);ship.setDate(ship.getDate()+1);while([0,6].includes(ship.getDay()))ship.setDate(ship.getDate()+1);
+      const latest=new Date(today);latest.setDate(latest.getDate()+Number(config.shipping.deliveryMaxDays||14));
+      const head=el('div','delivery-head');head.append(el('span','delivery-title',t('deliveryBoxTitle')),el('span','delivery-pill',t('deliveryBoxFree')));box.append(head);
+      [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
+      box.append(el('p','delivery-note',t('deliveryTracking')));return box;
+    };
+    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};return null;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
@@ -117,11 +128,13 @@ window.WolfCatalog = (() => {
       if(product.example)copy.append(el('p','muted',t('exampleNotice')));
       const field=selectField(t('size'),'product-size',product.sizes.map(eu=>{const row=sizesFor(category).find(s=>s.eu===eu);return {id:eu,label:row?`${eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`:eu};}));field.select.options[0].textContent=t('chooseSize');copy.append(field.field);
       if(product.gift||category.gift){const gifts=feature(el('fieldset','gift-picker'),'gift');gifts.append(el('legend','',t('giftTitle')));const choices=el('div','gift-options');config.gifts.options.filter(option=>option.active).forEach(option=>{const label=el('label','gift-option'),radio=el('input');radio.type='radio';radio.name='gift';radio.value=option.id;radio.required=config.gifts.required;const giftSrc=localImage((option.id==='plecak'?'assets/img/gift-plecak.jpg':null)||option.image||option.photoUrl||option.photo_url||option.photo);label.append(radio,giftSrc?img(giftSrc,t(option.labelKey||option.id)):placeholder('giftPhoto'),el('strong','',t(option.labelKey||option.id)),el('span','gift-subtitle',t('giftSubtitle')));choices.append(label);});gifts.append(choices,el('p','muted',t('giftNote')));if(config.gifts.required)gifts.append(el('p','gift-required',t('giftRequired')));copy.append(gifts);}
-      const add=button(t('add'),()=>onAdd(product.id,field.select.value,copy.querySelector('input[name="gift"]:checked')?.value||null),'primary wide');add.disabled=false;add.setAttribute('aria-describedby','purchase-note');const noteKey=config.salesEnabled===true?(product.example?'exampleNotice':null):'salesUnavailable';const note=el('p','muted',noteKey?t(noteKey):'');note.id='purchase-note';
+      const pick=()=>[product.id,field.select.value,copy.querySelector('input[name="gift"]:checked')?.value||null];
+      const buyNow=button(t('buyNow'),()=>onBuy(...pick()),'primary wide buy-now');buyNow.disabled=false;
+      const add=button(t('add'),()=>onAdd(...pick()),'secondary wide add-to-cart');add.disabled=false;add.setAttribute('aria-describedby','purchase-note');const noteKey=config.salesEnabled===true?(product.example?'exampleNotice':null):'salesUnavailable';const note=el('p','muted',noteKey?t(noteKey):'');note.id='purchase-note';
       const updatePurchase=()=>{const sizeSelected=product.sizes.includes(field.select.value);const giftSelected=product.gift&&config.gifts.enabled&&config.gifts.required?!!copy.querySelector('input[name="gift"]:checked'):true;add.disabled=config.salesEnabled!==true||product.example===true||!sizeSelected||!giftSelected;};
       field.select.addEventListener('change',updatePurchase);copy.querySelectorAll('input[name="gift"]').forEach(radio=>radio.addEventListener('change',updatePurchase));
       updatePurchase();
-      copy.append(add,note,feature(el('p','',t('delivery')),'delivery'));
+      copy.append(buyNow,add,note,deliveryBox());
       const assure=el('ul','assurance');['assureDelivery','assureReturns','assureGift'].forEach(k=>assure.append(el('li','',t(k,{days:config.shipping.deliveryMaxDays}))));copy.append(assure);
       const guide=el('details','size-guide');guide.id='size-guide';guide.append(el('summary','',t('sizeGuide')));const how=el('div','measure-how');how.append(el('h3','',t('measureTitle')));const steps=el('ol');['measureStep1','measureStep2','measureStep3'].forEach(k=>steps.append(el('li','',t(k))));how.append(steps);const mImg=img('assets/img/size-measure.jpg',t('measureTitle'),'measure-img');mImg.addEventListener('error',()=>mImg.remove());how.append(mImg);guide.append(how);const table=el('table'),head=el('thead'),row=el('tr');['eu','cm'].forEach(key=>{const th=el('th','',t(key));th.scope='col';row.append(th);});head.append(row);const body=el('tbody');sizesFor(category).forEach(size=>{const row=el('tr');row.append(el('td','',size.eu),el('td','',formatCentimeters(size.cm)));body.append(row);});table.append(head,body);guide.append(table);if(sizesFor(category).length){copy.append(guide);const find=button(t('findSize'),()=>{guide.open=true;guide.scrollIntoView({behavior:'smooth',block:'center'});},'text-link find-size');field.field.append(find);}
 
@@ -133,6 +146,7 @@ window.WolfCatalog = (() => {
       if(category)addTag('#'+label(category.label).replace(/\s+/g,''),'sklep.html?cat='+encodeURIComponent(category.id));
       product.sizes.slice(0,4).forEach(size=>addTag(t('hashSize',{size}),'sklep.html?size='+encodeURIComponent(size)));
       if(tags.children.length)copy.append(tags);
+      const scarcity=scarcityFor(product);if(scarcity){const line=el('p','scarcity-line');line.append(el('span','scarcity-dot'),document.createTextNode(scarcity.line));field.field.before(el('span','scarcity-pill',scarcity.pill),line);}
       const shareUrl=location.href,shareTitle=label(product.name);const shareRow=el('div','share-row');
       const shareBtn=button(t('share'),async()=>{if(navigator.share){try{await navigator.share({title:shareTitle,url:shareUrl});}catch{}}else{try{await navigator.clipboard.writeText(shareUrl);shareBtn.textContent=t('linkCopied');setTimeout(()=>{shareBtn.textContent=t('share');},2000);}catch{}}},'text-link share-btn');
       const wa=el('a','text-link share-btn',t('shareWhatsapp'));wa.href='https://wa.me/?text='+encodeURIComponent(shareTitle+' '+shareUrl);wa.target='_blank';wa.rel='noopener';

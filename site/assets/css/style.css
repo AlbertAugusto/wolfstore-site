@@ -122,3 +122,12 @@
 .continue-shopping{margin-top:10px;min-height:48px;border:1px solid var(--border);border-radius:12px;background:transparent;color:inherit;font-weight:700;cursor:pointer}.continue-shopping:hover{border-color:#fff}.cart-keep-note{font-size:.78rem;text-align:center;margin:10px 0 0}
 
 .admin-id{margin-top:8px;padding:4px 8px;border:1px dashed #ffd400;border-radius:6px;background:#ffd40018;color:#ffd400;font:600 .72rem/1.2 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;text-align:left}
+
+.buy-now{background:#fff;color:#000}.add-to-cart{margin-top:10px;min-height:52px;border:1px solid #fff;border-radius:12px;background:transparent;color:#fff;font-weight:700;cursor:pointer}.add-to-cart:hover{background:#ffffff14}
+.delivery-box{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:16px;background:#0e0e10;display:grid;gap:12px}
+.delivery-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.delivery-title{font-size:.72rem;letter-spacing:.14em;color:#9a9aa4;font-weight:700}.delivery-pill{padding:3px 9px;border-radius:6px;background:#13c56a22;color:#2fe08a;font-size:.72rem;font-weight:700}
+.delivery-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;font-size:.92rem}.delivery-dot{width:30px;height:30px;border-radius:50%;background:#13c56a22;border:1px solid #13c56a66;position:relative}.delivery-dot:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#2fe08a}
+.delivery-name{color:#c9c9d1}.delivery-value{text-align:right;text-transform:capitalize}.delivery-note{margin:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:.78rem;line-height:1.5;color:#b0b0ba}
+.scarcity-pill{display:inline-block;margin:6px 0 0;padding:6px 12px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff10;font-size:.85rem;font-weight:700}
+.scarcity-line{display:flex;align-items:center;gap:10px;margin:10px 0 14px;padding:10px 14px;border:1px solid #ff014166;border-radius:999px;background:#ff014114;font-size:.9rem;font-weight:600;width:fit-content;max-width:100%}.scarcity-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff0141}
+.delivery-value{text-transform:none}.delivery-value::first-letter{text-transform:uppercase}
