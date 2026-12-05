@@ -193,6 +193,7 @@
     const input=el('input'); input.type='search'; input.name='q'; input.placeholder=t('searchPlaceholder'); input.setAttribute('aria-label',t('search'));
     const go=el('button','','→'); go.type='submit'; go.setAttribute('aria-label',t('search')); form.append(input,go);
     const chips=el('div','finder-chips'); shopCatalog.navigation().forEach(entry=>{const a=el('a','finder-chip',entry.label); a.href=entry.href; chips.append(a);});
+    if(shopCatalog.activeProducts().some(p=>Number(p.featuredPosition ?? p.featured_position ?? p.destaque)>0)){const a=el('a','finder-chip finder-chip-hot','🔥 '+t('hotTitle')); a.href='sklep.html?top=1'; chips.prepend(a);}
     const all=link('finderAll','sklep.html','button finder-all');
     panel.append(form,chips,all); box.append(panel); return box;
   }
@@ -243,7 +244,7 @@
     else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep.html','primary'));main.append(section);
   }
-  function render() {window.WolfCart.setLanguage(language,t);instagramFloat();shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
+  function render() {window.WolfCart.setLanguage(language,t);if(page==='home')instagramFloat();else document.querySelector('.ig-float')?.remove();shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
   async function getJSON(path) {const response=await fetch(path);if(!response.ok)throw new Error(`Could not load ${path}`);return response.json();}
   // API config is the source of truth; the local file is only a safe fallback (salesEnabled=false).
   async function loadConfig() {try {return await getJSON(`${API_BASE}/api/config`);} catch (error) {console.warn('API config unavailable, using local fallback', error);return getJSON('config/site.config.json');}}
