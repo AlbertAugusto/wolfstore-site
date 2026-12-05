@@ -131,3 +131,4 @@
 .scarcity-pill{display:inline-block;margin:6px 0 0;padding:6px 12px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff10;font-size:.85rem;font-weight:700}
 .scarcity-line{display:flex;align-items:center;gap:10px;margin:10px 0 14px;padding:10px 14px;border:1px solid #ff014166;border-radius:999px;background:#ff014114;font-size:.9rem;font-weight:600;width:fit-content;max-width:100%}.scarcity-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff0141}
 .delivery-value{text-transform:none}.delivery-value::first-letter{text-transform:uppercase}
+.nav-hot{font-weight:inherit}
