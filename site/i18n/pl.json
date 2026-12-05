@@ -420,5 +420,6 @@
   "linkCopied": "Link skopiowany",
   "shareWhatsapp": "Wyślij na WhatsApp",
   "quickKicker": "SZYBKI PRZEGLĄD",
-  "quickTitle": "Wszystkie korki w miniaturach"
+  "quickTitle": "Wszystkie korki w miniaturach",
+  "hashSize": "#rozmiar{{size}}"
 }

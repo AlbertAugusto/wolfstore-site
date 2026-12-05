@@ -58,7 +58,7 @@ window.WolfCatalog = (() => {
         const phrase=(query.get('q')||'').toLocaleLowerCase(language);
         const topMode=query.get('top')==='1';
         const products=activeProducts().filter(product=>(!topMode||(Number.isInteger(rankOf(product))&&rankOf(product)>0))&&(!category.select.value||product.category===category.select.value)&&attributeSelects.every(({id,select})=>!select.value||product.attributes[id]===select.value)&&(!brand.select.value||product.brand===brand.select.value)&&(!size.select.value||product.sizes.includes(size.select.value))&&(!min.select.value||product.price>=Number(min.select.value))&&(!max.select.value||product.price<=Number(max.select.value))&&(!phrase||`${label(product.name)} ${product.brand}`.toLocaleLowerCase(language).includes(phrase)));
-        const results=document.getElementById('results');if(!results)return;results.replaceChildren();if(topMode)products.sort((x,y)=>rankOf(x)-rankOf(y));products.forEach(product=>results.append(card(product)));if(!products.length)results.append(el('p','empty-state',t('empty')));document.getElementById('result-count').textContent=t('count',{count:products.length});
+        const results=document.getElementById('results');if(!results)return;results.replaceChildren();if(topMode)products.sort((x,y)=>rankOf(x)-rankOf(y));products.forEach((product,index)=>{const c=card(product);if(topMode){const b=el('span','rank-badge',String(index+1));b.setAttribute('aria-label','Top '+(index+1));c.querySelector('.card-image')?.append(b);}results.append(c);});if(!products.length)results.append(el('p','empty-state',t('empty')));document.getElementById('result-count').textContent=t('count',{count:products.length});
         if(!config.shipping.freeShippingAll)results.querySelectorAll('[data-feature="free-shipping"]').forEach(node=>node.remove());
       }
       refreshAttributes(true);category.select.addEventListener('change',()=>{refreshAttributes();update();});
@@ -122,6 +122,13 @@ window.WolfCatalog = (() => {
       const assure=el('ul','assurance');['assureDelivery','assureReturns','assureGift'].forEach(k=>assure.append(el('li','',t(k,{days:config.shipping.deliveryMaxDays}))));copy.append(assure);
       const guide=el('details','size-guide');guide.id='size-guide';guide.append(el('summary','',t('sizeGuide')));const how=el('div','measure-how');how.append(el('h3','',t('measureTitle')));const steps=el('ol');['measureStep1','measureStep2','measureStep3'].forEach(k=>steps.append(el('li','',t(k))));how.append(steps);const mImg=img('assets/img/size-measure.jpg',t('measureTitle'),'measure-img');mImg.addEventListener('error',()=>mImg.remove());how.append(mImg);guide.append(how);const table=el('table'),head=el('thead'),row=el('tr');['eu','cm'].forEach(key=>{const th=el('th','',t(key));th.scope='col';row.append(th);});head.append(row);const body=el('tbody');sizesFor(category).forEach(size=>{const row=el('tr');row.append(el('td','',size.eu),el('td','',formatCentimeters(size.cm)));body.append(row);});table.append(head,body);guide.append(table);if(sizesFor(category).length){copy.append(guide);const find=button(t('findSize'),()=>{guide.open=true;guide.scrollIntoView({behavior:'smooth',block:'center'});},'text-link find-size');field.field.append(find);}
 
+
+      const tags=el('div','hashtags');const addTag=(text,href)=>{const a=el('a','hashtag',text);a.href=href;tags.append(a);};
+      if(Number.isInteger(rankOf(product))&&rankOf(product)>0)addTag('#Top10','sklep.html?top=1');
+      if(product.brand&&!/^n[aã]o informado$/i.test(product.brand))addTag('#'+product.brand.replace(/\s+/g,''),'sklep.html?brand='+encodeURIComponent(product.brand));
+      if(category)addTag('#'+label(category.label).replace(/\s+/g,''),'sklep.html?cat='+encodeURIComponent(category.id));
+      product.sizes.slice(0,4).forEach(size=>addTag(t('hashSize',{size}),'sklep.html?size='+encodeURIComponent(size)));
+      if(tags.children.length)copy.append(tags);
       const shareUrl=location.href,shareTitle=label(product.name);const shareRow=el('div','share-row');
       const shareBtn=button(t('share'),async()=>{if(navigator.share){try{await navigator.share({title:shareTitle,url:shareUrl});}catch{}}else{try{await navigator.clipboard.writeText(shareUrl);shareBtn.textContent=t('linkCopied');setTimeout(()=>{shareBtn.textContent=t('share');},2000);}catch{}}},'text-link share-btn');
       const wa=el('a','text-link share-btn',t('shareWhatsapp'));wa.href='https://wa.me/?text='+encodeURIComponent(shareTitle+' '+shareUrl);wa.target='_blank';wa.rel='noopener';

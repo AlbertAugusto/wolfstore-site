@@ -420,5 +420,6 @@
   "linkCopied": "Link copied",
   "shareWhatsapp": "Send on WhatsApp",
   "quickKicker": "QUICK LOOK",
-  "quickTitle": "All boots at a glance"
+  "quickTitle": "All boots at a glance",
+  "hashSize": "#size{{size}}"
 }
