@@ -5,6 +5,7 @@ window.WolfCatalog = (() => {
     const label=value=>typeof value==='string'?value:(value?.[language]||value?.pl||'');
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
     const price=product=>new Intl.NumberFormat(language,{style:'currency',currency:product.currency}).format(product.price);
+    const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
     function navigation(){return catalog.categories.flatMap(category=>{
@@ -15,7 +16,7 @@ window.WolfCatalog = (() => {
     function card(product){
       const card=el('article','product-card'),a=el('a','card-image');a.href=`produkt.html?p=${encodeURIComponent(product.slug)}`;
       const src=imagePaths(product)[0]?.replace('=w1200','=w520');a.append(src?img(src,label(product.name)):placeholder());a.setAttribute('aria-label',label(product.name));
-      const copy=el('div','card-copy');copy.append(el('p','eyebrow',label(categoryFor(product)?.label)),el('h3','',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
+      const copy=el('div','card-copy');copy.append(el('p','eyebrow card-brand',[/^n[aã]o informado$/i.test(product.brand||'')?'':product.brand,label(categoryFor(product)?.label)].filter(Boolean).join(' · ')),el('h3','',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
       if(product.example)copy.append(el('p','preview-label muted',t('exampleNotice')));card.append(a,copy);return card;
     }
     function selectField(caption,id,options,value='') {
@@ -55,8 +56,9 @@ window.WolfCatalog = (() => {
       function update(){
         if(hero)return;
         const phrase=(query.get('q')||'').toLocaleLowerCase(language);
-        const products=activeProducts().filter(product=>(!category.select.value||product.category===category.select.value)&&attributeSelects.every(({id,select})=>!select.value||product.attributes[id]===select.value)&&(!brand.select.value||product.brand===brand.select.value)&&(!size.select.value||product.sizes.includes(size.select.value))&&(!min.select.value||product.price>=Number(min.select.value))&&(!max.select.value||product.price<=Number(max.select.value))&&(!phrase||`${label(product.name)} ${product.brand}`.toLocaleLowerCase(language).includes(phrase)));
-        const results=document.getElementById('results');if(!results)return;results.replaceChildren();products.forEach(product=>results.append(card(product)));if(!products.length)results.append(el('p','empty-state',t('empty')));document.getElementById('result-count').textContent=t('count',{count:products.length});
+        const topMode=query.get('top')==='1';
+        const products=activeProducts().filter(product=>(!topMode||(Number.isInteger(rankOf(product))&&rankOf(product)>0))&&(!category.select.value||product.category===category.select.value)&&attributeSelects.every(({id,select})=>!select.value||product.attributes[id]===select.value)&&(!brand.select.value||product.brand===brand.select.value)&&(!size.select.value||product.sizes.includes(size.select.value))&&(!min.select.value||product.price>=Number(min.select.value))&&(!max.select.value||product.price<=Number(max.select.value))&&(!phrase||`${label(product.name)} ${product.brand}`.toLocaleLowerCase(language).includes(phrase)));
+        const results=document.getElementById('results');if(!results)return;results.replaceChildren();if(topMode)products.sort((x,y)=>rankOf(x)-rankOf(y));products.forEach(product=>results.append(card(product)));if(!products.length)results.append(el('p','empty-state',t('empty')));document.getElementById('result-count').textContent=t('count',{count:products.length});
         if(!config.shipping.freeShippingAll)results.querySelectorAll('[data-feature="free-shipping"]').forEach(node=>node.remove());
       }
       refreshAttributes(true);category.select.addEventListener('change',()=>{refreshAttributes();update();});
@@ -74,7 +76,7 @@ window.WolfCatalog = (() => {
       function refresh(){const chosen=choices.find(choice=>choice.id===surface.select.value);cat.value=chosen?.category||'';typ.value=chosen?.type||'';const categories=chosen?catalog.categories.filter(c=>c.id===chosen.category):catalog.categories;const products=activeProducts().filter(p=>(!chosen||p.category===chosen.category)&&(!chosen?.type||p.attributes.type===chosen.type));const available=new Set(products.flatMap(p=>p.sizes));const sizes=new Map();categories.forEach(c=>sizesFor(c).forEach(row=>{if(available.has(row.eu))sizes.set(row.eu,row);}));size.select.replaceChildren();const all=el('option','',t('allSizes'));all.value='';size.select.append(all);for(const row of sizes.values()){const option=el('option','',`${row.eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`);option.value=row.eu;size.select.append(option);}}
       surface.select.addEventListener('change',refresh);refresh();const submit=el('button','primary',t('find'));submit.type='submit';form.append(surface.field,size.field,cat,typ,submit);return form;
     }
-    function renderShop(main){const section=el('section','section wrap');section.append(el('p','eyebrow accent',t('collection')),el('h1','page-title',t('shop')));const filter=filters(),count=el('p','muted');count.id='result-count';count.setAttribute('role','status');const results=el('div','product-grid');results.id='results';section.append(filter,count,link('reset','sklep.html','text-link'),results);main.append(section);filter.updateResults();}
+    function renderShop(main){const section=el('section','section wrap');section.append(el('p','eyebrow accent',t('collection')),el('h1','page-title',new URLSearchParams(location.search).get('top')==='1'?t('hotTitle'):t('shop')));const filter=filters(),count=el('p','muted');count.id='result-count';count.setAttribute('role','status');const results=el('div','product-grid');results.id='results';section.append(filter,count,link('reset','sklep.html','text-link'),results);main.append(section);filter.updateResults();}
     function renderProduct(main){
       const slug=new URLSearchParams(location.search).get('p');const product=activeProducts().find(p=>p.slug===slug);
       const section=el('section','section wrap');section.append(link('shop','sklep.html','text-link'));main.append(section);

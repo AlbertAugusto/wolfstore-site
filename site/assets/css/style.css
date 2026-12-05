@@ -101,3 +101,10 @@
 .size-tile{display:grid;place-items:center;min-height:52px;border:1px solid var(--border);border-radius:12px;background:#111;color:inherit;font-weight:700;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
 .size-tile:hover,.size-tile:focus-visible{border-color:var(--accent,#ff0141);box-shadow:0 0 18px #ff014155;transform:translateY(-2px)}
 .share-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}.share-btn{cursor:pointer}
+
+.size-tile{align-content:center;gap:2px;padding:6px 0}.size-tile strong{font-size:1.05rem}.size-tile small{font-size:.68rem;color:#9a9aa4;font-weight:500}
+.card-brand{color:var(--accent,#ff0141)}
+.quick-items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick-item{display:block;aspect-ratio:1/1;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#111;transition:border-color .15s,transform .15s}
+.quick-item img{width:100%;height:100%;object-fit:cover;display:block}.quick-item:hover,.quick-item:focus-visible{border-color:var(--accent,#ff0141);transform:translateY(-2px)}
+@media(min-width:700px){.quick-items{grid-template-columns:repeat(6,1fr)}}
+.nav-hot{font-weight:800}
