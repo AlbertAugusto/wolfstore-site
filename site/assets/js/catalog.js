@@ -5,6 +5,9 @@ window.WolfCatalog = (() => {
     const label=value=>typeof value==='string'?value:(value?.[language]||value?.pl||'');
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
     const price=product=>new Intl.NumberFormat(language,{style:'currency',currency:product.currency}).format(product.price);
+    // Modo admin (so para o dono): abra qualquer pagina com ?admin=1 para ver o ID da planilha em cada produto; ?admin=0 desliga.
+    const adminMode=(()=>{try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('wolf.admin','1');if(q==='0')localStorage.removeItem('wolf.admin');return localStorage.getItem('wolf.admin')==='1';}catch{return false;}})();
+    const adminTag=product=>{const tag=el('button','admin-id',`${product.id} · ${product.images.length} foto(s)`);tag.type='button';tag.title='Copiar ID';tag.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();try{await navigator.clipboard.writeText(product.id);tag.textContent='ID copiado ✓';}catch{}});return tag;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
@@ -17,7 +20,7 @@ window.WolfCatalog = (() => {
       const card=el('article','product-card'),a=el('a','card-image');a.href=`produkt.html?p=${encodeURIComponent(product.slug)}`;
       const src=imagePaths(product)[0]?.replace('=w1200','=w520');a.append(src?img(src,label(product.name)):placeholder());a.setAttribute('aria-label',label(product.name));
       const copy=el('div','card-copy');copy.append(el('p','eyebrow card-brand',[/^n[aã]o informado$/i.test(product.brand||'')?'':product.brand,label(categoryFor(product)?.label)].filter(Boolean).join(' · ')),el('h3','',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
-      if(product.example)copy.append(el('p','preview-label muted',t('exampleNotice')));card.append(a,copy);return card;
+      if(product.example)copy.append(el('p','preview-label muted',t('exampleNotice')));if(adminMode)copy.append(adminTag(product));card.append(a,copy);return card;
     }
     function selectField(caption,id,options,value='') {
       const field=el('div','field'),title=el('label','',caption),select=el('select');title.htmlFor=id;select.id=id;
@@ -123,6 +126,7 @@ window.WolfCatalog = (() => {
       const guide=el('details','size-guide');guide.id='size-guide';guide.append(el('summary','',t('sizeGuide')));const how=el('div','measure-how');how.append(el('h3','',t('measureTitle')));const steps=el('ol');['measureStep1','measureStep2','measureStep3'].forEach(k=>steps.append(el('li','',t(k))));how.append(steps);const mImg=img('assets/img/size-measure.jpg',t('measureTitle'),'measure-img');mImg.addEventListener('error',()=>mImg.remove());how.append(mImg);guide.append(how);const table=el('table'),head=el('thead'),row=el('tr');['eu','cm'].forEach(key=>{const th=el('th','',t(key));th.scope='col';row.append(th);});head.append(row);const body=el('tbody');sizesFor(category).forEach(size=>{const row=el('tr');row.append(el('td','',size.eu),el('td','',formatCentimeters(size.cm)));body.append(row);});table.append(head,body);guide.append(table);if(sizesFor(category).length){copy.append(guide);const find=button(t('findSize'),()=>{guide.open=true;guide.scrollIntoView({behavior:'smooth',block:'center'});},'text-link find-size');field.field.append(find);}
 
 
+      if(adminMode)copy.prepend(adminTag(product));
       const tags=el('div','hashtags');const addTag=(text,href)=>{const a=el('a','hashtag',text);a.href=href;tags.append(a);};
       if(Number.isInteger(rankOf(product))&&rankOf(product)>0)addTag('#Top10','sklep.html?top=1');
       if(product.brand&&!/^n[aã]o informado$/i.test(product.brand))addTag('#'+product.brand.replace(/\s+/g,''),'sklep.html?brand='+encodeURIComponent(product.brand));
