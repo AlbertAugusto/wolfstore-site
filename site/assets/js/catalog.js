@@ -1,6 +1,9 @@
 'use strict';
 window.WolfCatalog = (() => {
   async function load() {const response=await fetch(API_BASE+'/api/catalog');if(!response.ok)throw new Error('Could not load catalog');return response.json();}
+  // MODO DE TESTE: mostra o selo de escassez ('Ostatnia para' + 'Ktoś może Cię ubiec') em TODOS os produtos, como no modelo do concorrente.
+  // Antes do lancamento oficial, mude para false: escassez falsa e proibida na UE. Com false, so aparece quando restam poucos tamanhos de verdade.
+  const SCARCITY_DEMO = true;
   function create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd,onBuy}) {
     const label=value=>typeof value==='string'?value:(value?.[language]||value?.pl||'');
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
@@ -18,7 +21,7 @@ window.WolfCatalog = (() => {
       [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
       box.append(el('p','delivery-note',t('deliveryTracking')));return box;
     };
-    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};return null;};
+    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_DEMO)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);

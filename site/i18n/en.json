@@ -436,5 +436,6 @@
   "lastSize": "Last size",
   "lastSizeLine": "Someone may buy it before you.",
   "fewSizes": "Only {{count}} sizes left",
-  "fewSizesLine": "Only a few sizes left."
+  "fewSizesLine": "Only a few sizes left.",
+  "lastPair": "Last pair"
 }
