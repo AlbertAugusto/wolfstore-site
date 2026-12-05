@@ -113,3 +113,5 @@
 
 .card-image{position:relative}.rank-badge{position:absolute;left:10px;top:10px;z-index:2;min-width:38px;height:38px;padding:0 10px;display:grid;place-items:center;border-radius:10px;background:var(--accent,#ff0141);color:#fff;font-family:Anton,Impact,sans-serif;font-size:1.25rem;line-height:1;box-shadow:0 4px 14px #0008}
 .hashtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.hashtag{padding:7px 12px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:#d8d8de;text-decoration:none;transition:border-color .15s,color .15s}.hashtag:hover,.hashtag:focus-visible{border-color:var(--accent,#ff0141);color:#fff}
+
+.size-tile{min-height:58px}.size-tile small{font-size:.6rem;white-space:nowrap;letter-spacing:-.01em}
