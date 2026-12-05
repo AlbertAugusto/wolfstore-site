@@ -421,5 +421,7 @@
   "shareWhatsapp": "Wyślij na WhatsApp",
   "quickKicker": "SZYBKI PRZEGLĄD",
   "quickTitle": "Wszystkie korki w miniaturach",
-  "hashSize": "#rozmiar{{size}}"
+  "hashSize": "#rozmiar{{size}}",
+  "continueShopping": "Kontynuuj zakupy",
+  "cartKeepNote": "Zamknięcie koszyka nie usuwa produktów — zostają w nim, dopóki ich nie usuniesz."
 }

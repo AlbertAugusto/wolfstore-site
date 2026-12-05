@@ -118,3 +118,5 @@
 
 .finder-chip-hot{border-color:var(--accent,#ff0141);font-weight:800}
 @media(max-width:699px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-grid .card-copy{padding:12px}.product-grid .card-copy h3{font-size:.92rem;line-height:1.25}.product-grid .price{font-size:1rem;margin-bottom:4px}.product-grid .eyebrow{font-size:.6rem;letter-spacing:.08em}.product-grid .free-tag{font-size:.72rem}.related .product-track .product-card{flex-basis:46%}}
+
+.continue-shopping{margin-top:10px;min-height:48px;border:1px solid var(--border);border-radius:12px;background:transparent;color:inherit;font-weight:700;cursor:pointer}.continue-shopping:hover{border-color:#fff}.cart-keep-note{font-size:.78rem;text-align:center;margin:10px 0 0}

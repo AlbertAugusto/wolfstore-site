@@ -421,5 +421,7 @@
   "shareWhatsapp": "Send on WhatsApp",
   "quickKicker": "QUICK LOOK",
   "quickTitle": "All boots at a glance",
-  "hashSize": "#size{{size}}"
+  "hashSize": "#size{{size}}",
+  "continueShopping": "Continue shopping",
+  "cartKeepNote": "Closing the cart does not remove your items — they stay until you remove them."
 }
