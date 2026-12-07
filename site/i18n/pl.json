@@ -467,5 +467,9 @@
   "promoConsent": "Zgadzam się na otrzymanie kodu rabatowego e-mailem.",
   "promoSubmit": "Wyślij mi kod",
   "promoDone": "Gotowe! Kod rabatowy jest w Twojej skrzynce e-mail.",
-  "promoError": "Nie udało się zapisać. Spróbuj ponownie."
+  "promoError": "Nie udało się zapisać. Spróbuj ponownie.",
+  "pickSizeFirst": "Wybierz rozmiar, aby kontynuować.",
+  "pickGiftFirst": "Wybierz prezent, aby kontynuować.",
+  "successMail": "Wysłaliśmy potwierdzenie na Twój e-mail. Jeśli nie widzisz wiadomości, sprawdź folder SPAM lub Oferty i oznacz nas jako bezpieczny nadawca.",
+  "successMailTitle": "Sprawdź e-mail (także SPAM)"
 }

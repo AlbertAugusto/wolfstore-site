@@ -467,5 +467,9 @@
   "promoConsent": "I agree to receive the discount code by email.",
   "promoSubmit": "Send me the code",
   "promoDone": "Done! Your discount code is in your inbox.",
-  "promoError": "Could not sign you up. Please try again."
+  "promoError": "Could not sign you up. Please try again.",
+  "pickSizeFirst": "Please choose a size to continue.",
+  "pickGiftFirst": "Please choose a gift to continue.",
+  "successMail": "We sent a confirmation to your email. If you can't see it, check your SPAM or Promotions folder and mark us as a safe sender.",
+  "successMailTitle": "Check your email (and spam)"
 }
