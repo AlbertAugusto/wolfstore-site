@@ -4,7 +4,7 @@
 window.WolfCart = (() => {
   const STORAGE_KEY='wolf.cart', ITEM_LIMIT=20, LINE_LIMIT=5;
   const feature=(node,name)=>{node.dataset.feature=name;return node;};
-  let config,catalog,language,t,el,localImage,headerButton,items=[],products=new Map(),drawer,overlay,linesNode,subtotalNode,counterNode,checkoutButton,errorNode;
+  let discountCode='',discountInput,config,catalog,language,t,el,localImage,headerButton,items=[],products=new Map(),drawer,overlay,linesNode,subtotalNode,counterNode,checkoutButton,errorNode;
   const salesEnabled=()=>config?.salesEnabled===true;
   const canSellProduct=product=>salesEnabled()&&product?.example!==true;
   const giftOptions=()=>config.gifts.enabled?config.gifts.options.filter(option=>option.active===true):[];
@@ -43,6 +43,7 @@ window.WolfCart = (() => {
     summary.append(el('p','cart-subtotal-label',t('subtotal')));subtotalNode=el('strong','cart-subtotal');summary.append(subtotalNode);
     summary.append(feature(el('p','cart-free-shipping',t('free')),'free-shipping'));
     errorNode=el('p','cart-error');errorNode.setAttribute('role','alert');summary.append(errorNode);
+    const codeBox=el('details','cart-code');codeBox.append(el('summary','',t('discountHave')));discountInput=el('input');discountInput.type='text';discountInput.maxLength=40;discountInput.autocomplete='off';discountInput.placeholder=t('discountPlaceholder');discountInput.setAttribute('aria-label',t('discountPlaceholder'));try{discountCode=sessionStorage.getItem('wolf.discount')||'';}catch{}discountInput.value=discountCode;if(discountCode)codeBox.open=true;discountInput.addEventListener('input',()=>{discountCode=discountInput.value.trim();try{sessionStorage.setItem('wolf.discount',discountCode);}catch{}});codeBox.append(discountInput,el('p','cart-code-note muted',t('discountNote')));summary.append(codeBox);
     checkoutButton=el('button','primary wide',t('checkout'));checkoutButton.type='button';checkoutButton.addEventListener('click',checkout);summary.append(checkoutButton);
     const keepShopping=el('button','secondary wide continue-shopping',t('continueShopping'));keepShopping.type='button';keepShopping.addEventListener('click',close);summary.append(keepShopping,el('p','cart-keep-note muted',t('cartKeepNote')));
     drawer.append(head,linesNode,summary);document.body.append(overlay,drawer);
@@ -100,11 +101,11 @@ window.WolfCart = (() => {
     try{
       if(config.api.checkoutUrl.includes('['))throw new Error('checkout-config');const endpoint=new URL(config.api.checkoutUrl);
       if(!['https:','http:'].includes(endpoint.protocol)||endpoint.hostname.includes('['))throw new Error('checkout-config');
-      const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(({id,size,qty,gift})=>({id,size,qty,gift})),locale:language}),signal:AbortSignal.timeout(20000)});
-      if(!response.ok)throw new Error('checkout-failed');const data=await response.json();
+      const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(({id,size,qty,gift})=>({id,size,qty,gift})),locale:language,...(discountCode?{discountCode}:{})}),signal:AbortSignal.timeout(20000)});
+      if(!response.ok){let failure=null;try{failure=await response.json();}catch{}throw new Error(failure?.error==='invalid_code'?'invalid-code':'checkout-failed');}const data=await response.json();
       if(typeof data.url!=='string')throw new Error('checkout-failed');const target=new URL(data.url,endpoint);
       if(target.protocol!=='https:')throw new Error('checkout-failed');location.assign(target.href);
-    }catch(error){setError(error.name==='TimeoutError'?t('checkoutTimeout'):error.message==='checkout-config'?t('checkoutConfigError'):t('checkoutError'));checkoutButton.dataset.loading='false';checkoutButton.textContent=t('checkout');checkoutButton.disabled=!salesEnabled()||!items.length||items.some(item=>!canSellProduct(products.get(item.id))||(productNeedsGift(products.get(item.id))&&!giftOptions().some(option=>option.id===item.gift)));}
+    }catch(error){setError(error.name==='TimeoutError'?t('checkoutTimeout'):error.message==='checkout-config'?t('checkoutConfigError'):error.message==='invalid-code'?t('discountInvalid'):t('checkoutError'));checkoutButton.dataset.loading='false';checkoutButton.textContent=t('checkout');checkoutButton.disabled=!salesEnabled()||!items.length||items.some(item=>!canSellProduct(products.get(item.id))||(productNeedsGift(products.get(item.id))&&!giftOptions().some(option=>option.id===item.gift)));}
   }
   function attachHeader(button){headerButton=button;button.addEventListener('click',event=>{event.preventDefault();setError('');open();});counterNode=button.querySelector('.cart-count');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','cart-drawer');button.setAttribute('aria-expanded','false');}
   function init(options){({config,catalog,language,t,el,localImage}=options);products=new Map(catalog.products.map(product=>[product.id,product]));read();createDrawer();window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY){read();render();}});render();}
