@@ -190,15 +190,17 @@
   function trackView() {
     const box=el('div','track-box'); box.append(el('h1','page-title',t('trackTitle')),el('p','muted',t('trackIntro')));
     const form=el('form','track-form'); const order=el('input'); order.name='orderNumber'; order.required=true; order.maxLength=40; order.placeholder=t('trackOrderNumber'); order.setAttribute('aria-label',t('trackOrderNumber')); order.autocomplete='off';
-    const mail=el('input'); mail.type='email'; mail.name='email'; mail.required=true; mail.maxLength=200; mail.placeholder=t('trackEmail'); mail.setAttribute('aria-label',t('trackEmail')); mail.autocomplete='email';
-    const go=el('button','primary',t('trackSubmit')); go.type='submit'; const out=el('div','track-result'); out.setAttribute('aria-live','polite'); form.append(order,mail,go);
+    const go=el('button','primary',t('trackSubmit')); go.type='submit'; const out=el('div','track-result'); out.setAttribute('aria-live','polite'); form.append(order,go);
     form.addEventListener('submit',async event=>{event.preventDefault(); go.disabled=true; out.replaceChildren(el('p','muted',t('trackLoading')));
-      try{const response=await fetch(API_BASE+'/api/orders/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderNumber:order.value,email:mail.value}),signal:AbortSignal.timeout(15000)});
+      try{const response=await fetch(API_BASE+'/api/orders/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderNumber:order.value.trim()}),signal:AbortSignal.timeout(15000)});
         if(response.status===404){out.replaceChildren(el('p','track-error',t('trackNotFound')));return;} if(!response.ok)throw new Error('track');
         const data=await response.json(); const card=el('div','track-card'); card.append(el('h2','',data.orderNumber),el('p','track-status',t('trackStatus_'+data.status)||data.status));
         (data.shipments||[]).forEach(sh=>{const row=el('div','track-ship'); row.append(el('strong','',sh.carrier||t('trackCarrier'))); if(sh.trackingNumber)row.append(el('span','',t('trackNumber')+': '+sh.trackingNumber)); if(sh.trackingUrl){const a=el('a','text-link',t('trackOpen')); a.href=sh.trackingUrl; a.target='_blank'; a.rel='noopener noreferrer'; row.append(a);} card.append(row);});
         if(!(data.shipments||[]).length)card.append(el('p','muted',t('trackNoShipment'))); out.replaceChildren(card);
       }catch{out.replaceChildren(el('p','track-error',t('trackError')));}finally{go.disabled=false;}});
+    // Link dos e-mails (?nr=...): preenche, consulta sozinho e tira o numero da barra de endereco.
+    const preset=(query.get('nr')||'').trim().slice(0,40);
+    if(preset){order.value=preset;history.replaceState(null,'',location.pathname);setTimeout(()=>form.requestSubmit(),0);}
     box.append(form,out); return box;
   }
   function emailPopup() {
@@ -268,12 +270,28 @@
     const faq=el('section','faq section wrap');const title=el('div');title.append(el('p','eyebrow accent',t('faqLabel')),el('h2','',t('faq')));const questions=el('div');
     ['Delivery','Gift','Size','Returns'].forEach(name=>{const details=el('details');details.append(el('summary','',t(`faq${name}Q`)),el('p','muted',t(`faq${name}A`,{days:config.shipping.deliveryMaxDays})));if(name==='Gift')feature(details,'gift');if(name==='Delivery'){feature(details,'delivery');details.append(feature(el('p','muted',t('free')),'free-shipping'));}questions.append(details);});faq.append(title,questions);main.append(faq);
   }
+  // Mostra o numero do pedido. O webhook do Stripe pode demorar alguns segundos, por isso tenta de novo.
+  function successOrder() {
+    const session=query.get('session_id'); if(!session)return null;
+    const box=el('div','order-box'); box.setAttribute('aria-live','polite'); box.append(el('p','',t('orderLoading')));
+    let tries=0;
+    const load=async()=>{
+      try{const response=await fetch(API_BASE+'/api/orders/by-session/'+encodeURIComponent(session),{signal:AbortSignal.timeout(10000)});
+        if(response.ok){const {orderNumber}=await response.json();
+          const copy=button(t('orderCopy'),async()=>{try{await navigator.clipboard.writeText(orderNumber);copy.textContent=t('orderCopied');}catch{}},'text-link');
+          const go=el('a','primary',t('trackTitle'));go.href='sledzenie.html?nr='+encodeURIComponent(orderNumber);
+          box.replaceChildren(el('p','',t('orderNumberLabel')),el('strong','order-number',orderNumber),el('p','',t('orderSave')),copy,go);return;}
+      }catch{}
+      if(++tries<10)setTimeout(load,2000);else box.replaceChildren(el('p','',t('orderLater')));
+    };
+    load(); return box;
+  }
   function simplePage() {
     const section=el('section','section wrap message-page');
     if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
     else if(page==='track') {section.append(trackView());}
     else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));}
-    else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='success'){const box=el('div','mail-notice');box.setAttribute('role','status');box.append(el('strong','',t('successMailTitle')),el('p','',t('successMail')),el('p','mail-spam',t('successSpam')),el('p','',t('successTrack')),link('trackTitle','sledzenie.html','text-link'));section.append(box);}if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
+    else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='success'){const box=el('div','mail-notice');box.setAttribute('role','status');box.append(el('strong','',t('successMailTitle')),el('p','',t('successMail')),el('p','mail-spam',t('successSpam')),el('p','',t('successTrack')),link('trackTitle','sledzenie.html','text-link'));const orderBox=successOrder();if(orderBox)section.append(orderBox);section.append(box);}if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep.html','primary'));main.append(section);
   }
   function render() {window.WolfCart.setLanguage(language,t);if(page==='home'){instagramFloat();emailPopup();}else document.querySelector('.ig-float')?.remove();shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onBuy:(id,size,gift)=>{if(window.WolfCart.add(id,size,gift))window.WolfCart.checkout();},onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
