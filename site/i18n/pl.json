@@ -470,6 +470,8 @@
   "promoError": "Nie udało się zapisać. Spróbuj ponownie.",
   "pickSizeFirst": "Wybierz rozmiar, aby kontynuować.",
   "pickGiftFirst": "Wybierz prezent, aby kontynuować.",
-  "successMail": "Wysłaliśmy potwierdzenie na Twój e-mail. Jeśli nie widzisz wiadomości, sprawdź folder SPAM lub Oferty i oznacz nas jako bezpieczny nadawca.",
-  "successMailTitle": "Sprawdź e-mail (także SPAM)"
+  "successMail": "W wiadomości znajdziesz numer zamówienia i jego szczegóły.",
+  "successSpam": "Nie widzisz wiadomości? Sprawdź folder SPAM i Oferty, a potem oznacz ją jako „To nie spam”.",
+  "successTrack": "Status zamówienia sprawdzisz w każdej chwili, podając numer zamówienia i swój e-mail.",
+  "successMailTitle": "Potwierdzenie wysłaliśmy na Twój e-mail"
 }
