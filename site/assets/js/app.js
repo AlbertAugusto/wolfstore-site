@@ -68,6 +68,7 @@
     const nav = el('nav','category-nav'); nav.setAttribute('aria-label',t('menu')); nav.id='category-menu';
     shopCatalog.navigation().forEach(entry=>{const a=el('a','',entry.label);a.href=entry.href;nav.append(a);});
     if(shopCatalog.activeProducts().some(p=>Number(p.featuredPosition ?? p.featured_position ?? p.destaque)>0)){const a=el('a','nav-hot','🔥 '+t('hotTitle'));a.href='sklep.html?top=1';nav.prepend(a);}
+    {const a=el('a','nav-track','📦 '+t('trackTitle'));a.href='sledzenie.html';nav.append(a);}
     const menu = button('☰',()=>{const open=menu.getAttribute('aria-expanded')!=='true'; menu.setAttribute('aria-expanded',String(open)); nav.classList.toggle('open',open);},'menu-toggle');
     menu.setAttribute('aria-label',t('menu')); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-controls',nav.id);
     row.append(nav);
