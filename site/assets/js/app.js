@@ -56,7 +56,7 @@
     if (cm && Number.isFinite(cm.min) && Number.isFinite(cm.max)) return `${format(cm.min)} – ${format(cm.max)}`;
     return t('sizePending');
   }
-  function logo() { const a = link('home','index.html','brand'); a.replaceChildren(img('assets/img/logo.png','Wolf Store')); return a; }
+  function logo() { const a = link('home','/','brand'); a.replaceChildren(img('assets/img/logo.png','Wolf Store')); return a; }
   function chrome() {
     document.documentElement.lang = language;
     document.title = `${t(({home:'home',shop:'shop',product:'productDetails',success:'successTitle',cancel:'cancelTitle',legal:'help',cart:'cart',checkout:'checkout'})[page])} — Wolf Store`;

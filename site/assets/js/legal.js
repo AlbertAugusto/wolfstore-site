@@ -102,10 +102,10 @@
     document.title = `${copy.title} — Wolf Store`;
     document.querySelector('.skip').textContent = t('skip');
     const header = document.querySelector('#header');
-    const brand = link('','../index.html'); brand.className = 'brand';
+    const brand = link('','/'); brand.className = 'brand';
     const logo = node('img'); logo.src = `${root}assets/img/logo.png`; logo.alt = 'Wolf Store'; brand.append(logo);
     const nav = node('nav', undefined, 'legal-top-nav'); nav.setAttribute('aria-label', t('menu'));
-    nav.append(link(t('home'),'../index.html'), link(t('shop'),'../sklep.html'));
+    nav.append(link(t('home'),'/'), link(t('shop'),'../sklep.html'));
     const languages = node('div', undefined, 'languages'); languages.setAttribute('role','group'); languages.setAttribute('aria-label',t('language'));
     ['pl','en'].forEach(code => {
       const button = node('button', code.toUpperCase()); button.type='button'; button.setAttribute('aria-pressed',String(language===code));
