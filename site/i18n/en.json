@@ -479,5 +479,6 @@
   "orderCopy": "Copy number",
   "orderCopied": "Copied",
   "orderLater": "You will find your order number in the confirmation email.",
+  "cookieShort": "We use necessary storage. Analytics and marketing run only with your consent.",
   "successMailTitle": "We sent a confirmation to your email"
 }

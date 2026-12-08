@@ -124,7 +124,7 @@ window.WolfCatalog = (() => {
         window.addEventListener('mouseup',()=>{down=false;});
         thumbnails.addEventListener('click',event=>{if(moved){event.stopPropagation();event.preventDefault();moved=false;}},true);
       }
-      paths.forEach((src,index)=>{const choose=button('',()=>show(index,false),'gallery-thumb');choose.setAttribute('aria-label',t('galleryPhoto',{number:index+1}));const thumb=img(src,'');thumb.draggable=false;choose.append(thumb);thumbButtons.push(choose);thumbnails.append(choose);});
+      paths.forEach((src,index)=>{const choose=button('',()=>show(index,false),'gallery-thumb');choose.setAttribute('aria-label',t('galleryPhoto',{number:index+1}));const thumb=img(src.replace('=w1200','=w200'),'');thumb.draggable=false;choose.append(thumb);thumbButtons.push(choose);thumbnails.append(choose);});
       if(thumbButtons.length)thumbButtons[0].classList.add('active');
       gallery.append(thumbnails);
       const copy=el('div','product-info');copy.append(el('p','eyebrow accent',product.brand),el('h1','page-title',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));

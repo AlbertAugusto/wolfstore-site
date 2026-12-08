@@ -57,20 +57,21 @@
   function openSettings() { renderBanner(true); }
   function renderBanner(settingsOpen=false) {
     hideBanner();
-    const banner=el('section',undefined,'cookie-panel'); banner.id='cookie-consent-banner'; banner.setAttribute('role','region'); banner.setAttribute('aria-label',translator('cookieTitle'));
+    const banner=el('section',undefined,settingsOpen?'cookie-panel':'cookie-panel cookie-compact'); banner.id='cookie-consent-banner'; banner.setAttribute('role','region'); banner.setAttribute('aria-label',translator('cookieTitle'));
     const content=el('div',undefined,'cookie-content'); content.append(el('h2',translator(settingsOpen?'cookieSettingsTitle':'cookieTitle')));
-    content.append(el('p',translator('cookieDescription')));
+    content.append(el('p',translator(settingsOpen?'cookieDescription':'cookieShort')));
     const categories=el('div',undefined,'cookie-categories');
     makeCategory(categories,'necessary',true,true);
     const analytics=makeCategory(categories,'analytics',false,chosen.analytics);
     const marketing=makeCategory(categories,'marketing',false,chosen.marketing);
-    content.append(categories);
+    if(settingsOpen)content.append(categories);
     const actions=el('div',undefined,'cookie-actions');
     const reject=el('button',translator('cookieReject'),'cookie-button secondary'); reject.type='button'; reject.addEventListener('click',()=>save({analytics:false,marketing:false}));
     const apply=el('button',translator('cookieSave'),'cookie-button secondary'); apply.type='button'; apply.addEventListener('click',()=>save({analytics:analytics.checked,marketing:marketing.checked}));
     const accept=el('button',translator('cookieAccept'),'cookie-button primary'); accept.type='button'; accept.addEventListener('click',()=>save({analytics:true,marketing:true}));
-    actions.append(reject,apply,accept); content.append(actions); banner.append(content); document.body.append(banner);
-    banner.querySelector('input:not(:disabled)')?.focus({preventScroll:true});
+    const more=el('button',translator('cookieSettings'),'cookie-more'); more.type='button'; more.addEventListener('click',event=>{event.stopPropagation();renderBanner(true);});
+    if(settingsOpen)actions.append(reject,apply,accept); else actions.append(reject,accept,more); content.append(actions); banner.append(content); document.body.append(banner);
+    if(settingsOpen)banner.querySelector('input:not(:disabled)')?.focus({preventScroll:true});
   }
   document.addEventListener('click',event=>{
     if(event.target.closest('[data-cookie-settings]')) openSettings();
