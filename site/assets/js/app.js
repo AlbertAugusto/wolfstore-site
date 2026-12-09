@@ -187,6 +187,28 @@
       const src=localImage(product.images?.[0])?.replace('=w1200','=w240'); a.append(src?img(src,name):el('span','quick-empty')); grid.append(a);});
     box.append(head,grid); return box;
   }
+  function instagramButton(text) {
+    const a=el('a','primary',text);a.href=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl';a.target='_blank';a.rel='noopener noreferrer';return a;
+  }
+  // Paginas de rastreio das principais transportadoras da Polonia, ja com o numero quando o site delas permite.
+  const CARRIERS=[
+    ['InPost','https://inpost.pl/sledzenie-przesylek?number='],
+    ['DPD','https://tracktrace.dpd.com.pl/parcelDetails?p1='],
+    ['DHL','https://www.dhl.com/pl-pl/home/tracking.html?tracking-id='],
+    ['Poczta Polska','https://emonitoring.poczta-polska.pl/?numer='],
+    ['ORLEN Paczka','https://www.orlenpaczka.pl/sledz-paczke/?numer='],
+    ['GLS','https://gls-group.com/PL/pl/sledzenie-paczek?match=']
+  ];
+  function carrierLinks(shipments) {
+    const box=el('div','track-carriers');
+    shipments.filter(sh=>sh.trackingNumber).forEach(sh=>{
+      const number=String(sh.trackingNumber).trim(),list=el('div','carrier-list');
+      const copy=button(t('orderCopy'),async()=>{try{await navigator.clipboard.writeText(number);copy.textContent=t('orderCopied');}catch{}},'text-link');
+      CARRIERS.forEach(([name,url])=>{const a=el('a','carrier-link',name);a.href=url+encodeURIComponent(number);a.target='_blank';a.rel='noopener noreferrer';list.append(a);});
+      box.append(el('p','',t('carriersHint')),el('strong','order-number',number),copy,list);
+    });
+    return box;
+  }
   function trackView() {
     const box=el('div','track-box'); box.append(el('h1','page-title',t('trackTitle')),el('p','muted',t('trackIntro')));
     const form=el('form','track-form'); const order=el('input'); order.name='orderNumber'; order.required=true; order.maxLength=40; order.placeholder=t('trackOrderNumber'); order.setAttribute('aria-label',t('trackOrderNumber')); order.autocomplete='off';
@@ -196,7 +218,9 @@
         if(response.status===404){out.replaceChildren(el('p','track-error',t('trackNotFound')));return;} if(!response.ok)throw new Error('track');
         const data=await response.json(); const card=el('div','track-card'); card.append(el('h2','',data.orderNumber),el('p','track-status',t('trackStatus_'+data.status)||data.status));
         (data.shipments||[]).forEach(sh=>{const row=el('div','track-ship'); row.append(el('strong','',sh.carrier||t('trackCarrier'))); if(sh.trackingNumber)row.append(el('span','',t('trackNumber')+': '+sh.trackingNumber)); if(sh.trackingUrl){const a=el('a','text-link',t('trackOpen')); a.href=sh.trackingUrl; a.target='_blank'; a.rel='noopener noreferrer'; row.append(a);} card.append(row);});
-        if(!(data.shipments||[]).length)card.append(el('p','muted',t('trackNoShipment'))); out.replaceChildren(card);
+        if((data.shipments||[]).some(sh=>sh.trackingNumber))card.append(carrierLinks(data.shipments));
+        if(data.status==='delivered'){const done=el('div','track-delivered');done.append(el('strong','',t('deliveredTitle')),el('p','',t('deliveredBody')),instagramButton(t('deliveredButton')),el('p','muted',t('deliveredExpires')));card.append(done);}
+        else if(!(data.shipments||[]).length)card.append(el('p','muted',t('trackNoShipment'))); out.replaceChildren(card);
       }catch{out.replaceChildren(el('p','track-error',t('trackError')));}finally{go.disabled=false;}});
     // Link dos e-mails (?nr=...): preenche, consulta sozinho e tira o numero da barra de endereco.
     const preset=(query.get('nr')||'').trim().slice(0,40);
@@ -289,7 +313,7 @@
   function simplePage() {
     const section=el('section','section wrap message-page');
     if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
-    else if(page==='track') {section.append(trackView());}
+    else if(page==='track') {section.append(trackView());const help=el('div','track-box track-help');help.append(el('h2','',t('helpTitle')),el('p','muted',t('helpBody')),el('p','',t('supportHoursLabel')+': '+t('supportHoursValue')),instagramButton(t('helpButton')));section.append(help);}
     else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));}
     else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='success'){const box=el('div','mail-notice');box.setAttribute('role','status');box.append(el('strong','',t('successMailTitle')),el('p','',t('successMail')),el('p','mail-spam',t('successSpam')),el('p','',t('successTrack')),link('trackTitle','sledzenie.html','text-link'));const orderBox=successOrder();if(orderBox)section.append(orderBox);section.append(box);}if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep.html','primary'));main.append(section);

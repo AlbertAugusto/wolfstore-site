@@ -480,5 +480,13 @@
   "orderCopied": "Skopiowano",
   "orderLater": "Numer zamówienia znajdziesz w e-mailu z potwierdzeniem.",
   "cookieShort": "Używamy niezbędnych plików. Analityczne i marketingowe włączymy tylko za Twoją zgodą.",
+  "deliveredTitle": "Zamówienie dostarczone 🎉",
+  "deliveredBody": "Pokaż nam swoją nową parę! Dodaj zdjęcie na Instagramie i oznacz @wolfstore.pl.",
+  "deliveredButton": "Instagram @wolfstore.pl",
+  "deliveredExpires": "To zamówienie będzie widoczne tutaj przez 7 dni od dostawy.",
+  "carriersHint": "Twój numer przesyłki. Skopiuj go i wybierz przewoźnika:",
+  "helpTitle": "Masz pytania o zamówienie?",
+  "helpBody": "Napisz do nas na Instagramie i podaj numer zamówienia.",
+  "helpButton": "Napisz na Instagramie",
   "successMailTitle": "Potwierdzenie wysłaliśmy na Twój e-mail"
 }

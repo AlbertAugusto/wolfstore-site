@@ -480,5 +480,13 @@
   "orderCopied": "Copied",
   "orderLater": "You will find your order number in the confirmation email.",
   "cookieShort": "We use necessary storage. Analytics and marketing run only with your consent.",
+  "deliveredTitle": "Order delivered 🎉",
+  "deliveredBody": "Show us your new pair! Post a photo on Instagram and tag @wolfstore.pl.",
+  "deliveredButton": "Instagram @wolfstore.pl",
+  "deliveredExpires": "This order stays visible here for 7 days after delivery.",
+  "carriersHint": "Your tracking number. Copy it and choose your carrier:",
+  "helpTitle": "Questions about your order?",
+  "helpBody": "Message us on Instagram and include your order number.",
+  "helpButton": "Message us on Instagram",
   "successMailTitle": "We sent a confirmation to your email"
 }
