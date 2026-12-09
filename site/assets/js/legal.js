@@ -105,7 +105,7 @@
     const brand = link('','/'); brand.className = 'brand';
     const logo = node('img'); logo.src = `${root}assets/img/logo.png`; logo.alt = 'Wolf Store'; brand.append(logo);
     const nav = node('nav', undefined, 'legal-top-nav'); nav.setAttribute('aria-label', t('menu'));
-    nav.append(link(t('home'),'/'), link(t('shop'),'../sklep.html'));
+    nav.append(link(t('home'),'/'), link(t('shop'),'/sklep'));
     const languages = node('div', undefined, 'languages'); languages.setAttribute('role','group'); languages.setAttribute('aria-label',t('language'));
     ['pl','en'].forEach(code => {
       const button = node('button', code.toUpperCase()); button.type='button'; button.setAttribute('aria-pressed',String(language===code));
@@ -124,9 +124,9 @@
     if (page === 'odstapienie-od-umowy') main.append(form());
     const footer = document.querySelector('#footer');
     const links = [
-      ['terms','regulamin.html'],['privacy','polityka-prywatnosci.html'],['cookiesTitle','cookies.html'],
-      ['returnsLink','zwroty-i-reklamacje.html'],['deliveryPaymentTitle','dostawa-i-platnosc.html'],
-      ['contact','kontakt.html'],['withdrawalTitle','odstapienie-od-umowy.html']
+      ['terms','regulamin'],['privacy','polityka-prywatnosci'],['cookiesTitle','cookies'],
+      ['returnsLink','zwroty-i-reklamacje'],['deliveryPaymentTitle','dostawa-i-platnosc'],
+      ['contact','kontakt'],['withdrawalTitle','odstapienie-od-umowy']
     ];
     const footerNav = node('nav',undefined,'legal-footer-nav'); footerNav.setAttribute('aria-label',t('help'));
     footerNav.append(node('h2',t('help'),'small-title'));
