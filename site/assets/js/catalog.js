@@ -108,7 +108,8 @@ window.WolfCatalog = (() => {
     }
     function renderShop(main){const section=el('section','section wrap');section.append(el('p','eyebrow accent',t('collection')),el('h1','page-title',new URLSearchParams(location.search).get('top')==='1'?t('hotTitle'):t('shop')));const filter=filters(),count=el('p','muted');count.id='result-count';count.setAttribute('role','status');const results=el('div','product-grid');results.id='results';section.append(filter,count,link('reset','sklep','text-link'),results);main.append(section);filter.updateResults();}
     function renderProduct(main){
-      const slug=new URLSearchParams(location.search).get('p');const product=activeProducts().find(p=>p.slug===slug);
+      const slug=new URLSearchParams(location.search).get('p');const product=activeProducts().find(p=>p.slug===slug)||activeProducts().find(p=>p.id===slug);
+      if(product&&product.slug!==slug){try{history.replaceState(null,'','produkt?p='+encodeURIComponent(product.slug));}catch(e){}}
       const section=el('section','section wrap');section.append(link('shop','sklep','text-link'));main.append(section);
       if(!product){section.append(el('h1','page-title',t('notFound')));return;}
       const category=categoryFor(product),layout=el('div','product-layout'),gallery=el('div','product-gallery'),paths=imagePaths(product);
