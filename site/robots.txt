@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /koszyk
+Disallow: /platnosc
+Disallow: /sukces
+Disallow: /anulowano
+Disallow: /sledzenie
+
+Sitemap: https://wolfstore.shop/sitemap.xml

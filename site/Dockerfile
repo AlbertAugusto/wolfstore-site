@@ -5,7 +5,7 @@ ENV NGINX_ENVSUBST_FILTER="^(N8N_ORIGIN|DIRECTUS_IMAGE_ORIGIN)$"
 COPY nginx.conf /etc/nginx/templates/default.conf.template
 
 # Copy only public site content; deployment files stay outside the document root.
-COPY index.html sklep.html produkt.html sukces.html anulowano.html koszyk.html platnosc.html informacje.html sledzenie.html /usr/share/nginx/html/
+COPY index.html sklep.html produkt.html sukces.html anulowano.html koszyk.html platnosc.html informacje.html sledzenie.html robots.txt sitemap.xml /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 COPY config/ /usr/share/nginx/html/config/
 COPY data/ /usr/share/nginx/html/data/
