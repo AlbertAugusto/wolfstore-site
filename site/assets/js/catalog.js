@@ -112,6 +112,7 @@ window.WolfCatalog = (() => {
       if(product&&product.slug!==slug){try{history.replaceState(null,'','produkt?p='+encodeURIComponent(product.slug));}catch(e){}}
       const section=el('section','section wrap');section.append(link('shop','sklep','text-link'));main.append(section);
       if(!product){section.append(el('h1','page-title',t('notFound')));return;}
+      if(typeof wolfTrack==='function')wolfTrack(product.id,'view');
       const category=categoryFor(product),layout=el('div','product-layout'),gallery=el('div','product-gallery'),paths=imagePaths(product);
       const stage=el('div','gallery-stage'),picture=paths.length?img(paths[0],label(product.name),'detail-image'):placeholder();stage.append(picture);gallery.append(stage);
       const thumbnails=el('div','gallery-thumbs'),thumbButtons=[];let current=0;

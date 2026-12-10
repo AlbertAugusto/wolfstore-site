@@ -89,7 +89,7 @@ window.WolfCart = (() => {
     const key=identity(id,size,productNeedsGift(product)?gift:null),existing=items.find(item=>identity(item.id,item.size,item.gift)===key);
     if(existing){if(existing.qty>=LINE_LIMIT||items.reduce((sum,item)=>sum+item.qty,0)>=ITEM_LIMIT){setError(t('cartLimitError'));open();return false;}existing.qty++;}
     else {if(items.length>=ITEM_LIMIT||items.reduce((sum,item)=>sum+item.qty,0)>=ITEM_LIMIT){setError(t('cartLimitError'));open();return false;}items.push({id,size,gift:productNeedsGift(product)?gift:null,qty:1});}
-    setError('');persist();open();return true;
+    setError('');persist();open();if(typeof wolfTrack==='function')wolfTrack(id,'add_to_cart');return true;
   }
   function changeQuantity(index,value){const qty=Number(value);if(!Number.isInteger(qty)||qty<1||qty>LINE_LIMIT)return render();const others=items.reduce((sum,item,i)=>sum+(i===index?0:item.qty),0);items[index].qty=Math.min(qty,ITEM_LIMIT-others);persist();}
   function removeItem(index){items.splice(index,1);persist();}
