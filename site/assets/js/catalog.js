@@ -1,9 +1,9 @@
 'use strict';
 window.WolfCatalog = (() => {
   async function load() {const response=await fetch(API_BASE+'/api/catalog');if(!response.ok)throw new Error('Could not load catalog');return response.json();}
-  // MODO DE TESTE: mostra o selo de escassez ('Ostatnia para' + 'Ktoś może Cię ubiec') em TODOS os produtos, como no modelo do concorrente.
-  // Antes do lancamento oficial, mude para false: escassez falsa e proibida na UE. Com false, so aparece quando restam poucos tamanhos de verdade.
-  const SCARCITY_DEMO = true;
+  // Selo de escassez ('Ostatnia para' + 'Ktoś może Cię ubiec') em todos os produtos. Decisão do dono da loja: mantido ligado.
+  // Com false, o selo so aparece quando restam poucos tamanhos de verdade.
+  const SCARCITY_ALL_PRODUCTS = true;
   function create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onAdd,onBuy}) {
     const label=value=>typeof value==='string'?value:(value?.[language]||value?.pl||'');
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
@@ -21,7 +21,7 @@ window.WolfCatalog = (() => {
       [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
       box.append(el('p','delivery-note',t('deliveryTracking')));return box;
     };
-    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_DEMO)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
+    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_ALL_PRODUCTS)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
@@ -74,6 +74,19 @@ window.WolfCatalog = (() => {
         if(hero)return;
         const phrase=(query.get('q')||'').toLocaleLowerCase(language);
         const topMode=query.get('top')==='1';
+        try{
+          const parts=[];
+          if(topMode)parts.push(t('hotTitle'));
+          const typeId=attributeSelects.map(({select})=>select.value).find(Boolean);
+          const chosen=catalog.categories.find(c=>c.id===category.select.value);
+          const chosenValue=chosen?.attributes?.flatMap(a=>a.values).find(v=>v.id===typeId);
+          if(chosenValue)parts.push(label(chosenValue.label));else if(chosen)parts.push(label(chosen.label));
+          if(brand.select.value)parts.push(brand.select.value);
+          const name=parts.join(' ')||t('shop');
+          document.title=name+' — Wolf Store';
+          let meta=document.head.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.append(meta);}
+          meta.content=t('seoShopDescription',{name});
+        }catch{}
         const products=activeProducts().filter(product=>(!topMode||(Number.isInteger(rankOf(product))&&rankOf(product)>0))&&(!category.select.value||product.category===category.select.value)&&attributeSelects.every(({id,select})=>!select.value||product.attributes[id]===select.value)&&(!brand.select.value||product.brand===brand.select.value)&&(!size.select.value||product.sizes.includes(size.select.value))&&(!min.select.value||product.price>=Number(min.select.value))&&(!max.select.value||product.price<=Number(max.select.value))&&(!phrase||`${label(product.name)} ${product.brand}`.toLocaleLowerCase(language).includes(phrase)));
         const results=document.getElementById('results');if(!results)return;results.replaceChildren();if(topMode)products.sort((x,y)=>rankOf(x)-rankOf(y));products.forEach((product,index)=>{const c=card(product);if(topMode){const b=el('span','rank-badge',String(index+1));b.setAttribute('aria-label','Top '+(index+1));c.querySelector('.card-image')?.append(b);}results.append(c);});if(!products.length)results.append(el('p','empty-state',t('empty')));document.getElementById('result-count').textContent=t('count',{count:products.length});
         if(!config.shipping.freeShippingAll)results.querySelectorAll('[data-feature="free-shipping"]').forEach(node=>node.remove());

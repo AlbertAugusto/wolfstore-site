@@ -7,3 +7,4 @@ Disallow: /anulowano
 Disallow: /sledzenie
 
 Sitemap: https://wolfstore.shop/sitemap.xml
+Sitemap: https://api.wolfstore.shop/api/sitemap.xml
