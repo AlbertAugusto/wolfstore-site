@@ -59,7 +59,7 @@
   function logo() { const a = link('home','/','brand'); a.replaceChildren(img('assets/img/logo.png','Wolf Store')); return a; }
   function chrome() {
     document.documentElement.lang = language;
-    document.title = `${t(({home:'home',shop:'shop',product:'productDetails',success:'successTitle',cancel:'cancelTitle',legal:'help',cart:'cart',checkout:'checkout'})[page])} — Wolf Store`;
+    document.title = `${t(({home:'home',shop:'shop',product:'productDetails',success:'successTitle',cancel:'cancelTitle',legal:'help',cart:'cart',checkout:'checkout',track:'trackTitle'})[page]||'shop')} — Wolf Store`;
     document.querySelector('[data-i18n="skip"]').textContent = t('skip');
     const announcement = document.getElementById('announcement');
     announcement.replaceChildren(feature(el('span','',t('free')),'free-shipping'),feature(el('span','announcement-gift',t('giftBanner')),'gift'));
