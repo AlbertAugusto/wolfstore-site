@@ -97,11 +97,11 @@ window.WolfCart = (() => {
     if(!salesEnabled()){setError(t('salesUnavailable'));return;}
     if(items.some(item=>!canSellProduct(products.get(item.id)))){setError(t('exampleNotice'));return;}
     if(!items.length||checkoutButton.disabled)return;
-    checkoutButton.dataset.loading='true';checkoutButton.textContent=t('checkoutLoading');checkoutButton.disabled=true;setError('');
+    if(typeof wolfTrack==='function')items.forEach(item=>wolfTrack(item.id,'checkout_start'));checkoutButton.dataset.loading='true';checkoutButton.textContent=t('checkoutLoading');checkoutButton.disabled=true;setError('');
     try{
       if(config.api.checkoutUrl.includes('['))throw new Error('checkout-config');const endpoint=new URL(config.api.checkoutUrl);
       if(!['https:','http:'].includes(endpoint.protocol)||endpoint.hostname.includes('['))throw new Error('checkout-config');
-      const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(({id,size,qty,gift})=>({id,size,qty,gift})),locale:language,...(discountCode?{discountCode}:{})}),signal:AbortSignal.timeout(20000)});
+      const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(({id,size,qty,gift})=>({id,size,qty,gift})),locale:language,source:(typeof wolfSource==='function'?wolfSource():'direto'),...(discountCode?{discountCode}:{})}),signal:AbortSignal.timeout(20000)});
       if(!response.ok){let failure=null;try{failure=await response.json();}catch{}throw new Error(failure?.error==='invalid_code'?'invalid-code':'checkout-failed');}const data=await response.json();
       if(typeof data.url!=='string')throw new Error('checkout-failed');const target=new URL(data.url,endpoint);
       if(target.protocol!=='https:')throw new Error('checkout-failed');location.assign(target.href);
