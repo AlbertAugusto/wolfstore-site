@@ -1,7 +1,10 @@
 FROM nginx:alpine
 
 # The official entrypoint renders this template from the two allowed env vars.
-ENV NGINX_ENVSUBST_FILTER="^(N8N_ORIGIN|DIRECTUS_IMAGE_ORIGIN)$"
+ENV NGINX_ENVSUBST_FILTER="^(N8N_ORIGIN|DIRECTUS_IMAGE_ORIGIN|STORE_COUNTRY|API_BASE_URL)$"
+# Padrao = loja da Polonia (o servico atual nao precisa de variavel nova).
+ENV STORE_COUNTRY=PL
+ENV API_BASE_URL=""
 COPY nginx.conf /etc/nginx/templates/default.conf.template
 
 # Copy only public site content; deployment files stay outside the document root.

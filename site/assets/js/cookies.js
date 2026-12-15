@@ -3,7 +3,7 @@
 // Optional tracking is loaded only after the matching consent category is enabled.
 (() => {
   const storageKey = 'wolf.cookieConsent.v1';
-  const metaPixelId = '2337779186512631';
+  const metaPixelId = window.WolfStore.metaPixelId;
   // Google Analytics 4: preencha o ID (ex.: 'G-XXXXXXXXXX') para ativar. So carrega apos consentimento de analiticos.
   const ga4Id = '';
   let translator = key => `[${key}]`;
@@ -24,6 +24,7 @@
     const item=document.createElement(tag); if(className)item.className=className; if(text!==undefined)item.textContent=text; return item;
   };
   function loadMetaPixel() {
+    if (!metaPixelId) return;
     if (document.querySelector('[data-meta-pixel="wolf-store"]')) return;
     // The Meta script URL is requested only after marketing consent.
     const fbq=function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments);};

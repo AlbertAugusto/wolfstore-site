@@ -1,5 +1,5 @@
 'use strict';
-const API_BASE='https://n8n-wolfstore-api.sulcxk.easypanel.host';
+const API_BASE=window.WolfStore.apiBase;
 
 // Contador anonimo (so numeros agregados, sem cookie nem identificador): produto visto / adicionado ao carrinho.
 function wolfTrack(productId,event){

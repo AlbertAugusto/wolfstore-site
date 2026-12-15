@@ -2,7 +2,9 @@
 
 // Content is inserted as text, never parsed as HTML. Catalog images are local or https (the CSP decides which hosts load).
 (() => {
-  let config, catalog, shopCatalog, language = 'pl';
+  let config, catalog, shopCatalog, language = window.WolfStore.language;
+  const store = window.WolfStore;
+  const instagramUrl = () => config.brand.instagramUrl || store.instagramUrl;
   const main = document.querySelector('main');
   const page = document.body.dataset.page;
   const query = new URLSearchParams(location.search);
@@ -94,12 +96,13 @@
     ].forEach(([key,href])=>help.append(link(key,href)));
     const cookieSettings=button(t('cookieSettings'),()=>{},'text-link');
     cookieSettings.dataset.cookieSettings='true';help.append(cookieSettings);
-    const store=el('div'); store.append(el('h2','small-title',t('seller')),el('p','',config.brand.seller),el('p','',config.brand.address));
-    const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; store.append(mail);
-    store.append(el('p','muted',t('supportHoursLabel')+': '+t('supportHoursValue')));
-    const instagram=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl';
-    {const social=el('a','','Instagram @wolfstore.pl');social.href=instagram;social.target='_blank';social.rel='noopener';store.append(social);}
-    grid.append(identity,help,store); footer.append(grid,el('p','copyright wrap',t('copyright')));
+    const seller=el('div'); seller.append(el('h2','small-title',t('seller')),el('p','',config.brand.seller),el('p','',config.brand.address));
+    if(store.isBR&&config.brand.nip)seller.append(el('p','','CNPJ: '+config.brand.nip));
+    if(config.brand.email){const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; seller.append(mail);}
+    seller.append(el('p','muted',t('supportHoursLabel')+': '+t('supportHoursValue')));
+    const instagram=instagramUrl();
+    if(instagram){const handle=instagram.replace(/\/+$/,'').split('/').pop();const social=el('a','','Instagram @'+handle);social.href=instagram;social.target='_blank';social.rel='noopener';seller.append(social);}
+    grid.append(identity,help,seller); footer.append(grid,el('p','copyright wrap',t('copyright')));
   }
   function trust() {
     const strip=el('div','trust wrap');
@@ -132,6 +135,8 @@
   let reviewsCache=null;
   async function loadReviews() {
     if(reviewsCache) return reviewsCache;
+      // Os depoimentos do arquivo sao de clientes da Polonia; nao aparecem na loja BR.
+      if(!store.showTestimonials) return reviewsCache={items:[],preview:false};
     let file={}; try {file=await getJSON('data/testimonials.json');} catch(error) {console.warn('Depoimentos indisponíveis', error);}
     let items=file.testimonials||[],preview=false;
     // Versão de teste: "demo": true mostra textos de exemplo (marcados como EXEMPLO) enquanto não houver depoimentos reais.
@@ -162,7 +167,8 @@
   // Se estiver vazio, mostra todas as marcas do catálogo como texto. Não exibe quantidade de produtos.
   function instagramFloat() {
     document.querySelector('.ig-float')?.remove();
-    const a=el('a','ig-float'); a.href=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl'; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',t('instagramHelp'));
+    if(!instagramUrl())return;
+    const a=el('a','ig-float'); a.href=instagramUrl(); a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',t('instagramHelp'));
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','2'); svg.setAttribute('aria-hidden','true');
     const r=document.createElementNS(ns,'rect'); [['x','3'],['y','3'],['width','18'],['height','18'],['rx','5']].forEach(([k,v])=>r.setAttribute(k,v));
     const c=document.createElementNS(ns,'circle'); [['cx','12'],['cy','12'],['r','4']].forEach(([k,v])=>c.setAttribute(k,v));
@@ -188,23 +194,15 @@
     box.append(head,grid); return box;
   }
   function instagramButton(text) {
-    const a=el('a','primary',text);a.href=config.brand.instagramUrl||'https://www.instagram.com/wolfstore.pl';a.target='_blank';a.rel='noopener noreferrer';return a;
+    if(!instagramUrl())return document.createDocumentFragment();
+    const a=el('a','primary',text);a.href=instagramUrl();a.target='_blank';a.rel='noopener noreferrer';return a;
   }
-  // Paginas de rastreio das principais transportadoras da Polonia, ja com o numero quando o site delas permite.
-  const CARRIERS=[
-    ['InPost','https://inpost.pl/sledzenie-przesylek?number='],
-    ['DPD','https://tracktrace.dpd.com.pl/parcelDetails?p1='],
-    ['DHL','https://www.dhl.com/pl-pl/home/tracking.html?tracking-id='],
-    ['Poczta Polska','https://emonitoring.poczta-polska.pl/?numer='],
-    ['ORLEN Paczka','https://www.orlenpaczka.pl/sledz-paczke/?numer='],
-    ['GLS','https://gls-group.com/PL/pl/sledzenie-paczek?match=']
-  ];
   function carrierLinks(shipments) {
     const box=el('div','track-carriers');
     shipments.filter(sh=>sh.trackingNumber).forEach(sh=>{
       const number=String(sh.trackingNumber).trim(),list=el('div','carrier-list');
       const copy=button(t('orderCopy'),async()=>{try{await navigator.clipboard.writeText(number);copy.textContent=t('orderCopied');}catch{}},'text-link');
-      CARRIERS.forEach(([name,url])=>{const a=el('a','carrier-link',name);a.href=url+encodeURIComponent(number);a.target='_blank';a.rel='noopener noreferrer';list.append(a);});
+      store.carriers.forEach(([name,url])=>{const a=el('a','carrier-link',name);a.href=url+encodeURIComponent(number);a.target='_blank';a.rel='noopener noreferrer';list.append(a);});
       box.append(el('p','',t('carriersHint')),el('strong','order-number',number),copy,list);
     });
     return box;
@@ -273,7 +271,8 @@
   }
   function payLogos() {
     const list=el('ul','pay-logos'); list.setAttribute('aria-label',t('payments'));
-    [['blik','BLIK','png'],['visa','Visa','png'],['mastercard','Mastercard','png'],['p24','Przelewy24','png'],['applepay','Apple Pay','png'],['link','Link','png']].forEach(([file,name,ext])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.${ext}`,name,'pay-logo')); list.append(li);});
+    store.payLogos.forEach(([file,name])=>{const li=el('li'); li.append(img(`assets/img/pay/${file}.png`,name,'pay-logo')); list.append(li);});
+    store.payNames.forEach(name=>list.append(el('li','',name)));
     return list;
   }
   const NEW_ARRIVALS_LIMIT = 20; // máximo de produtos em "Novidades" (a API já manda os mais recentes primeiro)
@@ -321,12 +320,12 @@
   function render() {window.WolfCart.setLanguage(language,t);if(page==='home'){instagramFloat();emailPopup();}else document.querySelector('.ig-float')?.remove();shopCatalog=window.WolfCatalog.create({catalog,config,language,t,el,img,link,button,feature,formatCentimeters,sizesFor,localImage,onBuy:(id,size,gift)=>{if(window.WolfCart.add(id,size,gift))window.WolfCart.checkout();},onAdd:(id,size,gift)=>window.WolfCart.add(id,size,gift)});chrome();main.replaceChildren();if(page==='home')home();else if(page==='shop')shopCatalog.renderShop(main);else if(page==='product')shopCatalog.renderProduct(main);else simplePage();applyFeatures();document.body.dataset.ready='true';window.WolfCart.render();window.WolfCookies?.mount({t,language});}
   async function getJSON(path) {const response=await fetch(path);if(!response.ok)throw new Error(`Could not load ${path}`);return response.json();}
   // API config is the source of truth; the local file is only a safe fallback (salesEnabled=false).
-  async function loadConfig() {try {return await getJSON(`${API_BASE}/api/config`);} catch (error) {console.warn('API config unavailable, using local fallback', error);return getJSON('config/site.config.json');}}
+  async function loadConfig() {try {return await getJSON(`${API_BASE}/api/config`);} catch (error) {console.warn('API config unavailable, using local fallback', error);return getJSON(store.configFile);}}
   async function loadWords() {await window.WolfI18n.load(language, config);}
   async function start() {
     [config,catalog]=await Promise.all([loadConfig(),window.WolfCatalog.load()]);
     language=config.languages.includes(read('wolf.language'))?read('wolf.language'):config.defaultLanguage;
     await loadWords();window.WolfCart.init({config,catalog,language,t,el,localImage});if(page==='success')window.WolfCart.clear();render();
   }
-  start().catch(async error=>{console.error(error);try {await window.WolfI18n.load('pl',config || {languages:['pl'],shipping:{deliveryMaxDays:14}});} catch { /* Keep failure output safe if translations are unavailable. */ }main.replaceChildren(el('p','wrap section',t('loadError')));window.WolfCookies?.mount({t,language:'pl'});});
+  start().catch(async error=>{console.error(error);try {await window.WolfI18n.load(store.language,config || {languages:[store.language],shipping:{deliveryMaxDays:14}});} catch { /* Keep failure output safe if translations are unavailable. */ }main.replaceChildren(el('p','wrap section',t('loadError')));window.WolfCookies?.mount({t,language:store.language});});
 })();

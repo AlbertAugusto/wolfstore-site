@@ -107,7 +107,7 @@
     const nav = node('nav', undefined, 'legal-top-nav'); nav.setAttribute('aria-label', t('menu'));
     nav.append(link(t('home'),'/'), link(t('shop'),'/sklep'));
     const languages = node('div', undefined, 'languages'); languages.setAttribute('role','group'); languages.setAttribute('aria-label',t('language'));
-    ['pl','en'].forEach(code => {
+    window.WolfStore.languages.forEach(code => {
       const button = node('button', code.toUpperCase()); button.type='button'; button.setAttribute('aria-pressed',String(language===code));
       button.addEventListener('click', async () => {
         try { localStorage.setItem('wolf.language', code); } catch { /* Language choice is optional. */ }
@@ -137,7 +137,7 @@
     document.body.dataset.ready='true';
   }
   async function start() {
-    const response=await fetch(`${root}config/site.config.json`); if(!response.ok) throw new Error('Configuration unavailable'); config=await response.json();
+    const response=await fetch(`${root}${window.WolfStore.configFile}`); if(!response.ok) throw new Error('Configuration unavailable'); config=await response.json();
     language=config.languages.includes(readLanguage())?readLanguage():config.defaultLanguage;
     await window.WolfI18n.load(language,config,root); t=(key,values)=>window.WolfI18n.t(key,values); render(); window.WolfCookies?.mount({t,language});
   }

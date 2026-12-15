@@ -13,10 +13,13 @@ window.WolfCatalog = (() => {
     const adminTag=product=>{const tag=el('button','admin-id',`${product.id} · ${product.images.length} foto(s)`);tag.type='button';tag.title='Copiar ID';tag.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();try{await navigator.clipboard.writeText(product.id);tag.textContent='ID copiado ✓';}catch{}});return tag;};
 
     const deliveryBox=()=>{
-      const box=el('div','delivery-box');const locale=language==='en'?'en-GB':'pl-PL';
+      const box=el('div','delivery-box');const locale=window.WolfStore.dateLocale(language);
       const fmt=date=>date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
       const today=new Date();const ship=new Date(today);ship.setDate(ship.getDate()+1);while([0,6].includes(ship.getDay()))ship.setDate(ship.getDate()+1);
-      const latest=new Date(today);latest.setDate(latest.getDate()+Number(config.shipping.deliveryMaxDays||14));
+      const latest=new Date(today),days=Number(config.shipping.deliveryMaxDays||14);
+      // BR: o prazo e contado em dias uteis (feriados nao sao considerados).
+      if(window.WolfStore.businessDays){for(let left=days;left>0;){latest.setDate(latest.getDate()+1);if(![0,6].includes(latest.getDay()))left--;}}
+      else latest.setDate(latest.getDate()+days);
       const head=el('div','delivery-head');head.append(el('span','delivery-title',t('deliveryBoxTitle')),el('span','delivery-pill',t('deliveryBoxFree')));box.append(head);
       [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
       box.append(el('p','delivery-note',t('deliveryTracking')));return box;
@@ -173,7 +176,7 @@ window.WolfCatalog = (() => {
       const wa=el('a','text-link share-btn',t('shareWhatsapp'));wa.href='https://wa.me/?text='+encodeURIComponent(shareTitle+' '+shareUrl);wa.target='_blank';wa.rel='noopener';
       shareRow.append(shareBtn,wa);copy.append(shareRow);
       try{document.title=shareTitle+' | Wolf Store';const setMeta=(attr,key,val)=>{let m=document.head.querySelector(`meta[${attr}="${key}"]`);if(!m){m=document.createElement('meta');m.setAttribute(attr,key);document.head.append(m);}m.content=val;};const desc=shareTitle+' — '+t('delivery');setMeta('name','description',desc);setMeta('property','og:title',shareTitle);setMeta('property','og:description',desc);setMeta('property','og:type','product');const first=imagePaths(product)[0];if(first)setMeta('property','og:image',first);
-      const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:shareTitle,brand:{'@type':'Brand',name:product.brand},image:imagePaths(product),offers:{'@type':'Offer',priceCurrency:'PLN',price:String(product.price),availability:'https://schema.org/InStock',url:shareUrl}});document.head.append(ld);}catch{}
+      const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:shareTitle,brand:{'@type':'Brand',name:product.brand},image:imagePaths(product),offers:{'@type':'Offer',priceCurrency:product.currency,price:String(product.price),availability:'https://schema.org/InStock',url:shareUrl}});document.head.append(ld);}catch{}
       layout.append(gallery,copy);section.append(layout);
       const related=activeProducts().filter(p=>p.id!==product.id&&p.category===product.category).sort((a,b)=>(b.brand===product.brand)-(a.brand===product.brand)).slice(0,8);
       if(related.length){const rel=el('section','related');rel.append(el('h2','',t('relatedTitle')));const track=el('div','product-track');related.forEach(p=>track.append(card(p)));rel.append(track);section.append(rel);}
