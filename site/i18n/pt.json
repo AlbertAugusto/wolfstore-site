@@ -146,9 +146,9 @@
     "prepare": "Preparar e-mail",
     "note": "O botão abre seu programa de e-mail com a mensagem pronta. O pedido só é enviado quando você enviar o e-mail. Se preferir, escreva você mesmo para o e-mail do vendedor."
   },
-  "hotKicker": "SELEÇÃO DA SEMANA",
+  "hotKicker": "SUCESSO DA SEMANA",
   "hotTitle": "Top 10 destaques",
-  "hotSubtitle": "10 pares que escolhemos para você.",
+  "hotSubtitle": "10 pares que estão saindo mais rápido agora.",
   "prevPhoto": "Foto anterior",
   "nextPhoto": "Próxima foto",
   "secureStripe": "Pagamento seguro pela Stripe",
@@ -195,10 +195,10 @@
   "deliveryUntil": "até {{date}}",
   "deliveryTracking": "Enviamos o código de rastreio por e-mail. O prazo não considera feriados nem retenção na alfândega.",
   "lastSize": "Último tamanho",
-  "lastSizeLine": "",
+  "lastSizeLine": "Alguém pode comprar antes de você.",
   "fewSizes": "Restam {{count}} tamanhos",
-  "fewSizesLine": "",
-  "lastPair": "",
+  "fewSizesLine": "Restam poucos tamanhos.",
+  "lastPair": "Último par",
   "trackTitle": "Rastrear pedido",
   "trackIntro": "Informe o número do pedido que está na confirmação.",
   "trackOrderNumber": "Número do pedido (WS-…)",
@@ -241,10 +241,10 @@
   "orderCopied": "Copiado",
   "orderLater": "O número do pedido está no e-mail de confirmação.",
   "cookieShort": "Usamos o armazenamento necessário para o site funcionar. Análise e marketing só com a sua permissão.",
-  "deliveredTitle": "Pedido entregue",
-  "deliveredBody": "",
+  "deliveredTitle": "Pedido entregue 🎉",
+  "deliveredBody": "Um presente nosso: cupom de -10% na próxima compra. Publique um Story com as chuteiras no Instagram, marque a nossa loja e mande uma mensagem direta (DM). Confirmamos e enviamos o código.",
   "deliveredButton": "Instagram",
-  "deliveredExpires": "",
+  "deliveredExpires": "Cupom válido por 12 meses, um código por cliente, não acumula com outras promoções. Este pedido fica visível aqui por 7 dias após a entrega.",
   "carriersHint": "Seu código de rastreio. Copie e consulte nos Correios:",
   "helpTitle": "Dúvidas sobre o pedido?",
   "helpBody": "Escreva para o nosso e-mail e informe o número do pedido.",
@@ -317,7 +317,7 @@
         {
           "heading": "2. Dados e finalidades",
           "paragraphs": [
-            "Para o pedido: nome, endereço, e-mail, telefone, itens comprados e brinde. Usamos para processar o pagamento, entregar, atender, resolver reclamações e cumprir obrigações legais (execução do contrato e obrigação legal).",
+            "Para o pedido: nome, endereço, e-mail, telefone, CPF (exigido para a entrada da encomenda no Brasil), itens comprados e brinde. Usamos para processar o pagamento, entregar, atender, resolver reclamações e cumprir obrigações legais (execução do contrato e obrigação legal).",
             "Para o cupom: seu e-mail, com o seu consentimento. Também contamos visitas e origem do acesso de forma agregada."
           ]
         },

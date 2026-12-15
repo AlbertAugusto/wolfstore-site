@@ -218,7 +218,7 @@
         const data=await response.json(); const card=el('div','track-card'); card.append(el('h2','',data.orderNumber),el('p','track-status',t('trackStatus_'+data.status)||data.status));
         (data.shipments||[]).forEach(sh=>{const row=el('div','track-ship'); row.append(el('strong','',sh.carrier||t('trackCarrier'))); if(sh.trackingNumber)row.append(el('span','',t('trackNumber')+': '+sh.trackingNumber)); if(sh.trackingUrl){const a=el('a','text-link',t('trackOpen')); a.href=sh.trackingUrl; a.target='_blank'; a.rel='noopener noreferrer'; row.append(a);} card.append(row);});
         if((data.shipments||[]).some(sh=>sh.trackingNumber))card.append(carrierLinks(data.shipments));
-        if(data.status==='delivered'&&!store.isBR){const done=el('div','track-delivered');done.append(el('strong','',t('deliveredTitle')),el('p','',t('deliveredBody')),instagramButton(t('deliveredButton')),el('p','muted',t('deliveredExpires')));card.append(done);}
+        if(data.status==='delivered'&&(!store.isBR||instagramUrl())){const done=el('div','track-delivered');done.append(el('strong','',t('deliveredTitle')),el('p','',t('deliveredBody')),instagramButton(t('deliveredButton')),el('p','muted',t('deliveredExpires')));card.append(done);}
         else if(!(data.shipments||[]).length)card.append(el('p','muted',t('trackNoShipment'))); out.replaceChildren(card);
       }catch{out.replaceChildren(el('p','track-error',t('trackError')));}finally{go.disabled=false;}});
     // Link dos e-mails (?nr=...): preenche, consulta sozinho e tira o numero da barra de endereco.

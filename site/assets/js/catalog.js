@@ -24,7 +24,7 @@ window.WolfCatalog = (() => {
       [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
       box.append(el('p','delivery-note',t('deliveryTracking')));return box;
     };
-    const scarcityFor=product=>{if(window.WolfStore.isBR)return null;const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_ALL_PRODUCTS)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
+    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_ALL_PRODUCTS)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
