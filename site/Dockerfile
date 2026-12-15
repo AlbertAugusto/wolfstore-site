@@ -15,5 +15,8 @@ COPY data/ /usr/share/nginx/html/data/
 COPY i18n/ /usr/share/nginx/html/i18n/
 COPY prawo/ /usr/share/nginx/html/prawo/
 
+COPY docker-entrypoint.d/40-loja-br.sh /docker-entrypoint.d/40-loja-br.sh
+RUN chmod +x /docker-entrypoint.d/40-loja-br.sh
+
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -qO /dev/null http://127.0.0.1/ || exit 1

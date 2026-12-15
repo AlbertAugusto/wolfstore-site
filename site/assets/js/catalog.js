@@ -24,7 +24,7 @@ window.WolfCatalog = (() => {
       [['ordered',t('deliveryOrdered'),t('today')],['shipped',t('deliveryShipped'),fmt(ship)],['arrives',t('deliveryArrives'),t('deliveryUntil',{date:fmt(latest)})]].forEach(([kind,name,value])=>{const row=el('div','delivery-row delivery-'+kind);row.append(el('span','delivery-dot'),el('span','delivery-name',name),el('strong','delivery-value',value));box.append(row);});
       box.append(el('p','delivery-note',t('deliveryTracking')));return box;
     };
-    const scarcityFor=product=>{const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_ALL_PRODUCTS)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
+    const scarcityFor=product=>{if(window.WolfStore.isBR)return null;const n=product.sizes.length;if(n===1)return{pill:t('lastSize'),line:t('lastSizeLine')};if(n>1&&n<=3)return{pill:t('fewSizes',{count:n}),line:t('fewSizesLine')};if(SCARCITY_ALL_PRODUCTS)return{pill:t('lastPair'),line:t('lastSizeLine')};return null;};
     const rankOf=product=>Number(product.featuredPosition ?? product.featured_position ?? product.destaque);
     const categoryFor=product=>catalog.categories.find(category=>category.id===product.category);
     const imagePaths=product=>product.images.map(localImage).filter(Boolean).slice(0,7);
@@ -147,7 +147,7 @@ window.WolfCatalog = (() => {
       gallery.append(thumbnails);
       const copy=el('div','product-info');copy.append(el('p','eyebrow accent',product.brand),el('h1','page-title',label(product.name)),el('p','price',price(product)),feature(el('p','free-tag',t('freeShort')),'free-shipping'));
       if(product.example)copy.append(el('p','muted',t('exampleNotice')));
-      const field=selectField(t('size'),'product-size',product.sizes.map(eu=>{const row=sizesFor(category).find(s=>s.eu===eu);return {id:eu,label:row?`${eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`:eu};}));field.select.options[0].textContent=t('chooseSize');copy.append(field.field);
+      const field=selectField(t('size'),'product-size',product.sizes.map(eu=>{const row=sizesFor(category).find(s=>s.eu===eu);return {id:eu,label:row?`${eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`:eu};}));field.select.options[0].textContent=t('chooseSize');copy.append(field.field);if(window.WolfStore.isBR)copy.append(el('p','muted',t('sizeNoteBR')),el('p','muted',t('importNotice')));
       if(product.gift||category.gift){const gifts=feature(el('fieldset','gift-picker'),'gift');gifts.append(el('legend','',t('giftTitle')));const choices=el('div','gift-options');config.gifts.options.filter(option=>option.active).forEach(option=>{const label=el('label','gift-option'),radio=el('input');radio.type='radio';radio.name='gift';radio.value=option.id;radio.required=config.gifts.required;const giftSrc=localImage(option.image||option.photoUrl||option.photo_url||option.photo);label.append(radio,giftSrc?img(giftSrc,t(option.labelKey||option.id)):placeholder('giftPhoto'),el('strong','',t(option.labelKey||option.id)),el('span','gift-subtitle',t('giftSubtitle')));choices.append(label);});gifts.append(choices,el('p','muted',t('giftNote')));if(config.gifts.required)gifts.append(el('p','gift-required',t('giftRequired')));copy.append(gifts);}
       const pick=()=>[product.id,field.select.value,copy.querySelector('input[name="gift"]:checked')?.value||null];
       const remind=el('p','pick-warning','');remind.setAttribute('role','alert');remind.hidden=true;

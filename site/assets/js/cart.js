@@ -42,6 +42,7 @@ window.WolfCart = (() => {
     linesNode=el('div','cart-lines');const summary=el('div','cart-summary');
     summary.append(el('p','cart-subtotal-label',t('subtotal')));subtotalNode=el('strong','cart-subtotal');summary.append(subtotalNode);
     summary.append(feature(el('p','cart-free-shipping',t('free')),'free-shipping'));
+    if(window.WolfStore.isBR)summary.append(el('p','muted',t('importNotice')));
     errorNode=el('p','cart-error');errorNode.setAttribute('role','alert');summary.append(errorNode);
     const codeBox=el('details','cart-code');codeBox.append(el('summary','',t('discountHave')));discountInput=el('input');discountInput.type='text';discountInput.maxLength=40;discountInput.autocomplete='off';discountInput.placeholder=t('discountPlaceholder');discountInput.setAttribute('aria-label',t('discountPlaceholder'));try{discountCode=sessionStorage.getItem('wolf.discount')||'';}catch{}discountInput.value=discountCode;if(discountCode)codeBox.open=true;discountInput.addEventListener('input',()=>{discountCode=discountInput.value.trim();try{sessionStorage.setItem('wolf.discount',discountCode);}catch{}});codeBox.append(discountInput,el('p','cart-code-note muted',t('discountNote')));summary.append(codeBox);
     checkoutButton=el('button','primary wide',t('checkout'));checkoutButton.type='button';checkoutButton.addEventListener('click',checkout);summary.append(checkoutButton);

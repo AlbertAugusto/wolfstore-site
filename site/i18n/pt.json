@@ -1,0 +1,472 @@
+{
+  "skip": "Ir para o conteúdo",
+  "home": "Início",
+  "menu": "Categorias",
+  "search": "Buscar produtos",
+  "searchPlaceholder": "O que você procura?",
+  "cart": "Carrinho",
+  "close": "Fechar",
+  "language": "Idioma",
+  "shop": "Loja",
+  "all": "Todos os produtos",
+  "allTypes": "Todos os tipos",
+  "allSizes": "Todos os tamanhos",
+  "free": "Frete grátis em todos os produtos",
+  "freeShort": "Frete grátis",
+  "giftBanner": "Brinde em cada par: mochila ou meias",
+  "giftTrust": "Brinde em cada par",
+  "delivery": "Entrega em até {{delivery_days}} dias úteis",
+  "returns": "7 dias para desistir da compra",
+  "payments": "Pagamento pela Stripe",
+  "paymentPending": "[Meios de pagamento a confirmar]",
+  "inpost": "Entrega pelos Correios",
+  "eyebrow": "SEU RITMO. SEU CAMPO.",
+  "heroTitle": "O JOGO COMEÇA\nCOM VOCÊ.",
+  "heroBody": "Escolha o piso e o tamanho. Encontre seu próximo par.",
+  "type": "Onde você joga?",
+  "size": "Seu tamanho (EU)",
+  "find": "Encontrar meu par",
+  "explore": "Ver a coleção",
+  "scroll": "Mais opções. Um só jogo.",
+  "pitchLabel": "Wolf Store — escolha seu campo",
+  "collection": "COLEÇÃO WOLF STORE",
+  "new": "Novidades",
+  "viewAll": "Ver tudo",
+  "previous": "Produtos anteriores",
+  "next": "Próximos produtos",
+  "preview": "[Prévia — catálogo em preparação]",
+  "photo": "[Foto do produto]",
+  "productName": "[Nome do produto]",
+  "price": "[Preço a preencher]",
+  "empty": "Nenhum produto para os filtros escolhidos.",
+  "count": "Resultados: {count}",
+  "reset": "Limpar filtros",
+  "sizePending": "[cm a confirmar]",
+  "faq": "Bom saber",
+  "faqDeliveryQ": "Quanto custa o frete e quanto tempo leva?",
+  "faqDeliveryA": "O frete é grátis. O prazo é de até {{delivery_days}} dias úteis. O produto vem do exterior e pode haver cobrança de impostos na chegada.",
+  "faqGiftQ": "Qual brinde posso escolher?",
+  "faqGiftA": "Nos produtos participantes você escolhe mochila ou meias ProSox. Modelo e cor dependem do tipo de produto e não são escolhidos à parte.",
+  "faqSizeQ": "Como escolher o tamanho?",
+  "faqSizeA": "A numeração é europeia (EU), diferente da brasileira. Meça seu pé e compare os centímetros na tabela do produto.",
+  "faqReturnsQ": "Posso devolver o pedido?",
+  "faqReturnsA": "Sim. Você pode desistir da compra em até 7 dias após o recebimento. Fale com a gente por e-mail. O brinde volta junto com o produto.",
+  "help": "Ajuda e informações",
+  "terms": "Termos de compra",
+  "privacy": "Política de privacidade",
+  "returnsLink": "Trocas e devoluções",
+  "contact": "Contato",
+  "seller": "Vendedor",
+  "copyright": "Wolf Store. Todos os direitos reservados.",
+  "productDetails": "Detalhes do produto",
+  "description": "[Descrição do produto a preencher]",
+  "chooseSize": "Escolha o tamanho (EU)",
+  "giftTitle": "Escolha seu brinde",
+  "giftSubtitle": "Grátis, à sua escolha",
+  "giftPhoto": "[Foto do brinde]",
+  "giftNote": "Modelo e cor são definidos pelo tipo de produto.",
+  "giftRequired": "Escolha o brinde antes de adicionar ao carrinho.",
+  "plecak": "Mochila",
+  "skarpety": "Meias ProSox",
+  "add": "Adicionar ao carrinho",
+  "previewNote": "[Prévia do produto — venda ainda não disponível]",
+  "salesUnavailable": "A loja está em modo de prévia. As vendas ainda não estão disponíveis.",
+  "sizeGuide": "Tabela de tamanhos",
+  "eu": "EU",
+  "cm": "Comprimento da palmilha (cm)",
+  "cartEmpty": "Seu carrinho está vazio.",
+  "cartPending": "[Carrinho e pedidos em preparação]",
+  "successTitle": "Obrigado pelo seu pedido.",
+  "successBody": "Com o pagamento confirmado, seu pedido entra em preparação. No boleto, a confirmação pode levar alguns dias úteis. Dúvidas? Fale com a gente.",
+  "cancelTitle": "Pagamento interrompido.",
+  "cancelBody": "Você pode voltar à loja e continuar navegando.",
+  "back": "Voltar à loja",
+  "loadError": "Não foi possível carregar a loja. Atualize a página.",
+  "korki": "Chuteiras de trava",
+  "halowki": "Chuteiras de futsal",
+  "turfy": "Chuteiras society",
+  "football": "Chuteiras",
+  "natural": "Campo — grama natural",
+  "indoor": "Futsal — quadra",
+  "turf": "Society — grama sintética",
+  "fit": "DO SEU JEITO",
+  "noProduct": "[Produto não publicado]",
+  "checkout": "Pagamento",
+  "checkoutPending": "[O checkout será liberado após configurar os pagamentos]",
+  "faqLabel": "PERGUNTAS",
+  "cmUnit": "cm",
+  "supportHoursLabel": "Atendimento",
+  "category": "Categoria",
+  "brandFilter": "Marca",
+  "minPrice": "Preço a partir de",
+  "maxPrice": "Preço até",
+  "any": "Todos",
+  "notFound": "Produto não encontrado.",
+  "exampleNotice": "[Produto e preço de exemplo — não está à venda]",
+  "galleryPhoto": "Foto {{number}}",
+  "subtotal": "Subtotal",
+  "quantity": "Quantidade",
+  "remove": "Remover",
+  "giftPrefix": "Brinde",
+  "chooseGift": "Escolha o brinde",
+  "selectSizeError": "Escolha o tamanho.",
+  "selectGiftError": "Escolha um brinde disponível.",
+  "cartLimitError": "No máximo 5 unidades por item e 20 no carrinho.",
+  "checkoutLoading": "Indo para o pagamento…",
+  "checkoutError": "Não foi possível iniciar o pagamento. Tente de novo.",
+  "checkoutTimeout": "O pagamento demorou demais para responder. Tente de novo.",
+  "checkoutConfigError": "O pagamento ainda não está configurado.",
+  "cookiesTitle": "Cookies e privacidade",
+  "deliveryPaymentTitle": "Entrega e pagamento",
+  "withdrawalTitle": "Direito de arrependimento",
+  "legalSeller": "Dados do vendedor",
+  "legalLoadError": "Não foi possível carregar o documento. Tente de novo.",
+  "cookieSettings": "Configurar cookies",
+  "cookieTitle": "Sua privacidade",
+  "cookieSettingsTitle": "Escolha as categorias de cookies",
+  "cookieDescription": "O armazenamento necessário mantém as funções básicas. Análise e marketing são opcionais e ficam desligados até você aceitar.",
+  "cookieRequired": "Sempre ativo",
+  "cookieAccept": "Aceitar todos",
+  "cookieReject": "Só os necessários",
+  "cookieSave": "Salvar escolha",
+  "cookieCategory": {
+    "necessary": "Necessários — lembrar suas escolhas e fazer o site funcionar",
+    "analytics": "Análise — medir o uso do site",
+    "marketing": "Marketing — medir anúncios"
+  },
+  "withdrawalForm": {
+    "name": "Nome completo",
+    "address": "Endereço",
+    "email": "E-mail usado no pedido",
+    "orderNumber": "Número do pedido",
+    "productName": "Produto que deseja devolver",
+    "receivedDate": "Data do recebimento (opcional)",
+    "declarationDate": "Data do pedido de desistência",
+    "confirm": "Declaro que desisto da compra do produto indicado.",
+    "prepare": "Preparar e-mail",
+    "note": "O botão abre seu programa de e-mail com a mensagem pronta. O pedido só é enviado quando você enviar o e-mail. Se preferir, escreva você mesmo para o e-mail do vendedor."
+  },
+  "hotKicker": "SELEÇÃO DA SEMANA",
+  "hotTitle": "Top 10 destaques",
+  "hotSubtitle": "10 pares que escolhemos para você.",
+  "prevPhoto": "Foto anterior",
+  "nextPhoto": "Próxima foto",
+  "secureStripe": "Pagamento seguro pela Stripe",
+  "reviewsKicker": "AVALIAÇÕES",
+  "reviewsTitle": "O que dizem nossos clientes",
+  "reviewsPreview": "Versão de teste: avaliações de exemplo, serão trocadas pelas reais.",
+  "exampleBadge": "EXEMPLO",
+  "starsLabel": "{{stars}} de 5 estrelas",
+  "brandsKicker": "COMPRE POR MARCA",
+  "brandsTitle": "Nossas marcas",
+  "supportHoursValue": "",
+  "finderKicker": "ENCONTRE SUA CHUTEIRA",
+  "finderTitle": "Não sabe por onde começar?",
+  "finderBody": "Busque um modelo ou escolha uma categoria.",
+  "finderAll": "Ver todos os produtos",
+  "assureDelivery": "Frete grátis — em até {{days}} dias úteis",
+  "assureReturns": "7 dias para desistir da compra",
+  "assureGift": "Brinde em cada produto",
+  "findSize": "Qual tamanho escolher?",
+  "measureTitle": "Como medir o pé",
+  "measureStep1": "Apoie o pé em uma folha de papel, com o calcanhar encostado na parede.",
+  "measureStep2": "Marque o dedo mais comprido e meça a distância até a parede com uma régua (em cm).",
+  "measureStep3": "Compare com a tabela abaixo. Se ficar entre dois tamanhos, escolha o maior.",
+  "relatedTitle": "Veja também",
+  "instagramHelp": "Dúvidas? Fale com a gente no Instagram",
+  "sizeTilesKicker": "SEU NÚMERO",
+  "sizeTilesTitle": "Escolha seu tamanho (EU)",
+  "sizeTilesBody": "Mostramos só as chuteiras no seu número. A numeração é europeia: confira os centímetros.",
+  "share": "Compartilhar",
+  "linkCopied": "Link copiado",
+  "shareWhatsapp": "Enviar no WhatsApp",
+  "quickKicker": "OLHADA RÁPIDA",
+  "quickTitle": "Todas as chuteiras em miniatura",
+  "hashSize": "#tamanho{{size}}",
+  "continueShopping": "Continuar comprando",
+  "cartKeepNote": "Fechar o carrinho não apaga os produtos: eles ficam até você remover.",
+  "buyNow": "Comprar agora",
+  "today": "Hoje",
+  "deliveryBoxTitle": "ENTREGA",
+  "deliveryBoxFree": "Grátis",
+  "deliveryOrdered": "Pedido",
+  "deliveryShipped": "Envio pelo fornecedor",
+  "deliveryArrives": "Entrega",
+  "deliveryUntil": "até {{date}}",
+  "deliveryTracking": "Enviamos o código de rastreio por e-mail. O prazo não considera feriados nem retenção na alfândega.",
+  "lastSize": "Último tamanho",
+  "lastSizeLine": "",
+  "fewSizes": "Restam {{count}} tamanhos",
+  "fewSizesLine": "",
+  "lastPair": "",
+  "trackTitle": "Rastrear pedido",
+  "trackIntro": "Informe o número do pedido que está na confirmação.",
+  "trackOrderNumber": "Número do pedido (WS-…)",
+  "trackEmail": "E-mail",
+  "trackSubmit": "Consultar",
+  "trackLoading": "Consultando…",
+  "trackNotFound": "Pedido não encontrado. Confira o número.",
+  "trackError": "Algo deu errado. Tente de novo em instantes.",
+  "trackCarrier": "Envio",
+  "trackNumber": "Código de rastreio",
+  "trackOpen": "Rastrear envio",
+  "trackNoShipment": "O pedido ainda não foi enviado. Acompanhe por esta página.",
+  "trackStatus_awaiting_purchase": "Pedido recebido",
+  "trackStatus_purchased": "Pedido confirmado – preparando o envio",
+  "trackStatus_processing": "Pedido confirmado – preparando o envio",
+  "trackStatus_shipped": "Pedido enviado",
+  "trackStatus_delivered": "Pedido entregue",
+  "trackStatus_cancelled": "Pedido cancelado",
+  "trackStatus_needs_attention": "Pedido em andamento",
+  "discountHave": "Tem um cupom?",
+  "discountPlaceholder": "Digite o cupom",
+  "discountNote": "O desconto aparece na página de pagamento.",
+  "discountInvalid": "Cupom inválido ou vencido.",
+  "promoKicker": "−10% NA PRIMEIRA COMPRA",
+  "promoTitle": "Ganhe um cupom",
+  "promoBody": "Cadastre-se e enviamos um cupom de 10%.",
+  "promoConsent": "Aceito receber o cupom por e-mail.",
+  "promoSubmit": "Quero meu cupom",
+  "promoDone": "Pronto! O cupom está no seu e-mail.",
+  "promoError": "Não foi possível cadastrar. Tente de novo.",
+  "pickSizeFirst": "Escolha o tamanho para continuar.",
+  "pickGiftFirst": "Escolha o brinde para continuar.",
+  "successMail": "O e-mail traz o número do pedido e os detalhes.",
+  "successSpam": "Não achou o e-mail? Veja as pastas de spam e promoções.",
+  "successTrack": "Consulte o pedido quando quiser informando o número.",
+  "orderLoading": "Buscando o número do pedido…",
+  "orderNumberLabel": "Número do seu pedido",
+  "orderSave": "Guarde este número para acompanhar o pedido.",
+  "orderCopy": "Copiar número",
+  "orderCopied": "Copiado",
+  "orderLater": "O número do pedido está no e-mail de confirmação.",
+  "cookieShort": "Usamos o armazenamento necessário para o site funcionar. Análise e marketing só com a sua permissão.",
+  "deliveredTitle": "Pedido entregue",
+  "deliveredBody": "",
+  "deliveredButton": "Instagram",
+  "deliveredExpires": "",
+  "carriersHint": "Seu código de rastreio. Copie e consulte nos Correios:",
+  "helpTitle": "Dúvidas sobre o pedido?",
+  "helpBody": "Escreva para o nosso e-mail e informe o número do pedido.",
+  "helpButton": "Falar no Instagram",
+  "seoShopDescription": "{{name}} na Wolf Store: frete grátis e brinde em cada produto.",
+  "successMailTitle": "Enviamos a confirmação para o seu e-mail",
+  "importNotice": "Produto enviado do exterior: impostos de importação, ICMS e taxa postal podem ser cobrados na chegada e não estão incluídos no preço.",
+  "sizeNoteBR": "Numeração europeia (EU), diferente da brasileira. Confira os centímetros antes de comprar.",
+  "legalPages": {
+    "regulamin": {
+      "title": "Termos de compra",
+      "intro": "Regras para comprar na loja Wolf Store.",
+      "sections": [
+        {
+          "heading": "1. Vendedor",
+          "paragraphs": [
+            "O vendedor é {{seller}}, CNPJ {{cnpj}}, endereço {{address}}, e-mail {{email}}.",
+            "Atendimento: {{hours}}."
+          ]
+        },
+        {
+          "heading": "2. Pedido",
+          "paragraphs": [
+            "Você escolhe o produto, o tamanho (numeração europeia), a quantidade e o brinde, quando houver, e segue para o pagamento. O pedido é confirmado após a aprovação do pagamento e a confirmação é enviada por e-mail."
+          ]
+        },
+        {
+          "heading": "3. Preço e pagamento",
+          "paragraphs": [
+            "Os preços são em reais (R$). O pagamento é feito pela Stripe, com os meios exibidos na tela de pagamento (como cartão, Pix e boleto). No boleto, o pedido só segue depois da compensação."
+          ]
+        },
+        {
+          "heading": "4. Entrega e tributos",
+          "paragraphs": [
+            "O frete é grátis e o prazo é de até {{delivery_days}} dias úteis após a confirmação do pagamento.",
+            "O produto é enviado do exterior. Imposto de importação, ICMS e taxa postal podem ser cobrados na chegada, por conta do comprador, e não estão incluídos no preço. Os valores dependem do valor da compra, do estado de destino e das regras em vigor na data."
+          ]
+        },
+        {
+          "heading": "5. Brinde",
+          "paragraphs": [
+            "Cada produto participante dá direito a um brinde: mochila ou meias ProSox. Modelo e cor dependem do tipo de produto. Em caso de devolução, o brinde volta junto."
+          ]
+        },
+        {
+          "heading": "6. Arrependimento, defeitos e trocas",
+          "paragraphs": [
+            "Você pode desistir da compra em até 7 dias após o recebimento. Os defeitos seguem a garantia legal do Código de Defesa do Consumidor. Veja as páginas Direito de arrependimento e Trocas e devoluções."
+          ]
+        },
+        {
+          "heading": "7. Lei aplicável",
+          "paragraphs": [
+            "Aplica-se a lei brasileira, em especial o Código de Defesa do Consumidor (Lei 8.078/1990) e o Decreto 7.962/2013. O foro é o do domicílio do consumidor."
+          ]
+        }
+      ]
+    },
+    "polityka-prywatnosci": {
+      "title": "Política de privacidade",
+      "intro": "Como tratamos seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).",
+      "sections": [
+        {
+          "heading": "1. Controlador e contato",
+          "paragraphs": [
+            "{{seller}}, CNPJ {{cnpj}}, {{address}}. Pedidos sobre seus dados: {{email}}."
+          ]
+        },
+        {
+          "heading": "2. Dados e finalidades",
+          "paragraphs": [
+            "Para o pedido: nome, endereço, e-mail, telefone, itens comprados e brinde. Usamos para processar o pagamento, entregar, atender, resolver reclamações e cumprir obrigações legais (execução do contrato e obrigação legal).",
+            "Para o cupom: seu e-mail, com o seu consentimento. Também contamos visitas e origem do acesso de forma agregada."
+          ]
+        },
+        {
+          "heading": "3. Com quem compartilhamos",
+          "paragraphs": [
+            "Stripe (pagamento), provedores de hospedagem e e-mail, o fornecedor do produto, transportadoras, Correios e, quando exigido, autoridades aduaneiras e fiscais.",
+            "Como o fornecedor e parte dos serviços estão fora do Brasil, há transferência internacional dos dados necessários ao pedido."
+          ]
+        },
+        {
+          "heading": "4. Prazo de guarda",
+          "paragraphs": [
+            "Guardamos os dados pelo tempo necessário ao pedido e aos prazos legais. Depois são apagados ou anonimizados."
+          ]
+        },
+        {
+          "heading": "5. Seus direitos",
+          "paragraphs": [
+            "Você pode pedir confirmação e acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogar o consentimento (art. 18 da LGPD). Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+          ]
+        },
+        {
+          "heading": "6. Cookies",
+          "paragraphs": [
+            "Veja a página de cookies."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "O que o site guarda no seu navegador.",
+      "sections": [
+        {
+          "heading": "1. Necessários",
+          "paragraphs": [
+            "Guardamos no navegador o carrinho, o cupom digitado, a origem da visita e sua escolha de cookies. São usados para o site funcionar."
+          ]
+        },
+        {
+          "heading": "2. Análise e marketing",
+          "paragraphs": [
+            "São opcionais e só funcionam com a sua permissão. Hoje a loja brasileira não tem ferramenta de análise nem de anúncios ativa."
+          ]
+        },
+        {
+          "heading": "3. Mudar a escolha",
+          "paragraphs": [
+            "Use o link Configurar cookies no rodapé ou apague os dados do site no seu navegador."
+          ]
+        }
+      ]
+    },
+    "zwroty-i-reklamacje": {
+      "title": "Trocas e devoluções",
+      "intro": "Como devolver um produto ou reclamar de um defeito.",
+      "sections": [
+        {
+          "heading": "1. Arrependimento em 7 dias",
+          "paragraphs": [
+            "Em até 7 dias após o recebimento, você pode desistir sem dar motivo. Os valores pagos são devolvidos e o custo da devolução é nosso. Escreva para {{email}} antes de postar, para receber as instruções."
+          ]
+        },
+        {
+          "heading": "2. Defeitos",
+          "paragraphs": [
+            "A garantia legal é de 90 dias para produtos duráveis, contados do recebimento ou, em defeito oculto, de quando ele aparecer. Temos até 30 dias para resolver. Se não resolvermos, você escolhe entre troca, devolução do dinheiro ou desconto proporcional."
+          ]
+        },
+        {
+          "heading": "3. Reembolso",
+          "paragraphs": [
+            "O reembolso é feito pelo mesmo meio de pagamento sempre que possível. Para boleto, podemos pedir os dados necessários para devolver o valor."
+          ]
+        },
+        {
+          "heading": "4. Brinde",
+          "paragraphs": [
+            "Na devolução, o brinde volta junto com o produto."
+          ]
+        },
+        {
+          "heading": "5. Se precisar",
+          "paragraphs": [
+            "Você também pode usar o consumidor.gov.br ou o Procon da sua cidade."
+          ]
+        }
+      ]
+    },
+    "dostawa-i-platnosc": {
+      "title": "Entrega e pagamento",
+      "intro": "Prazos, frete, impostos e meios de pagamento.",
+      "sections": [
+        {
+          "heading": "Entrega",
+          "paragraphs": [
+            "Frete grátis, sem valor mínimo. Prazo de até {{delivery_days}} dias úteis após a confirmação do pagamento. O código de rastreio é enviado por e-mail."
+          ]
+        },
+        {
+          "heading": "Impostos de importação",
+          "paragraphs": [
+            "O produto vem do exterior. Imposto de importação, ICMS e taxa postal podem ser cobrados na chegada, por conta do comprador, e não estão incluídos no preço."
+          ]
+        },
+        {
+          "heading": "Pagamento",
+          "paragraphs": [
+            "Pagamento em reais pela Stripe, com os meios mostrados na tela de pagamento. Não há pagamento na entrega."
+          ]
+        }
+      ]
+    },
+    "kontakt": {
+      "title": "Contato",
+      "intro": "Fale com a Wolf Store.",
+      "sections": [
+        {
+          "heading": "Atendimento",
+          "paragraphs": [
+            "E-mail: {{email}}. Horário: {{hours}}. Informe o número do pedido, se já tiver."
+          ]
+        },
+        {
+          "heading": "Empresa",
+          "paragraphs": [
+            "O vendedor é {{seller}}, CNPJ {{cnpj}}, endereço {{address}}, e-mail {{email}}."
+          ]
+        }
+      ]
+    },
+    "odstapienie-od-umowy": {
+      "title": "Direito de arrependimento",
+      "intro": "Você pode desistir da compra em até 7 dias após o recebimento, sem dar motivo (art. 49 do Código de Defesa do Consumidor).",
+      "sections": [
+        {
+          "heading": "Como pedir",
+          "paragraphs": [
+            "Envie o pedido para {{email}} dentro do prazo. O formulário abaixo prepara a mensagem. Confirmamos o recebimento e enviamos as instruções de devolução."
+          ]
+        },
+        {
+          "heading": "Reembolso",
+          "paragraphs": [
+            "Devolvemos os valores pagos, sem custo de devolução para você. No cartão, pedimos o estorno à operadora."
+          ]
+        }
+      ]
+    }
+  }
+}

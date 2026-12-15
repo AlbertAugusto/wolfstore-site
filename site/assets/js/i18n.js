@@ -13,6 +13,7 @@ window.WolfI18n = (() => {
     const days = Number(configuration?.shipping.deliveryMaxDays);
     const weeks = Number.isFinite(days) && days >= 0 ? days / 7 : 0;
     const parameters = {
+      delivery_days: days,
       delivery_weeks: new Intl.NumberFormat(locale, {maximumFractionDigits: 2, roundingMode: 'ceil'}).format(weeks),
       ...values
     };

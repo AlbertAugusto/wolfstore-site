@@ -25,7 +25,8 @@
       const replacements = {
         delivery_weeks: new Intl.NumberFormat(language, {maximumFractionDigits:2,roundingMode:'ceil'}).format(days / 7),
         delivery_days: String(config.shipping.deliveryMaxDays), seller: config.brand.seller,
-        address: config.brand.address, email: config.brand.email
+        address: config.brand.address, email: config.brand.email,
+        cnpj: config.brand.nip, hours: config.brand.supportHours
       };
       return Object.hasOwn(replacements, key) ? replacements[key] : `{{${key}}}`;
     });
@@ -48,6 +49,7 @@
     const box = node('section', undefined, 'seller-details');
     box.append(node('h2', t('legalSeller')));
     box.append(node('p', config.brand.seller), node('p', config.brand.address));
+    if (window.WolfStore.isBR) box.append(node('p', `CNPJ: ${config.brand.nip}`));
     const email = link(config.brand.email, `mailto:${config.brand.email}`);
     box.append(email);
     parent.append(box);
@@ -138,6 +140,11 @@
   }
   async function start() {
     const response=await fetch(`${root}${window.WolfStore.configFile}`); if(!response.ok) throw new Error('Configuration unavailable'); config=await response.json();
+    // BR: os dados do vendedor vem das variaveis da API; o que faltar aparece como "[a preencher]".
+    if(window.WolfStore.isBR){
+      try { const api=await fetch(`${window.WolfStore.apiBase}/api/config`); if(api.ok) config=await api.json(); } catch { /* Usa o arquivo local. */ }
+      ['seller','address','email','nip','supportHours'].forEach(key=>{config.brand[key]=config.brand[key]||'[a preencher]';});
+    }
     language=config.languages.includes(readLanguage())?readLanguage():config.defaultLanguage;
     await window.WolfI18n.load(language,config,root); t=(key,values)=>window.WolfI18n.t(key,values); render(); window.WolfCookies?.mount({t,language});
   }

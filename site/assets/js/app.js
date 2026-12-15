@@ -38,6 +38,7 @@
       return url.href;
     } catch { return null; }
   }
+  const supportHours = () => store.isBR ? (config.brand.supportHours || '') : t('supportHoursValue');
   const feature = (node, name) => { node.dataset.feature = name; return node; };
   function applyFeatures() {
     const enabled = {gift: config.gifts.enabled, inpost: config.shipping.inpost.enabled,
@@ -75,8 +76,8 @@
     menu.setAttribute('aria-label',t('menu')); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-controls',nav.id);
     row.append(nav);
     const actions=el('div','header-actions');
-    const lang=el('div','languages'); lang.setAttribute('role','group'); lang.setAttribute('aria-label',t('language'));
-    config.languages.forEach(code=>{const b=button(code.toUpperCase(),async()=>{language=code; save('wolf.language',code); await loadWords(); render(); document.querySelector(`[data-lang="${code}"]`)?.focus();}); b.dataset.lang=code; b.setAttribute('aria-pressed',String(language===code)); lang.append(b);});
+    const lang=el('div','languages'); if(config.languages.length<2)lang.hidden=true; lang.setAttribute('role','group'); lang.setAttribute('aria-label',t('language'));
+    (config.languages.length>1?config.languages:[]).forEach(code=>{const b=button(code.toUpperCase(),async()=>{language=code; save('wolf.language',code); await loadWords(); render(); document.querySelector(`[data-lang="${code}"]`)?.focus();}); b.dataset.lang=code; b.setAttribute('aria-pressed',String(language===code)); lang.append(b);});
     const cart=link('cart','koszyk','cart-link'); const cartIcon=el('span','basket-icon');cartIcon.setAttribute('aria-hidden','true');cart.prepend(cartIcon);cart.append(el('span','cart-count','0'));window.WolfCart.attachHeader(cart);
     actions.append(lang,cart,menu); row.append(actions);
     const search=el('form','search-form'); search.action='sklep'; search.setAttribute('role','search');
@@ -99,7 +100,7 @@
     const seller=el('div'); seller.append(el('h2','small-title',t('seller')),el('p','',config.brand.seller),el('p','',config.brand.address));
     if(store.isBR&&config.brand.nip)seller.append(el('p','','CNPJ: '+config.brand.nip));
     if(config.brand.email){const mail=el('a','',config.brand.email); mail.href=`mailto:${config.brand.email}`; seller.append(mail);}
-    seller.append(el('p','muted',t('supportHoursLabel')+': '+t('supportHoursValue')));
+    if(supportHours())seller.append(el('p','muted',t('supportHoursLabel')+': '+supportHours()));
     const instagram=instagramUrl();
     if(instagram){const handle=instagram.replace(/\/+$/,'').split('/').pop();const social=el('a','','Instagram @'+handle);social.href=instagram;social.target='_blank';social.rel='noopener';seller.append(social);}
     grid.append(identity,help,seller); footer.append(grid,el('p','copyright wrap',t('copyright')));
@@ -217,7 +218,7 @@
         const data=await response.json(); const card=el('div','track-card'); card.append(el('h2','',data.orderNumber),el('p','track-status',t('trackStatus_'+data.status)||data.status));
         (data.shipments||[]).forEach(sh=>{const row=el('div','track-ship'); row.append(el('strong','',sh.carrier||t('trackCarrier'))); if(sh.trackingNumber)row.append(el('span','',t('trackNumber')+': '+sh.trackingNumber)); if(sh.trackingUrl){const a=el('a','text-link',t('trackOpen')); a.href=sh.trackingUrl; a.target='_blank'; a.rel='noopener noreferrer'; row.append(a);} card.append(row);});
         if((data.shipments||[]).some(sh=>sh.trackingNumber))card.append(carrierLinks(data.shipments));
-        if(data.status==='delivered'){const done=el('div','track-delivered');done.append(el('strong','',t('deliveredTitle')),el('p','',t('deliveredBody')),instagramButton(t('deliveredButton')),el('p','muted',t('deliveredExpires')));card.append(done);}
+        if(data.status==='delivered'&&!store.isBR){const done=el('div','track-delivered');done.append(el('strong','',t('deliveredTitle')),el('p','',t('deliveredBody')),instagramButton(t('deliveredButton')),el('p','muted',t('deliveredExpires')));card.append(done);}
         else if(!(data.shipments||[]).length)card.append(el('p','muted',t('trackNoShipment'))); out.replaceChildren(card);
       }catch{out.replaceChildren(el('p','track-error',t('trackError')));}finally{go.disabled=false;}});
     // Link dos e-mails (?nr=...): preenche, consulta sozinho e tira o numero da barra de endereco.
@@ -311,8 +312,8 @@
   }
   function simplePage() {
     const section=el('section','section wrap message-page');
-    if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
-    else if(page==='track') {section.append(trackView());const help=el('div','track-box track-help');help.append(el('h2','',t('helpTitle')),el('p','muted',t('helpBody')),el('p','',t('supportHoursLabel')+': '+t('supportHoursValue')),instagramButton(t('helpButton')));section.append(help);}
+    if(page==='cart'){section.classList.add('cart-page');section.append(el('h1','page-title',t('cart')));const list=el('div','cart-page-items');list.id='cart-page-items';const summary=el('div','cart-page-summary');summary.append(el('span','',t('subtotal')),el('strong','',''));summary.lastChild.id='cart-page-subtotal';const free=feature(el('p','cart-free-shipping',t('free')),'free-shipping');free.id='cart-page-free';summary.append(free);summary.append(feature(el('p','',t('delivery')),'delivery'));if(store.isBR)summary.append(el('p','muted',t('importNotice')));const saleStatus=el('p','cart-error',config.salesEnabled===true?'':t('salesUnavailable'));saleStatus.id='cart-page-sales-status';saleStatus.setAttribute('role','status');summary.append(saleStatus);const checkout=button(t('checkout'),()=>window.WolfCart.checkout(),'primary');checkout.id='cart-page-checkout';summary.append(checkout);section.append(list,summary);}
+    else if(page==='track') {section.append(trackView());const help=el('div','track-box track-help');help.append(el('h2','',t('helpTitle')),el('p','muted',t('helpBody')),...(supportHours()?[el('p','',t('supportHoursLabel')+': '+supportHours())]:[]),...(store.isBR&&config.brand.email?[Object.assign(el('a','text-link',config.brand.email),{href:'mailto:'+config.brand.email})]:[]),instagramButton(t('helpButton')));section.append(help);}
     else if(page==='legal') {const allowed=['terms','privacy','returnsLink','contact']; const key=allowed.includes(query.get('doc'))?query.get('doc'):'help';section.append(el('h1','page-title',t(key)));if(key==='contact')section.append(el('p','',config.brand.seller),el('p','',config.brand.address),el('p','',config.brand.email));}
     else {const keys={success:['successTitle','successBody'],cancel:['cancelTitle','cancelBody'],cart:['cart','cartPending'],checkout:['checkout','checkoutPending']}[page];section.append(el('p','eyebrow accent','WOLF STORE'),el('h1','page-title',t(keys[0])),el('p','muted',t(keys[1])));if(page==='success'){const box=el('div','mail-notice');box.setAttribute('role','status');box.append(el('strong','',t('successMailTitle')),el('p','',t('successMail')),el('p','mail-spam',t('successSpam')),el('p','',t('successTrack')),link('trackTitle','sledzenie','text-link'));const orderBox=successOrder();if(orderBox)section.append(orderBox);section.append(box);}if(page==='cart'||page==='checkout')section.append(feature(el('p','free-tag',t('free')),'free-shipping'),feature(el('p','',t('delivery')),'delivery'));}
     section.append(link('back','sklep','primary'));main.append(section);
