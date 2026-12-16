@@ -1,0 +1,27 @@
+name: Verificar site (temporario)
+on:
+  push:
+    branches: [verifica-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t site site
+      - name: Testar o nginx nas duas lojas
+        run: |
+          ENVS="-e N8N_ORIGIN=https://example.com -e DIRECTUS_IMAGE_ORIGIN=https://lh3.googleusercontent.com"
+          docker run -d --name pl -p 8081:80 $ENVS site
+          docker run -d --name br -p 8082:80 $ENVS -e STORE_COUNTRY=BR -e API_BASE_URL=https://example.com -e STOREFRONT_URL=https://loja.example site
+          sleep 8
+          docker logs br 2>&1 | tail -5
+          for p in 8081 8082; do
+            curl -fsS http://127.0.0.1:$p/assets/js/store-env.js; echo
+            for u in / /sklep /koszyk /prawo/regulamin /assets/js/store.js /config/site.config.json /i18n/pt.json; do curl -fsS -o /dev/null http://127.0.0.1:$p$u || { echo "FALHOU $p $u"; exit 1; }; done
+          done
+          curl -fsS http://127.0.0.1:8081/ | grep -q '<html lang="pl">'
+          curl -fsS http://127.0.0.1:8082/ | grep -q '<html lang="pt-BR">'
+          curl -fsS http://127.0.0.1:8082/sitemap.xml | grep -q loja.example
+          curl -fsS http://127.0.0.1:8082/config/site.config.br.json -o /dev/null
