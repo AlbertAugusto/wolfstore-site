@@ -24,7 +24,7 @@
   "heroTitle": "O JOGO COMEÇA\nCOM VOCÊ.",
   "heroBody": "Escolha o piso e o tamanho. Encontre seu próximo par.",
   "type": "Onde você joga?",
-  "size": "Seu tamanho (EU)",
+  "size": "Seu tamanho (BR)",
   "find": "Encontrar meu par",
   "explore": "Ver a coleção",
   "scroll": "Mais opções. Um só jogo.",
@@ -48,7 +48,7 @@
   "faqGiftQ": "Qual brinde posso escolher?",
   "faqGiftA": "Nos produtos participantes você escolhe mochila ou meias ProSox. Modelo e cor dependem do tipo de produto e não são escolhidos à parte.",
   "faqSizeQ": "Como escolher o tamanho?",
-  "faqSizeA": "A numeração é europeia (EU), diferente da brasileira. Meça seu pé e compare os centímetros na tabela do produto.",
+  "faqSizeA": "A numeração é a brasileira (BR). Meça seu pé e compare os centímetros na tabela do produto.",
   "faqReturnsQ": "Posso devolver o pedido?",
   "faqReturnsA": "Sim. Você pode desistir da compra em até 7 dias após o recebimento. Fale com a gente por e-mail. O brinde volta junto com o produto.",
   "help": "Ajuda e informações",
@@ -60,7 +60,7 @@
   "copyright": "Wolf Store. Todos os direitos reservados.",
   "productDetails": "Detalhes do produto",
   "description": "[Descrição do produto a preencher]",
-  "chooseSize": "Escolha o tamanho (EU)",
+  "chooseSize": "Escolha o tamanho (BR)",
   "giftTitle": "Escolha seu brinde",
   "giftSubtitle": "Grátis, à sua escolha",
   "giftPhoto": "[Foto do brinde]",
@@ -72,7 +72,7 @@
   "previewNote": "[Prévia do produto — venda ainda não disponível]",
   "salesUnavailable": "A loja está em modo de prévia. As vendas ainda não estão disponíveis.",
   "sizeGuide": "Tabela de tamanhos",
-  "eu": "EU",
+  "eu": "BR",
   "cm": "Comprimento da palmilha (cm)",
   "cartEmpty": "Seu carrinho está vazio.",
   "cartPending": "[Carrinho e pedidos em preparação]",
@@ -175,8 +175,8 @@
   "relatedTitle": "Veja também",
   "instagramHelp": "Dúvidas? Fale com a gente no Instagram",
   "sizeTilesKicker": "SEU NÚMERO",
-  "sizeTilesTitle": "Escolha seu tamanho (EU)",
-  "sizeTilesBody": "Mostramos só as chuteiras no seu número. A numeração é europeia: confira os centímetros.",
+  "sizeTilesTitle": "Escolha seu tamanho (BR)",
+  "sizeTilesBody": "Mostramos só as chuteiras no seu número. Numeração brasileira: confira os centímetros.",
   "share": "Compartilhar",
   "linkCopied": "Link copiado",
   "shareWhatsapp": "Enviar no WhatsApp",
@@ -252,7 +252,7 @@
   "seoShopDescription": "{{name}} na Wolf Store: frete grátis e brinde em cada produto.",
   "successMailTitle": "Enviamos a confirmação para o seu e-mail",
   "importNotice": "Produto enviado do exterior: impostos de importação, ICMS e taxa postal podem ser cobrados na chegada e não estão incluídos no preço.",
-  "sizeNoteBR": "Numeração europeia (EU), diferente da brasileira. Confira os centímetros antes de comprar.",
+  "sizeNoteBR": "Numeração brasileira (BR). Confira os centímetros antes de comprar.",
   "legalPages": {
     "regulamin": {
       "title": "Termos de compra",
@@ -268,7 +268,7 @@
         {
           "heading": "2. Pedido",
           "paragraphs": [
-            "Você escolhe o produto, o tamanho (numeração europeia), a quantidade e o brinde, quando houver, e segue para o pagamento. O pedido é confirmado após a aprovação do pagamento e a confirmação é enviada por e-mail."
+            "Você escolhe o produto, o tamanho (numeração brasileira), a quantidade e o brinde, quando houver, e segue para o pagamento. O pedido é confirmado após a aprovação do pagamento e a confirmação é enviada por e-mail."
           ]
         },
         {

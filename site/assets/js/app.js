@@ -181,7 +181,7 @@
     if(!sizes.length) return document.createDocumentFragment();
     const box=el('section','size-tiles section wrap'); box.setAttribute('aria-label',t('sizeTilesTitle'));
     box.append(el('p','eyebrow accent',t('sizeTilesKicker')),el('h2','',t('sizeTilesTitle')),el('p','muted',t('sizeTilesBody')));
-    const grid=el('div','size-grid'); sizes.forEach(size=>{const row=window.__none; let cm=null,approx=false; for(const c of catalog.categories){const r=sizesFor(c).find(x=>x.eu===size); if(r){cm=r.cm;break;}} if(cm===null&&Number.isFinite(parseFloat(size))){cm=Math.round((22.5-(36-parseFloat(size))*0.67)*10)/10;approx=true;} const a=el('a','size-tile'); a.append(el('strong','',size)); if(cm!==null) a.append(el('small','',(approx?'~':'')+formatCentimeters(cm).replace(/\s*[–-]\s*/,'–').replace(/,0(?!\d)/g,'')+' '+t('cmUnit'))); a.href='sklep?size='+encodeURIComponent(size); grid.append(a);});
+    const grid=el('div','size-grid'); sizes.forEach(size=>{const row=window.__none; let cm=null,approx=false; for(const c of catalog.categories){const r=sizesFor(c).find(x=>x.eu===size); if(r){cm=r.cm;break;}} if(cm===null&&Number.isFinite(parseFloat(size))){cm=Math.round((22.5-(36-parseFloat(size)-(store.isBR?2:0))*0.67)*10)/10;approx=true;} const a=el('a','size-tile'); a.append(el('strong','',size)); if(cm!==null) a.append(el('small','',(approx?'~':'')+formatCentimeters(cm).replace(/\s*[–-]\s*/,'–').replace(/,0(?!\d)/g,'')+' '+t('cmUnit'))); a.href='sklep?size='+encodeURIComponent(size); grid.append(a);});
     box.append(grid); return box;
   }
   function quickGrid() {
