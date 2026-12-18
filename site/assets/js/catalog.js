@@ -9,7 +9,7 @@ window.WolfCatalog = (() => {
     const activeProducts=()=>catalog.products.filter(product=>product.active===true);
     const price=product=>new Intl.NumberFormat(language,{style:'currency',currency:product.currency}).format(product.price);
     // Modo admin (so para o dono): abra qualquer pagina com ?admin=1 para ver o ID da planilha em cada produto; ?admin=0 desliga.
-    const adminMode=(()=>{try{const q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('wolf.admin','1');if(q==='0')localStorage.removeItem('wolf.admin');return localStorage.getItem('wolf.admin')==='1';}catch{return false;}})();
+    const adminMode=(()=>{try{const q=window.WolfStore.query().get('admin');if(q==='1')localStorage.setItem('wolf.admin','1');if(q==='0')localStorage.removeItem('wolf.admin');return localStorage.getItem('wolf.admin')==='1';}catch{return false;}})();
     const adminTag=product=>{const tag=el('button','admin-id',`${product.id} · ${product.images.length} foto(s)`);tag.type='button';tag.title='Copiar ID';tag.addEventListener('click',async event=>{event.preventDefault();event.stopPropagation();try{await navigator.clipboard.writeText(product.id);tag.textContent='ID copiado ✓';}catch{}});return tag;};
 
     const deliveryBox=()=>{
@@ -49,7 +49,7 @@ window.WolfCatalog = (() => {
     }
     function filters(hero=false) {
       if(hero)return heroFilters();
-      const query=new URLSearchParams(location.search),form=el('form',hero?'finder':'filters catalog-filters');form.action='sklep';
+      const query=window.WolfStore.query(),form=el('form',hero?'finder':'filters catalog-filters');form.action='sklep';
       const prefix=hero?'hero':'filter';
       const category=selectField(t('category'),`${prefix}-category`,catalog.categories.map(c=>({id:c.id,label:label(c.label)})),query.get('cat'));category.select.name='cat';form.append(category.field);
       const attributes=el('div','attribute-filters');form.append(attributes);
@@ -109,10 +109,10 @@ window.WolfCatalog = (() => {
       function refresh(){const chosen=choices.find(choice=>choice.id===surface.select.value);cat.value=chosen?.category||'';typ.value=chosen?.type||'';const categories=chosen?catalog.categories.filter(c=>c.id===chosen.category):catalog.categories;const products=activeProducts().filter(p=>(!chosen||p.category===chosen.category)&&(!chosen?.type||p.attributes.type===chosen.type));const available=new Set(products.flatMap(p=>p.sizes));const sizes=new Map();categories.forEach(c=>sizesFor(c).forEach(row=>{if(available.has(row.eu))sizes.set(row.eu,row);}));size.select.replaceChildren();const all=el('option','',t('allSizes'));all.value='';size.select.append(all);for(const row of sizes.values()){const option=el('option','',`${row.eu} / ${formatCentimeters(row.cm)} ${t('cmUnit')}`);option.value=row.eu;size.select.append(option);}}
       surface.select.addEventListener('change',refresh);refresh();const submit=el('button','primary',t('find'));submit.type='submit';form.append(surface.field,size.field,cat,typ,submit);return form;
     }
-    function renderShop(main){const section=el('section','section wrap');section.append(el('p','eyebrow accent',t('collection')),el('h1','page-title',new URLSearchParams(location.search).get('top')==='1'?t('hotTitle'):t('shop')));const filter=filters(),count=el('p','muted');count.id='result-count';count.setAttribute('role','status');const results=el('div','product-grid');results.id='results';section.append(filter,count,link('reset','sklep','text-link'),results);main.append(section);filter.updateResults();}
+    function renderShop(main){const section=el('section','section wrap');section.append(el('p','eyebrow accent',t('collection')),el('h1','page-title',window.WolfStore.query().get('top')==='1'?t('hotTitle'):t('shop')));const filter=filters(),count=el('p','muted');count.id='result-count';count.setAttribute('role','status');const results=el('div','product-grid');results.id='results';section.append(filter,count,link('reset','sklep','text-link'),results);main.append(section);filter.updateResults();}
     function renderProduct(main){
-      const slug=new URLSearchParams(location.search).get('p');const product=activeProducts().find(p=>p.slug===slug)||activeProducts().find(p=>p.id===slug);
-      if(product&&product.slug!==slug){try{history.replaceState(null,'','produkt?p='+encodeURIComponent(product.slug));}catch(e){}}
+      const slug=window.WolfStore.query().get('p');const product=activeProducts().find(p=>p.slug===slug)||activeProducts().find(p=>p.id===slug);
+      if(product&&product.slug!==slug){try{history.replaceState(null,'',window.WolfStore.href('produkt?p='+encodeURIComponent(product.slug)));}catch(e){}}
       const section=el('section','section wrap');section.append(link('shop','sklep','text-link'));main.append(section);
       if(!product){section.append(el('h1','page-title',t('notFound')));return;}
       if(typeof wolfTrack==='function')wolfTrack(product.id,'view');

@@ -7,7 +7,7 @@
   const instagramUrl = () => config.brand.instagramUrl || store.instagramUrl;
   const main = document.querySelector('main');
   const page = document.body.dataset.page;
-  const query = new URLSearchParams(location.search);
+  const query = window.WolfStore.query();
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage may be disabled. */ } };
   const t = (key, values = {}) => window.WolfI18n.t(key, values);
@@ -136,12 +136,11 @@
   let reviewsCache=null;
   async function loadReviews() {
     if(reviewsCache) return reviewsCache;
-      // Os depoimentos do arquivo sao de clientes da Polonia; nao aparecem na loja BR.
       if(!store.showTestimonials) return reviewsCache={items:[],preview:false};
-    let file={}; try {file=await getJSON('data/testimonials.json');} catch(error) {console.warn('Depoimentos indisponíveis', error);}
+    let file={}; try {file=await getJSON(store.testimonialsFile||'data/testimonials.json');} catch(error) {console.warn('Depoimentos indisponíveis', error);}
     let items=file.testimonials||[],preview=false;
     // Versão de teste: "demo": true mostra textos de exemplo (marcados como EXEMPLO) enquanto não houver depoimentos reais.
-    if(!items.length&&(file.demo===true||query.get('preview')==='reviews')) {try {items=(await getJSON('data/testimonials.example.json')).testimonials||[];preview=true;} catch(error) {console.warn(error);}}
+    if(!items.length&&(file.demo===true||query.get('preview')==='reviews')) {try {items=(await getJSON(store.testimonialsExampleFile||'data/testimonials.example.json')).testimonials||[];preview=true;} catch(error) {console.warn(error);}}
     return reviewsCache={items:items.slice(0,6),preview};
   }
   function reviews() {
