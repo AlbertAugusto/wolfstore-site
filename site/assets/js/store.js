@@ -17,8 +17,8 @@ const wolfBase = (() => {
     testimonialsFile: 'data/testimonials.br.json', testimonialsExampleFile: 'data/testimonials.example.br.json',
     carriers: [['Correios', 'https://rastreamento.correios.com.br/app/index.php?objetos=']],
     // Meios do checkout BR: Pix, cartao (Visa, Mastercard, Discover) e Google Pay. Sem boleto e sem Apple Pay.
-    payLogos: [['visa', 'Visa'], ['mastercard', 'Mastercard']],
-    payNames: ['Pix', 'Discover', 'Google Pay']
+    payLogos: [['pix', 'Pix'], ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['discover', 'Discover'], ['googlepay', 'Google Pay']],
+    payNames: []
   };
   return {
     country: 'PL', isBR: false,
