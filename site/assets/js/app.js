@@ -148,7 +148,6 @@
     loadReviews().then(({items,preview})=>{
       if(!items.length) return;
       const heading=el('div','section-heading'),text=el('div'); text.append(el('p','eyebrow accent',t('reviewsKicker')),el('h2','',t('reviewsTitle')));
-      if(preview) text.append(el('p','review-preview-note',t('reviewsPreview')));
       heading.append(text);
       const grid=el('div','review-grid');
       items.forEach(item=>{
@@ -156,7 +155,7 @@
         const rating=el('div','review-stars','★'.repeat(stars)+'☆'.repeat(5-stars)); rating.setAttribute('role','img'); rating.setAttribute('aria-label',t('starsLabel',{stars}));
         const quote=el('blockquote','review-text',`“${(item.text&&(item.text[language]||item.text.pl||item.text.en))||''}”`);
         const who=el('figcaption','review-author',[item.name,item.city].filter(Boolean).join(' – '));
-        card.append(rating,quote,who); if(preview) card.append(el('span','review-badge',t('exampleBadge'))); grid.append(card);
+        card.append(rating,quote,who); grid.append(card);
       });
       section.append(heading,grid); section.hidden=false;
     });
