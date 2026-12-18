@@ -12,7 +12,8 @@ const wolfBase = (() => {
     apiBase: apiUrl,
     language: 'pt', languages: ['pt'], configFile: 'config/site.config.br.json',
     dateLocale: () => 'pt-BR', businessDays: true,
-    instagramUrl: '', metaPixelId: '', showTestimonials: true,
+    // Instagram do Brasil: valor de reserva, caso a API nao responda (a API usa INSTAGRAM_URL quando responde).
+    instagramUrl: 'https://www.instagram.com/wolfstore.brl', metaPixelId: '', showTestimonials: true,
     // Avaliacoes da loja BR: arquivos proprios (nunca os clientes da Polonia). Com "demo": true aparecem marcadas como EXEMPLO.
     testimonialsFile: 'data/testimonials.br.json', testimonialsExampleFile: 'data/testimonials.example.br.json',
     carriers: [['Correios', 'https://rastreamento.correios.com.br/app/index.php?objetos=']],
