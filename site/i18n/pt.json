@@ -77,7 +77,7 @@
   "cartEmpty": "Seu carrinho está vazio.",
   "cartPending": "[Carrinho e pedidos em preparação]",
   "successTitle": "Obrigado pelo seu pedido.",
-  "successBody": "Com o pagamento confirmado, seu pedido entra em preparação. No boleto, a confirmação pode levar alguns dias úteis. Dúvidas? Fale com a gente.",
+  "successBody": "Com o pagamento confirmado, seu pedido entra em preparação. Dúvidas? Fale com a gente.",
   "cancelTitle": "Pagamento interrompido.",
   "cancelBody": "Você pode voltar à loja e continuar navegando.",
   "back": "Voltar à loja",
@@ -274,7 +274,7 @@
         {
           "heading": "3. Preço e pagamento",
           "paragraphs": [
-            "Os preços são em reais (R$). O pagamento é feito pela Stripe, com os meios exibidos na tela de pagamento (como cartão, Pix e boleto). No boleto, o pedido só segue depois da compensação."
+            "Os preços são em reais (R$). O pagamento é feito pela Stripe, com os meios exibidos na tela de pagamento (cartão, Pix e Google Pay)."
           ]
         },
         {
@@ -391,7 +391,7 @@
         {
           "heading": "3. Reembolso",
           "paragraphs": [
-            "O reembolso é feito pelo mesmo meio de pagamento sempre que possível. Para boleto, podemos pedir os dados necessários para devolver o valor."
+            "O reembolso é feito pelo mesmo meio de pagamento sempre que possível."
           ]
         },
         {
