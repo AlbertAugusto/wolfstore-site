@@ -17,7 +17,7 @@ if [ -n "$url" ]; then
   printf 'Sitemap: %s/sitemap.xml\n' "$url" >> robots.txt
   {
     printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for p in / /sklep /prawo/regulamin /prawo/polityka-prywatnosci /prawo/zwroty-i-reklamacje /prawo/dostawa-i-platnosc /prawo/kontakt; do
+    for p in / /loja /legal/termos /legal/privacidade /legal/trocas-e-devolucoes /legal/entrega-e-pagamento /legal/contato; do
       printf '  <url><loc>%s%s</loc></url>\n' "$url" "$p"
     done
     printf '</urlset>\n'
@@ -25,3 +25,31 @@ if [ -n "$url" ]; then
 else
   rm -f sitemap.xml
 fi
+
+# Enderecos em portugues: /loja abre sklep.html etc. O endereco antigo (polones) redireciona para o novo,
+# com os mesmos parametros, para nao quebrar links de e-mail, do Stripe e favoritos.
+routes=/etc/nginx/wolf-br/routes.conf
+: > "$routes"
+while read -r novo arquivo; do
+  antigo="${arquivo%.html}"
+  {
+    printf 'location = %s { expires -1; try_files /%s =404; }\n' "/$novo" "$arquivo"
+    printf 'location = %s { return 301 /%s$is_args$args; }\n' "/$antigo" "$novo"
+  } >> "$routes"
+done <<'ROTAS'
+loja sklep.html
+produto produkt.html
+carrinho koszyk.html
+pagamento platnosc.html
+sucesso sukces.html
+cancelado anulowano.html
+informacoes informacje.html
+rastreio sledzenie.html
+legal/termos prawo/regulamin.html
+legal/privacidade prawo/polityka-prywatnosci.html
+legal/cookies prawo/cookies.html
+legal/trocas-e-devolucoes prawo/zwroty-i-reklamacje.html
+legal/entrega-e-pagamento prawo/dostawa-i-platnosc.html
+legal/contato prawo/kontakt.html
+legal/direito-de-arrependimento prawo/odstapienie-od-umowy.html
+ROTAS
