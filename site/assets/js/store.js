@@ -32,7 +32,7 @@ window.WolfStore = (() => {
       ['ORLEN Paczka', 'https://www.orlenpaczka.pl/sledz-paczke/?numer='],
       ['GLS', 'https://gls-group.com/PL/pl/sledzenie-paczek?match=']
     ],
-    payLogos: [['blik', 'BLIK'], ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['p24', 'Przelewy24'], ['applepay', 'Apple Pay'], ['link', 'Link']],
+    payLogos: [['blik', 'BLIK'], ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['discover', 'Discover'], ['p24', 'Przelewy24'], ['applepay', 'Apple Pay'], ['googlepay', 'Google Pay'], ['link', 'Link']],
     payNames: []
   };
 })();
